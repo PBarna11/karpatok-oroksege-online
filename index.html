@@ -205,14 +205,14 @@
       ${mine.length ? mine.map(gameCard).join('') : '<p class="muted">Még nem veszel részt egyetlen játékban sem.</p>'}
       <h2>Csatlakozható játékok</h2>
       ${open.length ? open.map(gameCard).join('') : '<p class="muted">Jelenleg nincs nyitott játék.</p>'}
-      <h2>Új játék indítása</h2>
+      ${me.is_admin ? `<h2>Új játék indítása</h2>
       <form id="newgame" class="card">
         <label for="gn">A játék neve</label>
         <input id="gn" required minlength="3" maxlength="60" placeholder="pl. Első kör">
         <label for="gm">Legfeljebb ennyi játékos</label>
         <select id="gm">${[2,3,4,5,6,7,8].map(n => `<option ${n === 6 ? 'selected' : ''}>${n}</option>`).join('')}</select>
         <p><button type="submit">Létrehozás</button></p>
-      </form>`;
+      </form>` : '<p class="muted">Új játékot csak az admin hozhat létre.</p>'}`;
     on('newgame', 'submit', async e => {
       e.preventDefault();
       const { data, error } = await sb.rpc('create_game', {
