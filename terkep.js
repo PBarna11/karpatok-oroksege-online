@@ -18,7 +18,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261206c';
+  const VER = '20261206d';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -43,8 +43,8 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 .kmap-ui button{width:40px;height:40px;padding:0;border-radius:8px;border:0;background:#f4ecd4;color:#3a2815;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px #0006}
 .kmap-search{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(280px,calc(100% - 330px));z-index:5}.kmap-search input{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:10px 12px;font:15px Georgia,serif;background:transparent;color:#3a2815;outline:none}.kmap-search .sr{display:none;max-height:260px;overflow:auto;border-top:1px solid #c8b88e}.kmap-search .sr div{padding:7px 12px;cursor:pointer;font-size:15px}.kmap-search .sr div:hover,.kmap-search .sr div.on{background:#e6d9b4}.kmap-zoom{position:absolute;left:10px;bottom:10px;padding:5px 10px;font-size:13px}
 .kmap-lay{position:absolute;left:10px;top:10px;padding:7px 11px;font-size:14px;line-height:1.65;max-width:210px}
-.kmap-lay b{display:block;font-size:12px;letter-spacing:.08em;margin:0 0 1px;cursor:pointer}.kmap-lay b:after{content:' ▾'}.kmap-lay.col b:after{content:' ▸'}.kmap-lay.col label,.kmap-lay.col .players{display:none}.kmap-lay label{display:block;cursor:pointer;white-space:nowrap}
-.kmap-lay input{vertical-align:middle;margin:0 6px 0 0}
+.kmap-lay b{display:block;font-size:12px;letter-spacing:.08em;margin:0 0 1px;cursor:pointer}.kmap-lay b:after{content:' ▾'}.kmap-lay.col b:after{content:' ▸'}.kmap-lay.col label,.kmap-lay.col .players{display:none}.kmap-lay label{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;cursor:pointer;white-space:nowrap}
+.kmap .kmap-lay input[type=checkbox]{width:16px;height:16px;padding:0;margin:0;flex:none;border:0;background:none;accent-color:#7a2e1d}
 .kmap-lay .pl{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.5}.kmap-lay .pl i{width:12px;height:12px;border-radius:50%;border:1px solid #0007;display:inline-block}
 .kmap-panel{position:absolute;right:0;top:0;bottom:0;width:320px;max-width:100%;background:#f4ecd4;box-shadow:-3px 0 12px #0006;transform:translateX(105%);transition:transform .22s;overflow:auto;z-index:6;box-sizing:border-box;padding:14px 16px 22px}
 .kmap.open .kmap-panel{transform:none}.kmap.open .kmap-ui{right:330px}
@@ -65,7 +65,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
   const NEVEK = { varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság', ut: 'Út', sereg: 'Sereg', gyalogos: 'Gyalogos', agyus: 'Ágyú', csata: 'Csata' };
   const ROM = ['', 'I', 'II', 'III'];
   const ME_COLOR = '#16a34a';
-  const OTHER = ['#d9534f', '#3f7fd0', '#9b59b6', '#e6a020', '#17a2b8', '#d0689a', '#8d6e63', '#6c7a89'];
+  const OTHER = ['#e03b3b', '#2f6fe0', '#9b3fd0', '#f08a00', '#0bb0d6', '#e0449c', '#8a5a2b', '#5b6b7c'];
 
   async function mount(host, opts) {
     opts = opts || {};
@@ -78,7 +78,8 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     host.innerHTML = `<div class="kmap"><div class="kmap-vp">${svgText}</div>
       <div class="kmap-lay kc"><b>RÉTEGEK</b>
         <label><input type="checkbox" data-l="ny" checked>Nyersanyag</label>
-        <label><input type="checkbox" data-l="ow" checked>Tulajdonos</label>
+        <label><input type="checkbox" data-l="ow" checked>Tulajdonos (színezés)</label>
+        <label><input type="checkbox" data-l="ob" checked>Tulajdonos (keret)</label>
         <label><input type="checkbox" data-l="mk" checked>Épületek, seregek, csaták</label>
         <label><input type="checkbox" data-l="te" checked>Domborzat</label><div class="players"></div></div>
       <div class="kmap-search kc"><input type="search" placeholder="Megye keresése…" autocomplete="off" spellcheck="false"><div class="sr"></div></div>
@@ -112,9 +113,10 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     // ---- rétegek ----
     const g = id => svg.querySelector('#' + id);
     const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-    const ownG = mk('g', { id: 'tulajdonos' }); g('megyek').after(ownG);
+    const ownG = mk('g', { id: 'tulajdonos' }); ownG.style.mixBlendMode = 'multiply'; g('sikvidek').after(ownG);
+    const ownB = mk('g', { id: 'tulajdonos_keret' });
     const meG = mk('g', {}); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
-    svg.append(meG, mkG, hlG);
+    svg.append(ownB, meG, mkG, hlG);
     const hl = mk('path', { fill: '#fff', 'fill-opacity': '.1', stroke: '#c9961a', 'stroke-width': 3, 'stroke-linejoin': 'round' });
     const sel = mk('path', { fill: '#f2c94c', 'fill-opacity': '.16', stroke: '#c9961a', 'stroke-width': 5, 'stroke-linejoin': 'round' });
     hl.style.display = sel.style.display = 'none'; hlG.append(sel, hl);
@@ -122,7 +124,8 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     box.querySelectorAll('.kmap-lay input').forEach(cb => cb.onchange = () => {
       const on = cb.checked, l = cb.dataset.l;
       if (l === 'ny') g('nyersanyag').style.display = on ? '' : 'none';
-      if (l === 'ow') { ownG.style.display = on ? '' : 'none'; meG.style.display = on ? '' : 'none'; }
+      if (l === 'ow') ownG.style.display = on ? '' : 'none';
+      if (l === 'ob') { ownB.style.display = on ? '' : 'none'; meG.style.display = on ? '' : 'none'; }
       if (l === 'mk') mkG.style.display = on ? '' : 'none';
       if (l === 'te') ['masszivum', 'terep', 'sikvidek'].forEach(i => { const n = g(i); if (n) n.style.display = on ? '' : 'none'; });
     });
@@ -132,18 +135,19 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     const colorOf = pid => S.colors[pid] || '#888';
     function setPlayers(list, me) {
       S.players = list; S.me = me; S.colors = {}; let i = 0;
-      list.forEach(p => { S.colors[p.id] = p.id === me ? ME_COLOR : OTHER[i++ % OTHER.length]; });
+      list.forEach((p, k) => { S.colors[p.id] = p.id === me ? ME_COLOR : OTHER[k % OTHER.length]; });
       q('.players').innerHTML = list.map(p => `<div class="pl"><i style="background:${S.colors[p.id]}"></i>${esc(p.nev)}${p.id === me ? ' (te)' : ''}</div>`).join('');
       renderOwners(); if (selId) showPanel(selId);
     }
     function renderOwners() {
-      ownG.innerHTML = ''; meG.innerHTML = '';
+      ownG.innerHTML = ''; ownB.innerHTML = ''; meG.innerHTML = '';
       for (const id in S.owners) {
         const pid = S.owners[id], mine = pid === S.me, c = colorOf(pid), d = paths[id].getAttribute('d');
-        ownG.append(mk('path', { d, fill: c, 'fill-opacity': mine ? .5 : .36 }));
-        if (mine) { meG.append(mk('path', { d, fill: 'none', stroke: '#0b5d2a', 'stroke-width': 9, 'stroke-linejoin': 'round', 'stroke-opacity': .5 }));
-          meG.append(mk('path', { d, fill: 'none', stroke: ME_COLOR, 'stroke-width': 5, 'stroke-linejoin': 'round' })); }
-        else ownG.append(mk('path', { d, fill: 'none', stroke: c, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-opacity': .9 }));
+        ownG.append(mk('path', { d, fill: c, 'fill-opacity': mine ? .72 : .6 }));
+        if (mine) { meG.append(mk('path', { d, fill: 'none', stroke: '#06401c', 'stroke-width': 13, 'stroke-linejoin': 'round', 'stroke-opacity': .55 }));
+          meG.append(mk('path', { d, fill: 'none', stroke: ME_COLOR, 'stroke-width': 7, 'stroke-linejoin': 'round' })); }
+        else { ownB.append(mk('path', { d, fill: 'none', stroke: '#1d1409', 'stroke-width': 10, 'stroke-linejoin': 'round', 'stroke-opacity': .4 }));
+          ownB.append(mk('path', { d, fill: 'none', stroke: c, 'stroke-width': 6, 'stroke-linejoin': 'round' })); }
       }
     }
     function setOwners(o) { S.owners = o; renderOwners(); if (selId) showPanel(selId); }
@@ -229,10 +233,18 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     const onRes = () => { if (!document.body.contains(box)) { removeEventListener('resize', onRes); return; } apply(); }; addEventListener('resize', onRes);
     apply();
 
-    const api = { select, flyTo, setPlayers, setOwners, setMarkers, megyek: DATA, byName, byId };
+    function focus(ids) {
+      ids = ids.filter(i => paths[i]); if (!ids.length) return;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ids.forEach(i => { const b = paths[i].getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+      const r = svg.getBoundingClientRect(), asp = r.width / r.height; let w = Math.max((x1 - x0) * 1.9, (y1 - y0) * 1.9 * asp, vb0[2] / 8); w = Math.min(w, vb0[2]); const h = w / asp;
+      const from = vb.slice(), to = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h], t0 = performance.now();
+      (function st(t) { const u = Math.min(1, (t - t0) / 420), e = u * u * (3 - 2 * u); vb = from.map((v, i) => v + (to[i] - v) * e); apply(); if (u < 1) requestAnimationFrame(st); })(t0);
+    }
+    function pulse(ids) { sel.setAttribute('d', ids.filter(i => paths[i]).map(i => paths[i].getAttribute('d')).join(' ')); sel.style.display = ids.length ? '' : 'none'; }
+    const api = { colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, megyek: DATA, byName, byId };
     if (opts.demo) {
       const id = n => byName[n].id;
-      setPlayers([{ id: 'a', nev: 'Te (Nagyúr)' }, { id: 'b', nev: 'Pénzügyminiszter' }, { id: 'c', nev: 'Hadügyminiszter' }, { id: 'd', nev: 'Belügyminiszter' }, { id: 'e', nev: 'Igazságügy-miniszter' }, { id: 'f', nev: 'Gazdasági biztos' }], 'a');
+      setPlayers([{ id: 'a', nev: 'Nagyúr' }, { id: 'b', nev: 'Pénzügyminiszter' }, { id: 'c', nev: 'Hadügyminiszter' }, { id: 'd', nev: 'Belügyminiszter' }, { id: 'e', nev: 'Igazságügy-miniszter' }, { id: 'f', nev: 'Gazdasági biztos' }], 'a');
       const own = {}, give = (p, l) => l.forEach(n => { own[id(n)] = p; });
       give('a', ['Budapest', 'Pest-Pilis-Solt-Kiskun', 'Csongrád', 'Bács-Bodrog']); give('b', ['Pozsony', 'Nyitra', 'Trencsén']); give('c', ['Kolozs', 'Torda-Aranyos', 'Maros-Torda']);
       give('d', ['Zágráb', 'Varasd', 'Belovár-Kőrös']); give('e', ['Győr', 'Moson', 'Sopron']); give('f', ['Hunyad', 'Alsó-Fehér', 'Szeben']);

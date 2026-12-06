@@ -55,6 +55,13 @@
   #toast.bad{background:var(--bad);color:#fff}
   .placeholder{border:2px dashed var(--line);border-radius:10px;padding:28px 16px;text-align:center;color:var(--muted)}
   a{color:var(--accent)}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:8px 0}
+  .rcard{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+  .rcard.mine{outline:3px solid #16a34a}
+  .rcard p{margin:4px 0 8px;font-size:.92rem}
+  .rcard .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .rcard .chip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1px 9px;font-size:.85rem}
+  .rcard button{padding:7px 14px}
   /* térkép */
   .kmap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f4ecd4}
   .kmap-view svg{display:block}
@@ -73,7 +80,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="terkep.js?v=20261206c" charset="utf-8"></script>
+<script src="kezdo.js?v=20261206d" charset="utf-8"></script>
+<script src="terkep.js?v=20261206d" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -218,29 +226,38 @@
       <form id="newgame" class="card">
         <label for="gn">A játék neve</label>
         <input id="gn" required minlength="3" maxlength="60" placeholder="pl. Első kör">
-        <label for="gm">Legfeljebb ennyi játékos</label>
-        <select id="gm">${[2,3,4,5,6,7,8].map(n => `<option ${n === 6 ? 'selected' : ''}>${n}</option>`).join('')}</select>
+        <label for="gm">Játékosok száma (ennyi tisztség és kezdő terület lesz)</label>
+        <select id="gm">${[2,3,4,5,6,7].map(n => `<option ${n === 6 ? 'selected' : ''}>${n}</option>`).join('')}</select>
         <p><button type="submit">Létrehozás</button></p>
       </form>` : '<p class="muted">Új játékot csak az admin hozhat létre.</p>'}`;
     on('newgame', 'submit', async e => {
       e.preventDefault();
-      const { data, error } = await sb.rpc('create_game', {
-        p_name: document.getElementById('gn').value, p_max: Number(document.getElementById('gm').value) });
-      if (error) return toast(error.message, true);
-      location.hash = '#/game/' + data;
+      const btn = e.target.querySelector('button'); btn.disabled = true;
+      try {
+        const n = Number(document.getElementById('gm').value);
+        const d = await fetch('terkep3_data.json?v=20261206d').then(r => r.json());
+        const roles = window.KarpatKezdo.general(d.megyek, n);
+        const { data, error } = await sb.rpc('create_game', { p_name: document.getElementById('gn').value, p_max: n, p_roles: roles });
+        if (error) return toast(error.message, true);
+        location.hash = '#/game/' + data;
+      } catch (err) { toast(err.message || String(err), true); } finally { btn.disabled = false; }
     });
   }
 
-  // ---------- egy játék oldala (lobbi) ----------
+  // ---------- egy játék oldala (tisztségválasztó + térkép) ----------
   async function viewGame(id) {
     $app.innerHTML = '<p class="muted">Betöltés…</p>';
-    const { data: g, error } = await sb.from('games').select(GAME_SEL).eq('id', id).single();
+    const [{ data: g, error }, { data: roles }] = await Promise.all([
+      sb.from('games').select(GAME_SEL).eq('id', id).single(),
+      sb.from('game_roles').select('role,counties,user_id,is_bot,profiles(username)').eq('game_id', id)]);
     if (error || !g) return $app.innerHTML = '<div class="card">Ez a játék nem található. <a href="#/">Vissza a játékos térre</a></div>';
+    const K = window.KarpatKezdo, RL = (roles || []).slice().sort((a, b) => K.ROLES.indexOf(a.role) - K.ROLES.indexOf(b.role));
     const inGame = g.game_players.some(p => p.user_id === me.id);
     const full = g.game_players.length >= g.max_players;
     const canStart = g.status === 'lobby' && inGame && (g.created_by === me.id || me.is_admin);
+    const myRole = (RL.find(r => r.user_id === me.id) || {}).role || null;
     const names = g.game_players.map(p => `<li>${esc(p.profiles?.username ?? '?')}${p.user_id === g.created_by ? ' ★' : ''}</li>`).join('');
-    if (g.status === 'running') document.querySelector('main').classList.add('wide');
+    document.querySelector('main').classList.add('wide');
     $app.innerHTML = `
       <p><a href="#/">← Játékos tér</a></p>
       <div class="card">
@@ -248,15 +265,43 @@
         <p class="muted">${g.game_players.length} / ${g.max_players} játékos · ★ a játék létrehozója</p>
         <ul class="players">${names}</ul>
         <div class="row" style="margin-top:14px">
-          ${g.status === 'lobby' && !inGame ? `<button id="join" ${full ? 'disabled' : ''}>${full ? 'Megtelt' : 'Csatlakozom'}</button>` : ''}
+          ${g.status === 'lobby' && !inGame && !RL.length ? `<button id="join" ${full ? 'disabled' : ''}>${full ? 'Megtelt' : 'Csatlakozom'}</button>` : ''}
           ${g.status === 'lobby' && inGame ? '<button id="leave" class="ghost">Kilépek</button>' : ''}
           ${canStart ? '<button id="start">Játék indítása</button>' : ''}
           ${me.is_admin ? '<button id="del" class="danger">Törlés (admin)</button>' : ''}
         </div>
+        ${g.status === 'lobby' && RL.length ? `<p class="muted" style="margin-bottom:0">${myRole ? 'A tisztséged: <b>' + esc(K.ROLE_INFO[myRole].nev) + '</b> (zölddel látod a térképen). Lemondhatsz róla, és másikat választhatsz.' : 'Válassz tisztséget lent: a kártyára kattintva a térképen is megnézheted a kezdő megyéit. A kimaradó tisztségeket indításkor a gép viszi.'}</p>` : ''}
       </div>
-      ${g.status === 'running' ? '<div id="gamemap"></div><p class="muted">Bemutató állapot: a térképen látható tulajdonosok, épületek és seregek még példaadatok. A tisztségek, akciók és a játékmenet a következő fázisban készül el.</p>' : ''}
-      ${g.status === 'lobby' ? '<p class="muted">Amikor mindenki csatlakozott, a létrehozó elindíthatja a játékot.</p>' : ''}`;
-    if (g.status === 'running') window.KarpatMap.mount(document.getElementById('gamemap'), { demo: true }).catch(fail);
+      ${RL.length ? '<div id="gamemap"></div><h2>Tisztségek</h2><div id="roles" class="rgrid"></div>' : (g.status === 'running' ? '<div id="gamemap"></div>' : '')}
+      ${g.status === 'running' ? '<p class="muted">Bemutató állapot: a tisztségek és kezdő területek már valódiak; az akciók, nyersanyagok és a játékmenet a következő fázisban készül el.</p>' : ''}
+      ${g.status === 'lobby' && !RL.length ? '<p class="muted">Ez a játék még a tisztségek bevezetése előtt készült, ezért nincs tisztségválasztás. Az admin hozzon létre egy újat.</p>' : ''}`;
+    if (document.getElementById('gamemap')) {
+      window.KarpatMap.mount(document.getElementById('gamemap'), { demo: !RL.length }).then(T => {
+        if (!RL.length) return;
+        const label = r => K.ROLE_INFO[r.role].nev + (r.user_id ? ' – ' + (r.profiles?.username ?? '?') : (r.is_bot ? ' – bot' : ''));
+        T.setPlayers(RL.map(r => ({ id: r.role, nev: label(r) })), myRole);
+        const own = {}; RL.forEach(r => r.counties.forEach(c => { own[c] = r.role; })); T.setOwners(own);
+        if (g.status === 'running') { const mk = []; RL.forEach(r => r.counties.forEach(c => mk.push({ megye: c, tipus: 'gyalogos', szin: T.colorOf(r.role), szam: 1, felirat: 'Gyalogos hadosztály' }))); T.setMarkers(mk); }
+        const box = document.getElementById('roles'); if (!box) return;
+        box.innerHTML = RL.map(r => {
+          const info = K.ROLE_INFO[r.role], mine = r.user_id === me.id, taken = r.user_id && !mine;
+          const who = r.user_id ? 'választotta: ' + esc(r.profiles?.username ?? '?') : (g.status === 'running' ? 'bot viszi' : 'szabad');
+          const chips = r.counties.map(c => { const m = T.byId[c]; return m ? `<span class="chip">${esc(m.nev)} · ${esc(String(m.nyersanyag).replace(/\(.*/, ''))}</span>` : ''; }).join('') || '<span class="muted">nincs kezdő megyéje</span>';
+          return `<div class="rcard ${mine ? 'mine' : ''}" data-r="${r.role}" style="border-left-color:${T.colorOf(r.role)}">
+            <div class="row"><b style="flex:1">${esc(info.nev)}</b><span class="badge">${who}</span></div>
+            <p>${esc(info.rovid)}</p><div class="chips">${chips}</div>
+            ${g.status === 'lobby' ? (mine ? '<button data-a="release" class="ghost">Lemondok</button>' : (!taken && (inGame || !full) ? '<button data-a="choose">Ezt választom</button>' : '')) : ''}
+          </div>`; }).join('');
+        box.querySelectorAll('.rcard').forEach(c => c.addEventListener('click', async ev => {
+          const r = RL.find(x => x.role === c.dataset.r), btn = ev.target.closest('button');
+          if (btn) {
+            const { error: e } = await sb.rpc(btn.dataset.a === 'choose' ? 'choose_role' : 'release_role', btn.dataset.a === 'choose' ? { p_game: id, p_role: r.role } : { p_game: id });
+            if (e) return toast(e.message, true); return viewGame(id);
+          }
+          T.focus(r.counties); T.pulse(r.counties); document.getElementById('gamemap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }));
+      }).catch(fail);
+    }
     const act = (id_, fn, args, okMsg) => on(id_, 'click', async () => {
       const { error: e } = await sb.rpc(fn, args);
       if (e) return toast(e.message, true);
