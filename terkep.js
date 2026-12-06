@@ -114,9 +114,9 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     const g = id => svg.querySelector('#' + id);
     const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
     const ownG = mk('g', { id: 'tulajdonos' }); ownG.style.mixBlendMode = 'multiply'; g('sikvidek').after(ownG);
-    const ownB = mk('g', { id: 'tulajdonos_keret' });
+    const ownB = mk('g', { id: 'tulajdonos_keret' }); const roadG = mk('g', { id: 'utak' });
     const meG = mk('g', {}); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
-    svg.append(ownB, meG, mkG, hlG);
+    svg.append(ownB, roadG, meG, mkG, hlG);
     const hl = mk('path', { fill: '#fff', 'fill-opacity': '.1', stroke: '#c9961a', 'stroke-width': 3, 'stroke-linejoin': 'round' });
     const sel = mk('path', { fill: '#f2c94c', 'fill-opacity': '.16', stroke: '#c9961a', 'stroke-width': 5, 'stroke-linejoin': 'round' });
     hl.style.display = sel.style.display = 'none'; hlG.append(sel, hl);
@@ -126,7 +126,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       if (l === 'ny') g('nyersanyag').style.display = on ? '' : 'none';
       if (l === 'ow') ownG.style.display = on ? '' : 'none';
       if (l === 'ob') { ownB.style.display = on ? '' : 'none'; meG.style.display = on ? '' : 'none'; }
-      if (l === 'mk') mkG.style.display = on ? '' : 'none';
+      if (l === 'mk') { mkG.style.display = on ? '' : 'none'; roadG.style.display = on ? '' : 'none'; }
       if (l === 'te') ['masszivum', 'terep', 'sikvidek'].forEach(i => { const n = g(i); if (n) n.style.display = on ? '' : 'none'; });
     });
 
@@ -152,9 +152,18 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     }
     function setOwners(o) { S.owners = o; renderOwners(); if (selId) showPanel(selId); }
     function renderMarkers() {
-      mkG.innerHTML = ''; const slot = {};
+      mkG.innerHTML = ''; roadG.innerHTML = ''; const slot = {};
+      // utak: a megye középpontjából a szomszéd felé, a határig (a két megye útjai együtt teljes úttá állnak össze)
+      S.markers.filter(m => m.tipus === 'ut' && m.szomszed != null).forEach(m => {
+        const a = byId[m.megye], b = byId[m.szomszed]; if (!a || !b) return;
+        const mx = (a.cx + b.cx) / 2, my = (a.cy + b.cy) / 2, dx = mx - a.cx, dy = my - a.cy, L = Math.hypot(dx, dy) || 1;
+        const qx = a.cx + dx / 2 - dy / L * L * .12, qy = a.cy + dy / 2 + dx / L * L * .12, d = `M${a.cx},${a.cy} Q${qx},${qy} ${mx},${my}`;
+        roadG.append(mk('path', { d, fill: 'none', stroke: '#2b1b0c', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-opacity': .85 }));
+        roadG.append(mk('path', { d, fill: 'none', stroke: '#d8bd84', 'stroke-width': 5.2, 'stroke-linecap': 'round' }));
+        roadG.append(mk('path', { d, fill: 'none', stroke: '#8a6a35', 'stroke-width': 1.4, 'stroke-dasharray': '4 5', 'stroke-linecap': 'round' }));
+      });
       S.markers.forEach(m => {
-        const c = byId[m.megye]; if (!c || !MK[m.tipus]) return; const k = slot[m.megye] = (slot[m.megye] || 0); slot[m.megye]++;
+        const c = byId[m.megye]; if (!c || !MK[m.tipus] || (m.tipus === 'ut' && m.szomszed != null)) return; const k = slot[m.megye] = (slot[m.megye] || 0); slot[m.megye]++;
         const x = c.cx + (k % 3 - 1) * 30, y = c.cy + 26 + Math.floor(k / 3) * 30 + (m.tipus === 'csata' ? -52 : 0);
         const s = mk('svg', { x: x - 15, y: y - 15, width: 30, height: 30, viewBox: IKON_VB, overflow: 'visible' });
         s.innerHTML = '<title>' + esc(m.felirat || NEVEK[m.tipus]) + '</title>' + MK[m.tipus].replace(/__C__/g, m.szin || '#888') +
@@ -172,7 +181,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       q('.kmap-panel h2').textContent = c.nev; const rg = q('.kmap-panel .reg'); rg.textContent = r.nev; rg.style.background = r.szin;
       const pid = S.owners[id], pl = S.players.find(p => p.id === pid), rs = RES[c.nyersanyag];
       const ms = S.markers.filter(m => m.megye == id), lst = t => ms.filter(m => t.includes(m.tipus));
-      const li = a => a.length ? a.map(m => `<div class="row"><svg viewBox="${IKON_VB}">${MK[m.tipus].replace(/__C__/g, m.szin || '#888')}</svg>${esc(m.felirat || NEVEK[m.tipus])}${m.szint ? ' ' + (ROM[m.szint] || m.szint) + '. szint' : ''}${m.szam ? ' ×' + m.szam : ''}</div>`).join('') : '<div class="muted">nincs</div>';
+      const li = a => a.length ? a.map(m => `<div class="row"><svg viewBox="${IKON_VB}">${MK[m.tipus].replace(/__C__/g, m.szin || '#888')}</svg>${esc(m.felirat || (m.tipus === 'ut' && m.szomszed != null && byId[m.szomszed] ? 'Út → ' + byId[m.szomszed].nev : NEVEK[m.tipus]))}${m.szint ? ' ' + (ROM[m.szint] || m.szint) + '. szint' : ''}${m.szam ? ' ×' + m.szam : ''}</div>`).join('') : '<div class="muted">nincs</div>';
       q('.pb').innerHTML = `<h4>Tulajdonos</h4>${pl ? `<div class="row"><span class="dot" style="background:${colorOf(pid)}"></span>${esc(pl.nev)}${pid === S.me ? ' (te)' : ''}</div>` : '<div class="muted">gazdátlan</div>'}
         <h4>Termelés</h4>${rs ? `<div class="row"><svg viewBox="0 0 24 24"><use href="#ny_${rs[0]}"/></svg>${rs[1]}</div>` : `<div class="row">${esc(c.nyersanyag)}</div>`}
         <h4>Adatok</h4><div class="row">Népesség: <b>${esc(c.nepesseg)}</b></div><div class="row">Terep: ${esc(c.terep)}</div>
@@ -251,7 +260,9 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       setOwners(own);
       setMarkers([{ megye: id('Budapest'), tipus: 'var', szint: 2, felirat: 'Vár' }, { megye: id('Budapest'), tipus: 'bank', szint: 1 }, { megye: id('Budapest'), tipus: 'kaszarnya' },
         { megye: id('Csongrád'), tipus: 'sereg', szin: colorOf('a'), szam: 5, felirat: 'Saját sereg' }, { megye: id('Csongrád'), tipus: 'varos' },
-        { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'apatsag', szint: 2 }, { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'gyalogos', szin: colorOf('a'), szam: 3 }, { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut' },
+        { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'apatsag', szint: 2 }, { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'gyalogos', szin: colorOf('a'), szam: 3 }, { megye: id('Budapest'), tipus: 'ut', szomszed: id('Pest-Pilis-Solt-Kiskun') }, { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut', szomszed: id('Budapest') },
+        { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut', szomszed: id('Fejér') }, { megye: id('Fejér'), tipus: 'ut', szomszed: id('Pest-Pilis-Solt-Kiskun') }, { megye: id('Fejér'), tipus: 'ut', szomszed: id('Veszprém') },
+        { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut', szomszed: id('Heves') }, { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut', szomszed: id('Csongrád') }, { megye: id('Csongrád'), tipus: 'ut', szomszed: id('Pest-Pilis-Solt-Kiskun') },
         { megye: id('Kolozs'), tipus: 'sereg', szin: colorOf('c'), szam: 7, felirat: 'Hadügyminiszter serege' }, { megye: id('Kolozs'), tipus: 'csata', felirat: 'Csata folyik' }, { megye: id('Kolozs'), tipus: 'agyus', szin: colorOf('c'), szam: 2 },
         { megye: id('Pozsony'), tipus: 'varos' }, { megye: id('Győr'), tipus: 'var', szint: 1 }]);
     }
