@@ -23,7 +23,7 @@
   #nav a{color:var(--accent-ink);text-decoration:underline}
   #nav .who{opacity:.85}
   main{max-width:760px;margin:0 auto;padding:16px}
-  main.wide{max-width:1100px}
+  main.wide{max-width:1500px}
   h2{font-size:1.25rem;margin:24px 0 8px}
   h3{font-size:1.05rem;margin:0 0 6px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
@@ -73,7 +73,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="terkep.js" charset="utf-8"></script>
+<script src="terkep.js?v=20261206c" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -122,14 +122,13 @@
     if (!me) return viewAuth();
     const h = location.hash || '#/';
     if (h.startsWith('#/game/')) return viewGame(h.slice(7));
-    if (h === '#/terkep') return viewMap();
     if (h === '#/admin' && me.is_admin) return viewAdmin();
     return viewHome();
   }
   function renderTop() {
     const nav = document.getElementById('nav');
     if (!me) { nav.innerHTML = ''; return; }
-    nav.innerHTML = `<a href="#/">Játékos tér</a><a href="#/terkep">Térkép</a>${me.is_admin ? '<a href="#/admin">Admin</a>' : ''}
+    nav.innerHTML = `<a href="#/">Játékos tér</a>${me.is_admin ? '<a href="#/admin">Admin</a>' : ''}
       <span class="who">${esc(me.username)}</span><button id="logout" class="ghost">Kilépés</button>`;
     on('logout', 'click', async () => { await sb.auth.signOut(); });
   }
@@ -232,15 +231,6 @@
     });
   }
 
-  // ---------- térkép ----------
-  async function viewMap() {
-    document.querySelector('main').classList.add('wide');
-    $app.innerHTML = `<h2 style="margin-top:4px">A Kárpát-medence térképe</h2>
-      <p class="muted">Húzd a térképet a mozgatáshoz, görgess vagy csipeszd a nagyításhoz, kattints egy megyére az adataiért. A tulajdonosok, épületek és seregek itt még bemutató adatok.</p>
-      <div id="mapbox"></div>`;
-    try { await window.KarpatMap.mount(document.getElementById('mapbox'), {demo:true}); } catch (e) { fail(e); }
-  }
-
   // ---------- egy játék oldala (lobbi) ----------
   async function viewGame(id) {
     $app.innerHTML = '<p class="muted">Betöltés…</p>';
@@ -264,9 +254,9 @@
           ${me.is_admin ? '<button id="del" class="danger">Törlés (admin)</button>' : ''}
         </div>
       </div>
-      ${g.status === 'running' ? '<div id="gamemap"></div><p class="muted">A tisztségek, akciók és a játékmenet a következő fázisban készül el.</p>' : ''}
+      ${g.status === 'running' ? '<div id="gamemap"></div><p class="muted">Bemutató állapot: a térképen látható tulajdonosok, épületek és seregek még példaadatok. A tisztségek, akciók és a játékmenet a következő fázisban készül el.</p>' : ''}
       ${g.status === 'lobby' ? '<p class="muted">Amikor mindenki csatlakozott, a létrehozó elindíthatja a játékot.</p>' : ''}`;
-    if (g.status === 'running') window.KarpatMap.mount(document.getElementById('gamemap')).catch(fail);
+    if (g.status === 'running') window.KarpatMap.mount(document.getElementById('gamemap'), { demo: true }).catch(fail);
     const act = (id_, fn, args, okMsg) => on(id_, 'click', async () => {
       const { error: e } = await sb.rpc(fn, args);
       if (e) return toast(e.message, true);
