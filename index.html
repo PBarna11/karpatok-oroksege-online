@@ -130,8 +130,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="kezdo.js?v=20261208a" charset="utf-8"></script>
-<script src="terkep.js?v=20261208a" charset="utf-8"></script>
+<script src="kezdo.js?v=20261208b" charset="utf-8"></script>
+<script src="terkep.js?v=20261208b" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -255,6 +255,11 @@
       <p style="margin:10px 0 0"><a class="btn" href="#/game/${esc(g.id)}">Megnyitás</a></p>
     </div>`;
   }
+  async function mountMap(host, opts) {
+    const T = await window.KarpatMap.mount(host, opts);
+    if (!T || typeof T.setPlayers !== 'function') throw new Error('A GitHubon a terkep.js régi változata van. Töltsd fel újra a legutóbbi terkep.js-t, majd frissíts (Ctrl+F5).');
+    return T;
+  }
   const RESI = { buza: '🌾', fa: '🪵', vas: '🔩', szen: '🪨', tegla: '🧱' };
   const ii = t => `<span class="ii" tabindex="0" role="button" aria-label="Információ" data-i="${esc(t)}">i</span>`;
   let tipEl = null;
@@ -331,7 +336,7 @@
       const btn = e.target.querySelector('button'); btn.disabled = true;
       try {
         const n = Number(document.getElementById('gm').value);
-        const d = await fetch('terkep3_data.json?v=20261208a').then(r => r.json());
+        const d = await fetch('terkep3_data.json?v=20261208b').then(r => r.json());
         const roles = window.KarpatKezdo.general(d.megyek, n);
         const { data, error } = await sb.rpc('create_game', { p_name: document.getElementById('gn').value, p_max: n, p_roles: roles, p_round_minutes: 1440, p_rounds: 35, p_settings: {} });
         if (error) return toast(error.message, true);
@@ -376,7 +381,7 @@
       ${g.status === 'running' ? '<p class="muted">Bemutató állapot: a tisztségek és kezdő területek már valódiak; az akciók, nyersanyagok és a játékmenet a következő fázisban készül el.</p>' : ''}
       ${g.status === 'lobby' && !RL.length ? '<p class="muted">Ez a játék még a tisztségek bevezetése előtt készült, ezért nincs tisztségválasztás. Az admin hozzon létre egy újat.</p>' : ''}`;
     if (document.getElementById('gamemap')) {
-      window.KarpatMap.mount(document.getElementById('gamemap'), { demo: !RL.length }).then(T => {
+      mountMap(document.getElementById('gamemap'), { demo: !RL.length }).then(T => {
         if (!RL.length) return;
         const label = r => K.ROLE_INFO[r.role].nev + (r.user_id ? ' – ' + (r.profiles?.username ?? '?') : (r.is_bot ? ' – bot' : ''));
         T.setPlayers(RL.map(r => ({ id: r.role, nev: label(r) })), myRole);
@@ -675,7 +680,7 @@
     function visHandler() { if (!document.hidden) { document.title = baseTitle; load(); } }
     await load();
     timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) load(); }, 20000), { _c: () => { document.removeEventListener('visibilitychange', visHandler); document.body.classList.remove('noscroll'); } });
-    try { T = await window.KarpatMap.mount(el('gamemap'), { demo: false, extra: extraFn }); paint(); } catch (e) { fail(e); }
+    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn }); paint(); } catch (e) { fail(e); }
   }
 
   // ---------- admin ----------
