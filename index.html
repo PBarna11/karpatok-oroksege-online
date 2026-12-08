@@ -23,6 +23,7 @@
   #nav a{color:var(--accent-ink);text-decoration:underline}
   #nav .who{opacity:.85}
   main{max-width:760px;margin:0 auto;padding:16px}
+  main.wide{max-width:1500px}
   h2{font-size:1.25rem;margin:24px 0 8px}
   h3{font-size:1.05rem;margin:0 0 6px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
@@ -54,6 +55,69 @@
   #toast.bad{background:var(--bad);color:#fff}
   .placeholder{border:2px dashed var(--line);border-radius:10px;padding:28px 16px;text-align:center;color:var(--muted)}
   a{color:var(--accent)}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:8px 0}
+  .rcard{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+  .rcard.mine{outline:3px solid #16a34a}
+  .rcard p{margin:4px 0 8px;font-size:.92rem}
+  .rcard .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .rcard .chip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1px 9px;font-size:.85rem}
+  .rcard button{padding:7px 14px}
+  .pgrid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1fr);gap:10px;margin:10px 0}
+  @media(max-width:820px){.pgrid{grid-template-columns:1fr}}
+  .money{font-size:2rem;color:var(--accent);line-height:1.1}.money small{font-size:.9rem;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.chips .chip{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1px 9px;font-size:.88rem}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:110px;background:transparent;color:var(--ink);border-color:var(--line);padding:8px 10px;font-size:.9rem}
+  .seg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.seg small{display:block;opacity:.8;font-size:.75rem}
+  .shop{width:100%;border-collapse:collapse;font-size:.92rem}.shop td{padding:3px 4px;border-bottom:1px solid var(--line)}.shop button{padding:3px 10px;font-size:.85rem}
+  .tbl{width:100%;border-collapse:collapse;font-size:.88rem}.tbl th,.tbl td{text-align:left;padding:4px 5px;border-bottom:1px solid var(--line);vertical-align:top}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1px solid #0006}
+  .log{font-size:.88rem;max-height:240px;overflow:auto;margin:0;padding-left:0;list-style:none}.log li{padding:2px 0;border-bottom:1px dotted var(--line)}
+  h4.sec{margin:14px 0 5px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  /* térkép */
+  .kmap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f4ecd4}
+  .kmap-view svg{display:block}
+  .kmap-tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+  .kmap-tools button{width:40px;height:40px;padding:0;font-size:1.25rem;line-height:1;background:rgba(251,246,234,.92);
+                     color:#2b2118;border-color:#b9a77e}
+  .newround{background:#fff7d6;border:2px solid #f0b400;margin-bottom:10px}
+  /* játék: felső sáv, akciók, fülek, lapok */
+  main.wide{padding:8px 10px}
+  .resbar{border-left:8px solid #16a34a;padding:8px 10px;margin:6px 0}
+  .rtitle{margin-bottom:6px}
+  .rgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  @media(min-width:700px){.rgrid2{grid-template-columns:2fr repeat(6,1fr)}.rchip.big{grid-column:span 1}}
+  .rchip{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 2px;line-height:1.15;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-size:.85rem}
+  .rchip.big{grid-column:span 2;flex-direction:row;gap:6px;font-size:1rem;border-color:var(--accent)}
+  .rchip.on{outline:2px solid var(--accent)}
+  .rchip .ri{font-size:1.3rem}.rchip b{font-size:1.05rem}.rchip.big b{font-size:1.5rem}.rchip small{font-size:.68rem;color:var(--muted)}
+  .pop{font-size:.8rem;line-height:1.35;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:-2px 0 6px;max-height:130px;overflow:auto}
+  .ctl{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 12px;margin:6px 0}
+  .ctl .cl{line-height:1.3}.ctl .ca{text-align:center}.ctl button{padding:10px 14px}
+  .dots{display:flex;gap:4px;justify-content:center;margin-bottom:2px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);display:block}.dots i.on{background:var(--accent)}
+  .tabs5{display:flex;gap:6px;margin:8px 0}
+  .tabs5 button{flex:1;display:flex;flex-direction:column;align-items:center;padding:7px 2px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;line-height:1.1}
+  .tabs5 button span{font-size:1.5rem}.tabs5 button small{font-size:.66rem;margin-top:2px}.tabs5 button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}
+  .sheet[hidden],.diceov[hidden]{display:none}
+  .sh-in{max-width:900px;margin:0 auto;padding:0 12px 24px}
+  .sh-h{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:10px;font-size:1.15rem;z-index:2}
+  .sh-h .x{padding:4px 12px;font-size:1.2rem;background:transparent;color:var(--ink);border-color:var(--line)}
+  body.noscroll{overflow:hidden}
+  .stabs{display:flex;gap:6px;margin-bottom:10px}.stabs button{flex:1;background:transparent;color:var(--ink);border-color:var(--line)}.stabs button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .shop td:last-child{white-space:nowrap}.shop button small{display:block;font-size:.66rem;opacity:.85}.shop td{padding:6px 4px}
+  .rank tr{cursor:pointer}.rank tr.me{background:#16a34a22}.rank .rk{width:2em;font-weight:700}.rank .pt{text-align:right;white-space:nowrap}.rank td{padding:9px 5px;font-size:1rem}
+  .bad{color:var(--bad);font-weight:700}
+  .setup{border:2px solid var(--accent)}
+  .placeholder{margin:6px 0}
+  .art{display:flex;gap:6px;align-items:flex-start;margin-bottom:8px}.art textarea{flex:1;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+  .log li.article{background:var(--card);border-left:3px solid var(--gold);padding:4px 8px}
+  .ii{display:inline-flex;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);font:italic 700 .72rem Georgia,serif;align-items:center;justify-content:center;cursor:pointer;vertical-align:middle;margin-left:3px;user-select:none}
+  .tip{position:fixed;z-index:80;background:var(--ink);color:var(--bg);padding:8px 11px;border-radius:8px;font-size:.82rem;line-height:1.35;box-shadow:0 3px 12px #0006}
+  .diceov{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:center;justify-content:center}
+  .dbox{background:var(--card);padding:24px 34px;border-radius:16px;text-align:center;font-size:1.1rem;min-width:240px}
+  .die{font-size:6rem;line-height:1;color:var(--accent)}.die.rolling{animation:tumble .35s linear infinite}.die.done{animation:pop .4s}
+  @keyframes tumble{to{transform:rotate(360deg)}}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+  .setrow{display:grid;grid-template-columns:1fr;gap:2px}
 </style>
 </head>
 <body>
@@ -66,6 +130,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script src="kezdo.js?v=20261208a" charset="utf-8"></script>
+<script src="terkep.js?v=20261208a" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -109,7 +175,9 @@
     me = data; render();
   }
   async function render() {
+    stopTimers();
     renderTop();
+    document.querySelector('main').classList.remove('wide');
     if (!me) return viewAuth();
     const h = location.hash || '#/';
     if (h.startsWith('#/game/')) return viewGame(h.slice(7));
@@ -187,6 +255,50 @@
       <p style="margin:10px 0 0"><a class="btn" href="#/game/${esc(g.id)}">Megnyitás</a></p>
     </div>`;
   }
+  const RESI = { buza: '🌾', fa: '🪵', vas: '🔩', szen: '🪨', tegla: '🧱' };
+  const ii = t => `<span class="ii" tabindex="0" role="button" aria-label="Információ" data-i="${esc(t)}">i</span>`;
+  let tipEl = null;
+  function hideTip() { if (tipEl) { tipEl.remove(); tipEl = null; } }
+  document.addEventListener('click', e => {
+    const i = e.target.closest && e.target.closest('.ii');
+    if (!i) return hideTip();
+    if (tipEl && tipEl._src === i) return hideTip();
+    hideTip(); tipEl = document.createElement('div'); tipEl.className = 'tip'; tipEl.textContent = i.dataset.i; tipEl._src = i; document.body.appendChild(tipEl);
+    const r = i.getBoundingClientRect(), w = Math.min(280, innerWidth - 16); tipEl.style.width = w + 'px';
+    tipEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left - w / 2)) + 'px';
+    const h = tipEl.offsetHeight; tipEl.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+  });
+  window.addEventListener('scroll', hideTip, true);
+  // [kulcs, név, alapérték, min, max, magyarázat, százalék-e]
+  const SETFIELDS = [
+    ['actions', 'Akciók száma körönként', 6, 1, 50, 'Ennyi tevékenységet (termelés, adóváltás, állami vásárlás, később építés és mozgatás) végezhet egy játékos egy körben. A fel nem használt akció elvész.'],
+    ['start_money', 'Kezdő pénz (PB)', 500, 0, 1000000, 'Ennyi PB-vel indul minden játékos.'],
+    ['start_workers', 'Kezdő munkaerő (fő)', 30, 0, 10000, 'Ennyi munkással indul minden játékos. A munkaerőt az építéshez és az egységekhez használjuk majd.'],
+    ['start_res', 'Kezdő nyersanyag (mindegyikből, db)', 0, 0, 10000, 'Ennyi búzával, fával, vasérccel, szénnel és téglával indul mindenki.'],
+    ['worker_price', 'Egy munkás ára az állami boltban (PB)', 20, 1, 10000, 'Ennyi PB-ért vehet egy munkást a játékos az állami boltban.'],
+    ['prod_mult', 'Termelés mérete: dobás × ennyi', 5, 1, 100, 'Egy termelésnél a kockadobás értékét ezzel szorozzuk. Pl. 5 esetén egy hatoldalú kocka 5–30 nyersanyagot ad.'],
+    ['prod_sides', 'A termelő kocka oldalainak száma', 6, 2, 20, 'Hány oldalú kockával dobnak termeléskor. Minél több az oldal, annál nagyobb a szórás.'],
+    ['income_mult', 'Pénzbevétel (% az alapszabályhoz képest)', 100, 0, 1000, 'Minden megye PB-bevételét ennyi százalékon számoljuk. 100 = az alapszabály, 150 = másfélszer annyi PB jön be minden körben, 50 = fele annyi.', true],
+    ['rebel_mult', 'Lázadások gyakorisága (% az alapszabályhoz képest)', 100, 0, 1000, '100 = az alap esélyek (megyénként és körönként: alacsony adónál 1%, normálnál 3%, magasnál 12%). 200 = kétszer olyan gyakori lázadás, 0 = soha nincs lázadás.', true]];
+  const RPRESETS = [[5, 'Teszt: 5 perc'], [60, '1 óra'], [360, '6 óra'], [720, '12 óra'], [1440, '1 nap'], [2880, '2 nap']];
+  function settingsFields(cur) {
+    const set = cur.settings || {}, rm = Number(cur.round_minutes), pre = RPRESETS.some(p => p[0] === rm);
+    return `<label for="sr">A kör hossza ${ii('Ennyi ideje van a játékosoknak egy körben. Válassz a listából, vagy írd be percben az egyéni értéket (1 perc – 14 nap). Az új kör hamarabb is indulhat, ha mindenki végzett.')}</label>
+      <select id="sr">${RPRESETS.map(p => `<option value="${p[0]}" ${p[0] === rm ? 'selected' : ''}>${p[1]}</option>`).join('')}<option value="" ${pre ? '' : 'selected'}>Egyéni (percben, lent)</option></select>
+      <input id="src" type="number" min="1" max="20160" placeholder="Egyéni körhossz percben" value="${pre ? '' : rm}">
+      <label for="st">A körök száma (3–72) ${ii('Ennyi kör után ér véget a játék, és a pontszám dönt.')}</label>
+      <input id="st" type="number" min="3" max="72" value="${cur.total_rounds}">
+      ${SETFIELDS.map(f => { const v = set[f[0]] != null ? set[f[0]] * (f[6] ? 100 : 1) : f[2];
+        return `<label for="s_${f[0]}">${f[1]} ${ii(f[5])}</label><input id="s_${f[0]}" data-set="${f[0]}" type="number" step="any" min="${f[3]}" max="${f[4]}" value="${v}">`; }).join('')}`;
+  }
+  async function saveSettings(id, cur) {
+    const jobs = [], rmNew = Number(document.getElementById('src').value) || Number(document.getElementById('sr').value), stNew = Number(document.getElementById('st').value);
+    if (rmNew !== Number(cur.round_minutes)) jobs.push(['round_minutes', rmNew]);
+    if (stNew !== Number(cur.total_rounds)) jobs.push(['total_rounds', stNew]);
+    SETFIELDS.forEach(f => { const inp = document.getElementById('s_' + f[0]); if (!inp || inp.value === '') return; const v = Number(inp.value) / (f[6] ? 100 : 1), old = (cur.settings || {})[f[0]] != null ? Number((cur.settings || {})[f[0]]) : f[2] / (f[6] ? 100 : 1); if (Math.abs(v - old) > 1e-9) jobs.push([f[0], v]); });
+    for (const j of jobs) { const { error } = await sb.rpc('admin_set', { p_game: id, p_key: j[0], p_value: j[1] }); if (error) throw error; }
+    return jobs.length;
+  }
   async function viewHome() {
     $app.innerHTML = '<p class="muted">Betöltés…</p>';
     const { data: games, error } = await sb.from('games').select(GAME_SEL).order('created_at', { ascending: false });
@@ -205,32 +317,45 @@
       ${mine.length ? mine.map(gameCard).join('') : '<p class="muted">Még nem veszel részt egyetlen játékban sem.</p>'}
       <h2>Csatlakozható játékok</h2>
       ${open.length ? open.map(gameCard).join('') : '<p class="muted">Jelenleg nincs nyitott játék.</p>'}
-      ${me.is_admin ? `<h2>Új játék indítása</h2>
+      ${me.is_admin ? `<h2>Új játék létrehozása</h2>
       <form id="newgame" class="card">
         <label for="gn">A játék neve</label>
         <input id="gn" required minlength="3" maxlength="60" placeholder="pl. Első kör">
-        <label for="gm">Legfeljebb ennyi játékos</label>
-        <select id="gm">${[2,3,4,5,6,7,8].map(n => `<option ${n === 6 ? 'selected' : ''}>${n}</option>`).join('')}</select>
-        <p><button type="submit">Létrehozás</button></p>
+        <label for="gm">Játékosok száma (ennyi tisztség és kezdő terület lesz)</label>
+        <select id="gm">${[2,3,4,5,6,7].map(n => `<option ${n === 6 ? 'selected' : ''}>${n}</option>`).join('')}</select>
+        <p class="muted">A kör hosszát, a körök számát és a többi szabályt a létrehozás után, a játék oldalán állíthatod be.</p>
+        <p><button type="submit">Létrehozás és beállítások</button></p>
       </form>` : '<p class="muted">Új játékot csak az admin hozhat létre.</p>'}`;
     on('newgame', 'submit', async e => {
       e.preventDefault();
-      const { data, error } = await sb.rpc('create_game', {
-        p_name: document.getElementById('gn').value, p_max: Number(document.getElementById('gm').value) });
-      if (error) return toast(error.message, true);
-      location.hash = '#/game/' + data;
+      const btn = e.target.querySelector('button'); btn.disabled = true;
+      try {
+        const n = Number(document.getElementById('gm').value);
+        const d = await fetch('terkep3_data.json?v=20261208a').then(r => r.json());
+        const roles = window.KarpatKezdo.general(d.megyek, n);
+        const { data, error } = await sb.rpc('create_game', { p_name: document.getElementById('gn').value, p_max: n, p_roles: roles, p_round_minutes: 1440, p_rounds: 35, p_settings: {} });
+        if (error) return toast(error.message, true);
+        location.hash = '#/game/' + data;
+      } catch (err) { toast(err.message || String(err), true); } finally { btn.disabled = false; }
     });
   }
 
-  // ---------- egy játék oldala (lobbi) ----------
+  // ---------- egy játék oldala (tisztségválasztó + térkép) ----------
   async function viewGame(id) {
     $app.innerHTML = '<p class="muted">Betöltés…</p>';
-    const { data: g, error } = await sb.from('games').select(GAME_SEL).eq('id', id).single();
+    const [{ data: g, error }, { data: roles }, { data: cur }] = await Promise.all([
+      sb.from('games').select(GAME_SEL).eq('id', id).single(),
+      sb.from('game_roles').select('role,counties,user_id,is_bot,profiles(username)').eq('game_id', id),
+      sb.from('games').select('round_minutes,total_rounds,settings').eq('id', id).single()]);
     if (error || !g) return $app.innerHTML = '<div class="card">Ez a játék nem található. <a href="#/">Vissza a játékos térre</a></div>';
+    if (g.status !== 'lobby' && (roles || []).length) return viewPlay(id, g);
+    const K = window.KarpatKezdo, RL = (roles || []).slice().sort((a, b) => K.ROLES.indexOf(a.role) - K.ROLES.indexOf(b.role));
     const inGame = g.game_players.some(p => p.user_id === me.id);
     const full = g.game_players.length >= g.max_players;
     const canStart = g.status === 'lobby' && inGame && (g.created_by === me.id || me.is_admin);
+    const myRole = (RL.find(r => r.user_id === me.id) || {}).role || null;
     const names = g.game_players.map(p => `<li>${esc(p.profiles?.username ?? '?')}${p.user_id === g.created_by ? ' ★' : ''}</li>`).join('');
+    document.querySelector('main').classList.add('wide');
     $app.innerHTML = `
       <p><a href="#/">← Játékos tér</a></p>
       <div class="card">
@@ -238,19 +363,55 @@
         <p class="muted">${g.game_players.length} / ${g.max_players} játékos · ★ a játék létrehozója</p>
         <ul class="players">${names}</ul>
         <div class="row" style="margin-top:14px">
-          ${g.status === 'lobby' && !inGame ? `<button id="join" ${full ? 'disabled' : ''}>${full ? 'Megtelt' : 'Csatlakozom'}</button>` : ''}
+          ${g.status === 'lobby' && !inGame && !RL.length ? `<button id="join" ${full ? 'disabled' : ''}>${full ? 'Megtelt' : 'Csatlakozom'}</button>` : ''}
           ${g.status === 'lobby' && inGame ? '<button id="leave" class="ghost">Kilépek</button>' : ''}
           ${canStart ? '<button id="start">Játék indítása</button>' : ''}
           ${me.is_admin ? '<button id="del" class="danger">Törlés (admin)</button>' : ''}
         </div>
+        ${g.status === 'lobby' && RL.length ? `<p class="muted" style="margin-bottom:0">${myRole ? 'A tisztséged: <b>' + esc(K.ROLE_INFO[myRole].nev) + '</b> (zölddel látod a térképen). Lemondhatsz róla, és másikat választhatsz.' : 'Válassz tisztséget lent: a kártyára kattintva a térképen is megnézheted a kezdő megyéit. A kimaradó tisztségeket indításkor a gép viszi.'}</p>` : ''}
       </div>
-      ${g.status === 'running' ? '<div class="placeholder">A játéktábla (térkép, tisztségek, akciók) a következő fázisban készül el.<br>A játék elindult, és a résztvevők itt fogják folytatni.</div>' : ''}
-      ${g.status === 'lobby' ? '<p class="muted">Amikor mindenki csatlakozott, a létrehozó elindíthatja a játékot.</p>' : ''}`;
+      ${g.status === 'lobby' && cur ? (me.is_admin ? `<details class="card" id="setcard"><summary><b>⚙️ Játékbeállítások (admin)</b> – körhossz, körök száma, szabályok</summary>${settingsFields(cur)}<p><button id="setsave">Beállítások mentése</button></p></details>`
+        : `<p class="muted">Körhossz: ${dur(cur.round_minutes * 60000)} · ${cur.total_rounds} kör</p>`) : ''}
+      ${RL.length ? '<div id="gamemap"></div><h2>Tisztségek</h2><div id="roles" class="rgrid"></div>' : (g.status === 'running' ? '<div id="gamemap"></div>' : '')}
+      ${g.status === 'running' ? '<p class="muted">Bemutató állapot: a tisztségek és kezdő területek már valódiak; az akciók, nyersanyagok és a játékmenet a következő fázisban készül el.</p>' : ''}
+      ${g.status === 'lobby' && !RL.length ? '<p class="muted">Ez a játék még a tisztségek bevezetése előtt készült, ezért nincs tisztségválasztás. Az admin hozzon létre egy újat.</p>' : ''}`;
+    if (document.getElementById('gamemap')) {
+      window.KarpatMap.mount(document.getElementById('gamemap'), { demo: !RL.length }).then(T => {
+        if (!RL.length) return;
+        const label = r => K.ROLE_INFO[r.role].nev + (r.user_id ? ' – ' + (r.profiles?.username ?? '?') : (r.is_bot ? ' – bot' : ''));
+        T.setPlayers(RL.map(r => ({ id: r.role, nev: label(r) })), myRole);
+        const own = {}; RL.forEach(r => r.counties.forEach(c => { own[c] = r.role; })); T.setOwners(own);
+        if (g.status === 'running') { const mk = []; RL.forEach(r => r.counties.forEach(c => mk.push({ megye: c, tipus: 'gyalogos', szin: T.colorOf(r.role), szam: 1, felirat: 'Gyalogos hadosztály' }))); T.setMarkers(mk); }
+        const box = document.getElementById('roles'); if (!box) return;
+        box.innerHTML = RL.map(r => {
+          const info = K.ROLE_INFO[r.role], mine = r.user_id === me.id, taken = r.user_id && !mine;
+          const who = r.user_id ? 'választotta: ' + esc(r.profiles?.username ?? '?') : (g.status === 'running' ? 'bot viszi' : 'szabad');
+          const chips = r.counties.map(c => { const m = T.byId[c]; return m ? `<span class="chip">${esc(m.nev)} · ${esc(String(m.nyersanyag).replace(/\(.*/, ''))}</span>` : ''; }).join('') || '<span class="muted">nincs kezdő megyéje</span>';
+          return `<div class="rcard ${mine ? 'mine' : ''}" data-r="${r.role}" style="border-left-color:${T.colorOf(r.role)}">
+            <div class="row"><b style="flex:1">${esc(info.nev)}</b><span class="badge">${who}</span></div>
+            <p>${esc(info.rovid)}</p><div class="chips">${chips}</div>
+            ${g.status === 'lobby' ? (mine ? '<button data-a="release" class="ghost">Lemondok</button>' : (!taken && (inGame || !full) ? '<button data-a="choose">Ezt választom</button>' : '')) : ''}
+          </div>`; }).join('');
+        box.querySelectorAll('.rcard').forEach(c => c.addEventListener('click', async ev => {
+          const r = RL.find(x => x.role === c.dataset.r), btn = ev.target.closest('button');
+          if (btn) {
+            const { error: e } = await sb.rpc(btn.dataset.a === 'choose' ? 'choose_role' : 'release_role', btn.dataset.a === 'choose' ? { p_game: id, p_role: r.role } : { p_game: id });
+            if (e) return toast(e.message, true); return viewGame(id);
+          }
+          T.focus(r.counties); T.pulse(r.counties); document.getElementById('gamemap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }));
+      }).catch(fail);
+    }
     const act = (id_, fn, args, okMsg) => on(id_, 'click', async () => {
       const { error: e } = await sb.rpc(fn, args);
       if (e) return toast(e.message, true);
       if (okMsg) toast(okMsg);
       if (fn === 'leave_game' || fn === 'admin_delete_game') location.hash = '#/'; else viewGame(id);
+    });
+    on('setsave', 'click', async e => {
+      e.target.disabled = true;
+      try { const n = await saveSettings(id, cur); toast(n ? 'A beállítások elmentve.' : 'Nem változott semmi.'); viewGame(id); }
+      catch (er) { toast(er.message || String(er), true); e.target.disabled = false; }
     });
     act('join', 'join_game', { p_game: id });
     act('leave', 'leave_game', { p_game: id });
@@ -261,6 +422,260 @@
       if (e) return toast(e.message, true);
       location.hash = '#/';
     });
+  }
+
+  // ---------- futó játék: állapot, akciók, bolt ----------
+  let timers = [];
+  function stopTimers() { timers.forEach(t => { if (t && t._c) t._c(); else clearInterval(t); }); timers = []; }
+  const RESL = ['buza', 'fa', 'vas', 'szen', 'tegla'];
+  const RESN = { buza: 'Búza', fa: 'Fa', vas: 'Vasérc', szen: 'Szén', tegla: 'Tégla' };
+  const TAXN = { low: ['Alacsony', '×0,7 bevétel · 1% lázadás'], normal: ['Normál', '×1,0 bevétel · 3% lázadás'], high: ['Magas', '×1,35 bevétel · 12% lázadás'] };
+  const tierPrice = i => i < 10 ? 12 : i < 20 ? 18 : i < 30 ? 27 : 40;
+  const fmt = n => Math.floor(Number(n)).toLocaleString('hu-HU');
+  function dur(ms) {
+    if (ms <= 0) return 'most jár le';
+    const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+    return (d ? d + ' nap ' : '') + (h ? h + ' óra ' : '') + (m % 60) + ' perc' + (m < 5 ? ' ' + Math.floor(ms / 1000 % 60) + ' mp' : '');
+  }
+  async function viewPlay(id, g) {
+    const K = window.KarpatKezdo;
+    document.querySelector('main').classList.add('wide');
+    $app.innerHTML = `<div id="pv"><p style="margin:4px 0"><a href="#/">← Játékos tér</a></p>
+      <div id="banner"></div><div id="setupbox"></div>
+      <div class="card resbar" id="resbar"></div><div id="respop"></div>
+      <div class="card ctl" id="ctl"></div>
+      <div id="gamemap"></div>
+      <nav class="tabs5" id="tabs"></nav>
+      <div class="sheet" id="sheet" hidden></div><div class="diceov" id="dice" hidden></div></div>`;
+    const el = s => document.getElementById(s);
+    const baseTitle = document.title;
+    let V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper' }, draft = '';
+    async function call(fn, args, okFn) {
+      const { data, error } = await sb.rpc(fn, args);
+      if (error) toast(error.message, true); else if (okFn) okFn(data);
+      await load();
+    }
+    async function load() {
+      if (loading) return; loading = true;
+      try {
+        const { data, error } = await sb.rpc('game_view', { p_game: id });
+        if (error) return toast(error.message, true);
+        V = data; V._t = Date.now(); checkNew(); paint();
+      } finally { loading = false; }
+    }
+    // ---- értesítés új körről ----
+    const nkey = 'karpat_round_' + id;
+    function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), gn = a.createGain(); o.connect(gn); gn.connect(a.destination); o.frequency.value = 660; gn.gain.value = 0.15; o.start(); setTimeout(() => { o.frequency.value = 880; }, 180); setTimeout(() => { o.stop(); a.close(); }, 420); } catch (e) {} }
+    function checkNew() {
+      const gm = V.game; if (V.me == null) return;
+      let last = null; try { last = localStorage.getItem(nkey); } catch (e) {}
+      const cur = gm.status === 'finished' ? 'f' : String(gm.round_no);
+      if (last !== null && last !== cur) {
+        const text = gm.status === 'finished' ? 'A játék véget ért!' : (gm.round_no === 1 && last === '0' ? 'Elindult az 1. kör!' : 'Új kör kezdődött: ' + gm.round_no + '. kör – újra van akciód!');
+        el('banner').innerHTML = `<div class="card newround"><b>🔔 ${esc(text)}</b> <button id="bn_ok" class="ghost" style="margin-left:10px">Rendben</button></div>`;
+        el('bn_ok').onclick = () => { el('banner').innerHTML = ''; document.title = baseTitle; };
+        document.title = '🔔 ' + text; beep(); toast(text);
+        try { if ('Notification' in window && Notification.permission === 'granted') new Notification('A Kárpátok öröksége', { body: text + ' (' + g.name + ')' }); } catch (e) {}
+      }
+      try { localStorage.setItem(nkey, cur); } catch (e) {}
+    }
+    // ---- segédek ----
+    const mr = () => V.roles.find(r => r.role === V.me);
+    const rname = r => K.ROLE_INFO[r.role].nev + (r.username ? ' – ' + r.username : r.is_bot ? ' – bot' : '');
+    const cname = c => (T && T.byId[c]) ? T.byId[c].nev : 'megye ' + c;
+    const cresKey = c => { const n = (T && T.byId[c]) ? String(T.byId[c].nyersanyag) : ''; return n.indexOf('búza') >= 0 ? 'buza' : n.indexOf('fa') === 0 ? 'fa' : n.indexOf('vas') >= 0 ? 'vas' : n.indexOf('szén') >= 0 ? 'szen' : n.indexOf('tégla') >= 0 ? 'tegla' : 'barmi'; };
+    const resLabel = k => k === 'barmi' ? '🎁 bármi (a legkisebb készlet)' : RESI[k] + ' ' + RESN[k];
+    const myColor = () => (T && V && V.me) ? T.colorOf(V.me) : '#16a34a';
+    const taxMult = t => ({ low: 0.7, normal: 1, high: 1.35 }[t] || 1);
+    function paintMap() {
+      if (!T) return;
+      T.setPlayers(V.roles.map(r => ({ id: r.role, nev: rname(r) })), V.me);
+      const own = {}; V.counties.forEach(c => { if (c.owner) own[c.id] = c.owner; }); T.setOwners(own);
+      const mk = [], ownerOf = {}; V.counties.forEach(c => { ownerOf[c.id] = c.owner; });
+      V.buildings.forEach(b => mk.push({ megye: b.county, tipus: b.type, szin: T.colorOf(ownerOf[b.county]) }));
+      V.units.forEach(u => {
+        if (u.gy) mk.push({ megye: u.county, tipus: 'gyalogos', szin: T.colorOf(u.owner), szam: u.gy, felirat: K.ROLE_INFO[u.owner].nev + ' gyalogosai' });
+        if (u.ag) mk.push({ megye: u.county, tipus: 'agyus', szin: T.colorOf(u.owner), szam: u.ag, felirat: K.ROLE_INFO[u.owner].nev + ' ágyúsai' });
+      });
+      V.counties.forEach(c => { if (c.rebel) mk.push({ megye: c.id, tipus: 'csata', felirat: 'Lázadás' }); });
+      T.setMarkers(mk);
+    }
+    function extraFn(c) {
+      if (!V) return '';
+      const pop = Number(c.nepesseg) || 0, gc = V.counties.find(x => x.id === c.id), nb = V.buildings.filter(b => b.county === c.id).length, base = pop * 55 + nb * 25, m = mr();
+      let h = `<h4>Pénzbevétel</h4><div class="row">Alap adó: <b>${base} PB / kör</b></div><div class="muted">népesség ${pop} × 55${nb ? ' + ' + nb + ' épület × 25' : ''}</div>`;
+      if (gc && m && gc.owner === m.role) h += gc.rebel ? '<div class="row"><b>Lázad – most nem ad adót.</b></div>' : `<div class="row">A jelenlegi adószinttel (${TAXN[m.tax][0].toLowerCase()}): <b>${Math.round(base * taxMult(m.tax))} PB / kör</b></div>`;
+      return h + `<h4>Pontérték</h4><div class="row"><b>${2 + pop} pont</b> <span class="muted">(2 + népesség)</span></div>`;
+    }
+    // ---- fölső sáv: készletek ----
+    function paintBars() {
+      const gm = V.game, run = gm.status === 'running', setup = run && gm.round_no === 0, cfg = gm.settings, m = mr();
+      const humans = V.roles.filter(r => !r.is_bot && r.user_id), rdy = humans.filter(r => setup ? r.setup_done : r.ready).length;
+      const rb = el('resbar');
+      if (!m) { rb.style.display = ''; rb.innerHTML = '<b>Nézelődő vagy</b> <span class="muted">– ebben a játékban nincs tisztséged.</span>'; }
+      else {
+        rb.style.borderLeftColor = myColor();
+        rb.innerHTML = `<div class="rtitle"><b>${esc(K.ROLE_INFO[m.role].nev)}</b> ${ii('A készleteid. Bármelyikre kattintva megnézheted, melyik körben mennyit kaptál. A pénzre kattintva a bevétel összesítője jelenik meg.')}</div>
+          <div class="rgrid2">
+          <button class="rchip big ${pop === 'money' ? 'on' : ''}" data-pop="money"><span class="ri">🪙</span><b id="money">${fmt(m.money)}</b><small>PB ▾</small></button>
+          ${RESL.map(r => `<button class="rchip ${pop === r ? 'on' : ''}" data-pop="${r}" title="${RESN[r]}"><span class="ri">${RESI[r]}</span><b>${m.res[r]}</b><small>${RESN[r]}</small></button>`).join('')}
+          <button class="rchip ${pop === 'workers' ? 'on' : ''}" data-pop="workers"><span class="ri">👷</span><b>${m.workers}</b><small>Munkaerő</small></button></div>`;
+        paintPop();
+      }
+      const ct = el('ctl');
+      if (!run) ct.innerHTML = '<b>A játék véget ért.</b> A végeredményt a 🏆 Ranglistán látod.';
+      else if (setup) ct.innerHTML = `<div class="cl"><b>Kezdés: letelepedés</b><br><span class="muted">határidő: <span id="cd"></span> · kész: ${rdy}/${humans.length}</span></div>`;
+      else {
+        const n = Number(cfg.actions), left = m ? m.actions_left : 0;
+        ct.innerHTML = `<div class="cl"><b>${gm.round_no}. kör</b> <span class="muted">/ ${gm.total_rounds}</span> ${ii('Az új kör azonnal indul, ha minden játékos felhasználta az akcióit vagy befejezte a körét; különben a határidőkor. A fel nem használt akció a kör végén elvész.')}<br><span class="muted">⏱ <span id="cd"></span> · kész: ${rdy}/${humans.length}</span></div>
+          ${m ? `<div class="ca"><div class="dots" title="${left} akciód maradt">${Array.from({ length: Math.min(n, 12) }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('')}${n > 12 ? '+' : ''}</div><b>Akció: ${left}/${n}</b> ${ii('Egy akció: egy megye termelése, adószint-váltás vagy az állami boltból vett minden megkezdett 10 db nyersanyag. Később az építés, toborzás és mozgatás is akció lesz.')}</div>
+          <button id="endturn" class="${m.ready ? 'ghost' : ''}" ${m.ready ? 'disabled' : ''}>${m.ready ? '✓ Kész vagy' : 'Befejeztem a körömet'}</button>` : ''}`;
+        el('endturn') && (el('endturn').onclick = () => { if (confirm('Biztosan befejezed a köröd? A megmaradt akcióid elvesznek.')) call('end_turn', { p_game: id }); });
+      }
+      // letelepedés
+      const sb_ = el('setupbox');
+      if (setup && m && !m.setup_done) {
+        const mine = V.counties.filter(c => c.owner === m.role).map(c => c.id);
+        sel.city = mine.includes(sel.city) ? sel.city : mine[0]; sel.extra = mine.includes(sel.extra) ? sel.extra : mine[0];
+        const opts = v => mine.map(c => `<option value="${c}" ${c === v ? 'selected' : ''}>${esc(cname(c))} (${esc(RESN[cresKey(c)] || 'bármi')})</option>`).join('');
+        sb_.innerHTML = `<div class="card setup"><h3>🏰 Telepedj le!</h3><p>Minden megyédben van 1 gyalogos. Válaszd ki, <b>hol épüljön a városod</b>, és hova kerüljön a <b>+1 gyalogos</b>. ${ii('A város adja az első épületet (és pontot), a gyalogosok pedig segítenek leverni a lázadásokat. Mindkettőt a saját megyéid közül választhatod.')}</p>
+          <label for="s_city">A városod helye</label><select id="s_city">${opts(sel.city)}</select>
+          <label for="s_extra">Az extra gyalogos helye</label><select id="s_extra">${opts(sel.extra)}</select>
+          <p><button id="settle">Letelepedés</button></p></div>`;
+        const sc = el('s_city'), se = el('s_extra');
+        sc.onchange = () => { sel.city = Number(sc.value); T && (T.focus([sel.city]), T.pulse([sel.city])); }; se.onchange = () => { sel.extra = Number(se.value); T && (T.focus([sel.extra]), T.pulse([sel.extra])); };
+        el('settle').onclick = () => call('place_start', { p_game: id, p_city: Number(sc.value), p_extra: Number(se.value) });
+      } else if (setup && m) sb_.innerHTML = '<div class="card">✓ Letelepedtél. Várjuk a többi játékost…</div>'; else sb_.innerHTML = '';
+      el('tabs').innerHTML = [['rank', '🏆', 'Ranglista'], ['prod', '🎲', 'Termelés'], ['trade', '⚖️', 'Kereskedelem'], ['build', '🏗️', 'Építés'], ['news', '📰', 'Napló']].concat(me.is_admin ? [['adm', '⚙️', 'Admin']] : [])
+        .map(t => `<button data-tab="${t[0]}" class="${tab === t[0] ? 'on' : ''}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join('');
+    }
+    function paintPop() {
+      const box = el('respop'), m = mr(); if (!pop || !m) { box.innerHTML = ''; return; }
+      let h = '';
+      if (pop === 'money') {
+        const net = Number(m.income) - Number(m.upkeep);
+        h = `<b>Összes termelés: +${fmt(m.income)}</b> · hadsereg fenntartása: −${fmt(m.upkeep)} · <b>nettó: ${net >= 0 ? '+' : ''}${fmt(net)} PB/kör</b> <span class="muted">(adó: ${TAXN[m.tax][0].toLowerCase()}, plafon: ${fmt(3 * m.income)})</span><br>` +
+          (V.income_rows || []).map(r => `<span class="muted">${esc(r.county)}${r.rebel ? ' (lázad)' : ''}:</span> +${fmt(r.amount)}`).join(' · ');
+      } else {
+        const rows = V.ledger.filter(l => l.res === pop), by = {};
+        rows.forEach(l => { (by[l.round] = by[l.round] || []).push(l); });
+        h = Object.keys(by).sort((a, b) => b - a).map(r => `<div><b>${r}. kör:</b> ${by[r].map(l => `${l.delta > 0 ? '+' : ''}${l.delta} <span class="muted">${esc(l.note)}</span>`).join(' · ')}</div>`).join('') || '<span class="muted">Még nem érkezett ilyen bevétel.</span>';
+        h = `<b>${pop === 'workers' ? 'Munkaerő' : RESN[pop]} – előzmények</b><br>` + h;
+      }
+      box.innerHTML = `<div class="pop">${h}</div>`;
+    }
+    // ---- előugró lapok (fülek) ----
+    const TABN = { adm: '⚙️ Admin: beállítások', rank: '🏆 Ranglista', prod: '🎲 Termelés', trade: '⚖️ Kereskedelem', build: '🏗️ Építés és hadsereg', news: '📰 Napló' };
+    function subtabs(key, list) { return `<div class="stabs">${list.map(s => `<button data-sub="${key}:${s[0]}" class="${sub[key] === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>`; }
+    const costOf = (used, q) => { let c = 0; for (let i = used; i < used + q; i++) c += tierPrice(i); return c; };
+    function tabRank() {
+      const rows = V.roles.slice().sort((a, b) => b.score - a.score);
+      return `<p class="muted" style="margin:0 0 8px">A pontok a játék közben folyamatosan számolódnak. Kattints egy játékosra, hogy a térkép az ő területeire ugorjon. ${ii('Pont jár: a megyékért (2 + népesség, vagyis 3–7 pont megyénként), épületekért (város 3, kaszárnya 2), egységekért (gyalogos 1, ágyús 2) és a munkaerőért (20 fő = 1 pont). Mások pénzét és készletét nem látod.')}</p>
+        <table class="tbl rank">${rows.map((r, i) => `<tr data-focus="${r.role}" class="${r.role === V.me ? 'me' : ''}"><td class="rk">${i + 1}.</td><td><span class="dot" style="background:${T ? T.colorOf(r.role) : '#888'}"></span><b>${esc(K.ROLE_INFO[r.role].nev)}</b> <span class="muted">${esc(r.username || (r.is_bot ? 'bot' : '?'))}</span></td><td class="pt"><b>${r.score}</b> pont</td></tr>`).join('')}</table>`;
+    }
+    function tabProd() {
+      const m = mr(); if (!m) return '<p class="muted">Nincs tisztséged.</p>';
+      const cfg = V.game.settings, myC = V.counties.filter(c => c.owner === m.role), run = V.game.status === 'running' && V.game.round_no > 0;
+      const TX = { low: ['Alacsony', 1], normal: ['Normál', 3], high: ['Magas', 12] };
+      return `<h4 class="sec">Adószint a következő körre ${ii('A választás a következő körtől hat, és 1 akcióba kerül. A magas adó több PB-t hoz, de a megyéid nagyobb eséllyel lázadnak fel (körönként és megyénként). A lázadó megye nem termel és nem ad adót, amíg le nem verik; a megyében álló egységek segítenek a leverésben.')}</h4>
+        <div class="seg">${['low', 'normal', 'high'].map(t => `<button data-tax="${t}" class="${m.tax_next === t ? 'on' : ''}" ${run ? '' : 'disabled'}>${TX[t][0]}${m.tax === t ? ' (most)' : ''}<small>bevétel ×${taxMult(t)} · lázadás ${TX[t][1]}%</small></button>`).join('')}</div>
+        <p class="muted" style="margin:4px 0 12px">${m.tax_next === m.tax ? 'Most és a következő körben is: ' + TAXN[m.tax][0].toLowerCase() + ' adó.' : 'Most: ' + TAXN[m.tax][0].toLowerCase() + ' adó. A következő körtől: ' + TAXN[m.tax_next][0].toLowerCase() + '.'}</p>
+        <h4 class="sec">Termelés – akciók: ${m.actions_left} / ${cfg.actions} ${ii('Egy termelés 1 akció. Egy megye körönként egyszer termelhet. A mennyiség kockadobás × ' + cfg.prod_mult + ', tehát ' + cfg.prod_mult + '–' + cfg.prod_mult * cfg.prod_sides + ' nyersanyag, és mindig a megye saját nyersanyagát adja. Budapest bármilyen nyersanyagot adhat: a legkisebb készletedet növeli.')}</h4>
+        <table class="shop">${myC.map(c => { const done = m.produced.includes(c.id), k = cresKey(c.id);
+          return `<tr><td><b>${esc(cname(c.id))}</b></td><td>${resLabel(k)}</td><td style="text-align:right">${c.rebel ? '<span class="bad">lázad</span>' : done ? '<span class="muted">✓ termelt</span>' : `<button data-prod="${c.id}" ${(!run || m.actions_left < 1) ? 'disabled' : ''}>🎲 Termel</button>`}</td></tr>`; }).join('')}</table>`;
+    }
+    function tabTrade() {
+      const m = mr(); if (!m) return '<p class="muted">Nincs tisztséged.</p>';
+      const st = sub.trade, run = V.game.status === 'running' && V.game.round_no > 0, used = m.quota || {}, price = V.game.settings.worker_price;
+      let h = subtabs('trade', [['state', '🏛️ Állami bolt'], ['person', '🤝 Személyközi'], ['market', '📦 Közös piac']]);
+      if (st === 'state') {
+        h += `<p class="muted" style="margin:0 0 6px">Pénzért vásárolhatsz nyersanyagot. ${ii('Nyersanyagonként körönként legfeljebb 40 db vehető, lépcsős áron (10 db 12, 10 db 18, 10 db 27, 10 db 40 PB). A vásárlás akcióba kerül: a körben ebből a nyersanyagból vett mennyiség minden megkezdett 10 darabja 1 akció. Az ár minden kör elején visszaáll.')}</p>
+          <table class="shop">${RESL.map(r => { const u = used[r] || 0, left = 40 - u;
+            const b = q => { const need = Math.ceil((u + q) / 10) - Math.ceil(u / 10), dis = !run || left < q || m.actions_left < need; return `<button data-buy="${r}" data-n="${q}" ${dis ? 'disabled' : ''}>+${q}<small> ${fmt(costOf(u, Math.min(q, left)))} PB${need ? ' · 1 akció' : ''}</small></button>`; };
+            return `<tr><td>${RESI[r]} <b>${RESN[r]}</b></td><td class="muted">${left > 0 ? tierPrice(u) + ' PB/db' : 'elfogyott'} · még ${left} db</td><td style="text-align:right">${b(5)} ${b(10)}</td></tr>`; }).join('')}
+            <tr><td>👷 <b>Munkaerő</b></td><td class="muted">${price} PB/fő · nem kerül akcióba</td><td style="text-align:right"><button data-worker="1" ${run ? '' : 'disabled'}>+1</button> <button data-worker="10" ${run ? '' : 'disabled'}>+10</button></td></tr></table>`;
+      } else h += `<div class="placeholder">${st === 'person' ? '🤝 Személyes ajánlat egy kijelölt játékosnak, lejárati idővel.' : '📦 Nyílt piac: bárki által feladott ajánlatok, az áru a feladáskor zárolódik.'}<br><span class="muted">Ez a következő szeletben készül el.</span> ${ii('Mindkét fajta kereskedelem után 5% illeték megy az államnak.')}</div>`;
+      return h;
+    }
+    function tabBuild() {
+      const m = mr(); if (!m) return '';
+      const mine = V.counties.filter(c => c.owner === m.role).map(c => c.id);
+      const rows = mine.map(c => { const bs = V.buildings.filter(b => b.county === c).map(b => ({ varos: 'város', kaszarnya: 'kaszárnya', bank: 'bank' }[b.type] || b.type)), u = V.units.find(x => x.county === c && x.owner === m.role);
+        return `<tr><td><b>${esc(cname(c))}</b></td><td>${bs.join(', ') || '–'}</td><td>${u ? (u.gy ? u.gy + ' gyalogos' : '') + (u.ag ? ' ' + u.ag + ' ágyús' : '') : '–'}</td></tr>`; }).join('');
+      return `<div class="placeholder">🏗️ Építés és hadsereg-toborzás<br><span class="muted">Ez a következő szeletben készül el: épületek (város, kaszárnya, bank…), gyalogos és ágyús egységek, mozgatás.</span> ${ii('Az építés és a toborzás akcióba fog kerülni, nyersanyagot és munkaerőt használ. A térképen a megyére kattintva is elérhető lesz.')}</div>
+        <h4 class="sec">Jelenlegi állomány</h4><table class="tbl"><tr><th>Megye</th><th>Épület</th><th>Egység</th></tr>${rows}</table>`;
+    }
+    function tabAdmin() {
+      const cur = { round_minutes: V.game.round_minutes, total_rounds: V.game.total_rounds, settings: V.game.settings };
+      return `<p class="muted" style="margin:0 0 6px">A módosítás azonnal érvényes, a következő számolástól.</p>${settingsFields(cur)}<p><button id="admsave">Mentés</button></p>`;
+    }
+    function tabNews() {
+      const s = sub.news;
+      let h = subtabs('news', [['paper', '📰 Hírlap'], ['mine', '📒 Saját napló']]);
+      if (s === 'paper') {
+        const by = {};
+        V.news.forEach(n => { (by[n.round] = by[n.round] || []).push({ t: 'n', msg: n.msg }); });
+        V.articles.forEach(a => { (by[a.round] = by[a.round] || []).push({ t: 'a', who: K.ROLE_INFO[a.role].nev, body: a.body }); });
+        h += `<div class="art"><textarea id="art" maxlength="400" rows="2" placeholder="Írj egy cikket a közös hírlapba… ${''}">${esc(draft)}</textarea><button id="artgo">Közzététel</button> ${ii('A cikket minden játékos látja a hírlapban. Körönként legfeljebb 3 cikket tehetsz közzé, egyenként legfeljebb 400 karakter.')}</div>` +
+          (Object.keys(by).sort((a, b) => b - a).map(r => `<h4 class="sec">${r}. kör</h4><ul class="log">${by[r].map(x => x.t === 'a' ? `<li class="article">✎ <b>${esc(x.who)}:</b> ${esc(x.body)}</li>` : `<li>${esc(x.msg)}</li>`).join('')}</ul>`).join('') || '<p class="muted">Még nincs hír.</p>');
+      } else h += `<p class="muted" style="margin:0 0 6px">Csak te látod. ${ii('A saját termeléseid, vásárlásaid és a megyéidet érintő események.')}</p><ul class="log">${V.mylog.map(l => `<li><span class="muted">${l.round}. kör</span> · ${esc(l.msg)}</li>`).join('') || '<li class="muted">Még nincs bejegyzés.</li>'}</ul>`;
+      return h;
+    }
+    function paintSheet() {
+      const sh = el('sheet'); if (!tab) { sh.hidden = true; document.body.classList.remove('noscroll'); return; }
+      const old = sh.querySelector('.sh-b'), st = old ? old.scrollTop : 0;
+      const body = { adm: tabAdmin, rank: tabRank, prod: tabProd, trade: tabTrade, build: tabBuild, news: tabNews }[tab]();
+      sh.hidden = false; document.body.classList.add('noscroll');
+      sh.innerHTML = `<div class="sh-in"><div class="sh-h"><b>${TABN[tab]}</b><button class="x" id="sh_x" aria-label="Bezár">✕</button></div><div class="sh-b">${body}</div></div>`;
+      const nb = sh.querySelector('.sh-b'); nb.scrollTop = st;
+      const ta = el('art'); if (ta) ta.oninput = () => { draft = ta.value; };
+    }
+    function paint() {
+      paintMap(); paintBars(); if (!(tab === 'adm' && !el('sheet').hidden)) paintSheet(); tick();
+    }
+    function tick() {
+      if (!V) return;
+      const gm = V.game, el_ = Date.now() - V._t, m = mr();
+      if (gm.status === 'running') {
+        const rem = Date.parse(gm.round_deadline) - Date.parse(gm.now) - el_, cd = el('cd'); if (cd) cd.textContent = dur(rem);
+        if (rem <= -1500 && !loading && el_ > 3000) load();
+        if (m && gm.round_no > 0) { const rate = (Number(m.income) - Number(m.upkeep)) / (gm.round_minutes * 60000), cap = 3 * Number(m.income);
+          let v = Number(m.money) + rate * el_; if (v > cap) v = Math.max(cap, Number(m.money)); const mn = el('money'); if (mn) mn.textContent = fmt(Math.max(0, v)); }
+      }
+    }
+    // ---- dobókocka ----
+    async function rollProduce(cid) {
+      const dice = el('dice'), faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+      dice.hidden = false; dice.innerHTML = '<div class="dbox"><div class="die rolling" id="die">⚀</div><div id="dtxt">Dobás…</div></div>';
+      let n = 0; const iv = setInterval(() => { const d = el('die'); if (d) d.textContent = faces[n++ % 6]; }, 90), t0 = Date.now();
+      const { data, error } = await sb.rpc('produce', { p_game: id, p_county: cid });
+      await new Promise(r => setTimeout(r, Math.max(0, 1100 - (Date.now() - t0)))); clearInterval(iv);
+      if (error) { dice.hidden = true; toast(error.message, true); return load(); }
+      const d = el('die'); d.classList.remove('rolling'); d.classList.add('done'); d.textContent = data.roll <= 6 ? faces[data.roll - 1] : data.roll;
+      el('dtxt').innerHTML = `<b>Dobás: ${data.roll}</b><br>+${data.amount} ${RESI[data.res] || ''} ${RESN[data.res] || data.res}<br><small>${esc(data.county)} → hozzáadva a készletedhez</small>`;
+      const close = () => { dice.hidden = true; load(); }; dice.onclick = close; setTimeout(close, 2200);
+    }
+    // ---- események ----
+    el('pv').addEventListener('click', e => {
+      const t = e.target;
+      if (t.closest('[data-pop]')) { const k = t.closest('[data-pop]').dataset.pop; pop = pop === k ? null : k; paintBars(); return; }
+      if (t.closest('[data-tab]')) { const k = t.closest('[data-tab]').dataset.tab; tab = tab === k ? null : k; paintBars(); paintSheet(); return; }
+      if (t.closest('#sh_x')) { tab = null; paintBars(); paintSheet(); return; }
+      const sbt = t.closest('[data-sub]'); if (sbt) { const [a, b] = sbt.dataset.sub.split(':'); sub[a] = b; paintSheet(); return; }
+      const f = t.closest('[data-focus]'); if (f && T) { const ids = V.counties.filter(c => c.owner === f.dataset.focus).map(c => c.id); tab = null; paintBars(); paintSheet(); if (ids.length) { T.focus(ids); T.pulse(ids); } el('gamemap').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      const b = t.closest('button'); if (!b || !el('sheet').contains(b)) return;
+      if (b.dataset.tax) call('set_tax', { p_game: id, p_level: b.dataset.tax });
+      else if (b.dataset.prod) rollProduce(Number(b.dataset.prod));
+      else if (b.dataset.buy) call('buy_state', { p_game: id, p_res: b.dataset.buy, p_qty: Number(b.dataset.n) });
+      else if (b.dataset.worker) call('buy_worker', { p_game: id, p_qty: Number(b.dataset.worker) });
+      else if (b.id === 'admsave') { b.disabled = true; saveSettings(id, { round_minutes: V.game.round_minutes, total_rounds: V.game.total_rounds, settings: V.game.settings }).then(n => { toast(n ? 'Elmentve.' : 'Nem változott semmi.'); load(); paintSheet(); }).catch(er => { toast(er.message || String(er), true); b.disabled = false; }); }
+      else if (b.id === 'artgo') { const v = draft.trim(); if (v) call('publish_article', { p_game: id, p_body: v }, () => { draft = ''; toast('A cikk megjelent a hírlapban.'); }); }
+    });
+    document.addEventListener('visibilitychange', visHandler);
+    function visHandler() { if (!document.hidden) { document.title = baseTitle; load(); } }
+    await load();
+    timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) load(); }, 20000), { _c: () => { document.removeEventListener('visibilitychange', visHandler); document.body.classList.remove('noscroll'); } });
+    try { T = await window.KarpatMap.mount(el('gamemap'), { demo: false, extra: extraFn }); paint(); } catch (e) { fail(e); }
   }
 
   // ---------- admin ----------
