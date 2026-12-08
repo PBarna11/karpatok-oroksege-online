@@ -1,272 +1,131 @@
-// Jelölő-ikonok (32×32). __C__ = játékos színe
-window.KARPAT_IKONOK = {
-varos:'<ellipse cx="16" cy="28" rx="13" ry="2.2" fill="#0003"/><g stroke="#3a2815" stroke-width="1.2" stroke-linejoin="round"><rect x="2.5" y="17" width="9" height="10.5" fill="#efe0bd"/><path d="M1.5 17.5 7 11l5.5 6.5z" fill="#c4542f"/><rect x="21" y="15" width="9" height="12.5" fill="#efe0bd"/><path d="M20 15.5 25.5 9l5.5 6.5z" fill="#c4542f"/><rect x="11.5" y="9" width="9" height="18.5" fill="#f6ead0"/><path d="M10.5 9.5 16 2.5l5.5 7z" fill="#9a3b22"/><path d="M16 2.5V0M14.4 1.2h3.2" fill="none" stroke-width="1.3"/><path d="M14 27.5v-5a2 2 0 0 1 4 0v5z" fill="#6b4a26"/><rect x="14.6" y="12" width="2.8" height="4.5" rx="1.4" fill="#5b88b8"/><rect x="5.2" y="20" width="3.6" height="3.6" fill="#5b88b8"/><rect x="23.7" y="19" width="3.6" height="3.6" fill="#5b88b8"/></g>',
-var:'<ellipse cx="16" cy="28.5" rx="14" ry="2.2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><rect x="9" y="14" width="14" height="14" fill="#b9b2a2"/><path d="M9 14v-3h2.6v2h2.4v-2h4v2h2.4v-2H23v3z" fill="#a39c8c"/><rect x="2" y="9" width="7.5" height="19" fill="#c7c0b0"/><path d="M1 9.5 5.75 1l4.75 8.5z" fill="#4f6d98"/><rect x="22.5" y="9" width="7.5" height="19" fill="#c7c0b0"/><path d="M21.5 9.5 26.25 1l4.75 8.5z" fill="#4f6d98"/><path d="M13 28v-6.5a3 3 0 0 1 6 0V28z" fill="#4a3320"/><rect x="4.2" y="14" width="3" height="4.5" rx="1.5" fill="#26303f"/><rect x="24.8" y="14" width="3" height="4.5" rx="1.5" fill="#26303f"/><path d="M5.75 1V-1" stroke-width="1.2"/></g><path d="M26.25 1l0-2 4 1.2-4 1.2z" fill="__C__"/>',
-kaszarnya:'<ellipse cx="16" cy="28.5" rx="14" ry="2.2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><rect x="2.5" y="14" width="27" height="14" fill="#d7b784"/><path d="M1 14.5 6 7h20l5 7.5z" fill="#a8341f"/><path d="M13 28v-7a3 3 0 0 1 6 0v7z" fill="#4a3320"/><rect x="5" y="17.5" width="4.5" height="4.5" fill="#6d5a3d"/><rect x="22.5" y="17.5" width="4.5" height="4.5" fill="#6d5a3d"/><path d="M16 7V-1" stroke-width="1.3"/><path d="M16 -1h9l-2.5 3 2.5 3h-9z" fill="__C__"/></g><g stroke="#eee" stroke-width="1.4" stroke-linecap="round"><path d="M12.8 9.2l6.4 4M19.2 9.2l-6.4 4"/></g>',
-bank:'<ellipse cx="16" cy="28.8" rx="14" ry="2" fill="#0003"/><g stroke="#3a2f12" stroke-width="1.2" stroke-linejoin="round"><path d="M2 12 16 3l14 9z" fill="#e8d9a0"/><rect x="3" y="12" width="26" height="2.6" fill="#d8c47a"/><g fill="#f3ecd2"><rect x="5" y="14.6" width="3.6" height="11"/><rect x="11" y="14.6" width="3.6" height="11"/><rect x="17.4" y="14.6" width="3.6" height="11"/><rect x="23.4" y="14.6" width="3.6" height="11"/></g><rect x="2" y="25.6" width="28" height="3.4" fill="#d8c47a"/><circle cx="16" cy="8.4" r="2.6" fill="#f2c230"/></g><path d="M16 7v2.8M14.9 8.1h2.2" stroke="#6b4e00" stroke-width=".9" fill="none"/>',
-apatsag:'<ellipse cx="16" cy="28.6" rx="14" ry="2.2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><rect x="3" y="16" width="16" height="12" fill="#e4d6b6"/><path d="M1.5 16.5 11 8l9.5 8.5z" fill="#8c3a26"/><rect x="19" y="8" width="9" height="20" fill="#d9cba8"/><path d="M18 8.5 23.5 0l5.5 8.5z" fill="#55708f"/><path d="M23.5 0V-3M22 -1.6h3" stroke-width="1.3"/><path d="M8 28v-5a3 3 0 0 1 6 0v5z" fill="#4a3320"/><circle cx="11" cy="12.6" r="1.8" fill="#7ab0e0"/><path d="M21.6 13a1.9 2.6 0 0 1 3.8 0v3h-3.8z" fill="#2c3c52"/><circle cx="23.5" cy="21" r="2" fill="#f2c230"/></g>',
-ut:'<ellipse cx="16" cy="26" rx="14" ry="3.5" fill="#0002"/><path d="M1 24c7-2 6-9 12-11s9-1 18-4v6c-9 3-11 2-17 4s-5 8-13 9z" fill="#c9b27c" stroke="#3a2815" stroke-width="1.2" stroke-linejoin="round"/><g fill="#9b8656" stroke="#5b4a28" stroke-width=".6"><ellipse cx="7" cy="23" rx="2.2" ry="1.3"/><ellipse cx="13" cy="17.5" rx="2.4" ry="1.4"/><ellipse cx="19.5" cy="14.5" rx="2.2" ry="1.3"/><ellipse cx="26" cy="12" rx="2" ry="1.2"/><ellipse cx="10.5" cy="25" rx="1.8" ry="1"/><ellipse cx="22" cy="18" rx="2" ry="1.1"/></g>',
-gyalogos:'<ellipse cx="16" cy="29" rx="11" ry="2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><path d="M26 4v25" stroke-width="1.6"/><path d="M26 0l-2.4 6h4.8z" fill="#cfd6de"/><path d="M12 13c-3 0-5 2-5 6v6h10v-6c0-4-2-6-5-6z" fill="#7a5a3a"/><circle cx="12" cy="9" r="3.6" fill="#f0c9a0"/><path d="M8 9a4 4 0 0 1 8 0z" fill="#aab4c0"/><path d="M12 3.2v2.4" stroke-width="1.6"/><path d="M5 15h12v6c0 4-3 6-6 7-3-1-6-3-6-7z" fill="__C__"/><path d="M11 17v8M8 20.5h6" stroke="#fff" stroke-width="1.6" fill="none"/></g>',
-agyus:'<ellipse cx="16" cy="29" rx="14" ry="2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><path d="M3 15.5 21 8.5l3 7-18 7z" fill="#5d6672"/><rect x="2" y="14" width="5" height="9" rx="1.5" transform="rotate(-21 4 18)" fill="#454d58"/><circle cx="14" cy="23" r="5.5" fill="#8a5a2e"/><circle cx="14" cy="23" r="1.8" fill="#3a2815"/><path d="M14 17.5v11M8.5 23h11M10 19l8 8M18 19l-8 8" stroke="#3a2815" stroke-width=".8" fill="none"/><circle cx="27.5" cy="25.5" r="2.6" fill="#2d2f34"/><path d="M26 7.6l3.4-3.4M27.2 9.6l4.2-1.2" stroke="#e8801c" stroke-width="1.8" stroke-linecap="round"/></g>',
-sereg:'<ellipse cx="16" cy="29.5" rx="10" ry="1.8" fill="#0003"/><g stroke="#222" stroke-width="1.4" stroke-linejoin="round"><path d="M16 3 27 7v8c0 7-5 11-11 14C10 26 5 22 5 15V7z" fill="__C__"/><path d="M16 3 27 7v8c0 7-5 11-11 14z" fill="#0002" stroke="none"/><path d="M16 8.5l1.7 3.6 4 .5-3 2.7.8 3.9L16 17.2l-3.5 2 .8-3.9-3-2.7 4-.5z" fill="#fff" stroke="#fff" stroke-width=".4"/></g>',
-csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 8L28 5l-3.6 8.2L31 16l-6.8 2.6L27 27l-8-4.4L16 31l-3-8.4L5 27l2.8-8.4L1 16l6.6-2.8L4 5l8.8 4z" fill="#f0641e" stroke="#5a1500" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 7l2 6 6 1-5 3.8 1.2 6-4.2-3.4-4.2 3.4 1.2-6L8 14l6-1z" fill="#ffc83a"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M10 10l12 12M22 10 10 22"/></g><g stroke="#3a2815" stroke-width=".8" stroke-linecap="round"><path d="M10 10l12 12M22 10 10 22"/></g>'
-};
-
-// A Kárpátok öröksége – interaktív térkép
-// Használat: const T = await KarpatMap.mount(elem, {demo:false, onSelect(megye){}})
-// T.setPlayers([{id,nev}], enAzonositom); T.setOwners({megyeId: jatekosId}); T.setMarkers([{megye,tipus,szin,szam,felirat}])
+// A Kárpátok öröksége – interaktív térkép (nagyítás, mozgatás, megyék kiválasztása)
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261206d';
   let cache = null;
+
   async function load() {
     if (cache) return cache;
     const [svgText, data] = await Promise.all([
-      fetch('terkep3.svg?v=' + VER).then(r => { if (!r.ok) throw new Error('terkep3.svg nem tölthető be'); return r.text(); }),
-      fetch('terkep3_data.json?v=' + VER).then(r => { if (!r.ok) throw new Error('terkep3_data.json nem tölthető be'); return r.json(); })
+      fetch('terkep3.svg').then(r => { if (!r.ok) throw new Error('terkep3.svg nem tölthető be'); return r.text(); }),
+      fetch('terkep3_data.json').then(r => { if (!r.ok) throw new Error('terkep3_data.json nem tölthető be'); return r.json(); })
     ]);
-    cache = { svgText, data }; return cache;
+    cache = { svgText, data };
+    return cache;
   }
+
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  const CSS = `
-.kmap{position:relative;height:calc(100vh - 140px);min-height:420px;overflow:hidden;border:1px solid #b9a77e;border-radius:10px;background:#f4ecd4;color:#3a2815;font-family:Georgia,serif}
-.kmap-vp{position:absolute;inset:0;touch-action:none;cursor:grab}.kmap-vp.drag{cursor:grabbing}
-.kmap-vp svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.kmap-vp svg *{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.kmap-vp svg>*:not(#megyek){pointer-events:none}.kmap-vp svg #megyek path{cursor:pointer}
-.kmap .lbl{fill:#2d2417;text-anchor:middle;paint-order:stroke;stroke:#f7f1de;stroke-linejoin:round;font-family:Georgia,serif}
-.kmap .kc{background:#f4ecd4f2;border-radius:10px;box-shadow:0 2px 8px #0005}
-.kmap-tip{position:fixed;pointer-events:none;background:#2a2118ee;color:#f7f1de;padding:5px 10px;border-radius:7px;font-size:17px;display:none;white-space:nowrap;box-shadow:0 2px 6px #0007;z-index:50}
-.kmap-ui{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;transition:right .2s}
-.kmap-ui button{width:40px;height:40px;padding:0;border-radius:8px;border:0;background:#f4ecd4;color:#3a2815;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px #0006}
-.kmap-search{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(280px,calc(100% - 330px));z-index:5}.kmap-search input{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:10px 12px;font:15px Georgia,serif;background:transparent;color:#3a2815;outline:none}.kmap-search .sr{display:none;max-height:260px;overflow:auto;border-top:1px solid #c8b88e}.kmap-search .sr div{padding:7px 12px;cursor:pointer;font-size:15px}.kmap-search .sr div:hover,.kmap-search .sr div.on{background:#e6d9b4}.kmap-zoom{position:absolute;left:10px;bottom:10px;padding:5px 10px;font-size:13px}
-.kmap-lay{position:absolute;left:10px;top:10px;padding:7px 11px;font-size:14px;line-height:1.65;max-width:210px}
-.kmap-lay b{display:block;font-size:12px;letter-spacing:.08em;margin:0 0 1px;cursor:pointer}.kmap-lay b:after{content:' ▾'}.kmap-lay.col b:after{content:' ▸'}.kmap-lay.col label,.kmap-lay.col .players{display:none}.kmap-lay label{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;cursor:pointer;white-space:nowrap}
-.kmap .kmap-lay input[type=checkbox]{width:16px;height:16px;padding:0;margin:0;flex:none;border:0;background:none;accent-color:#7a2e1d}
-.kmap-lay .pl{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.5}.kmap-lay .pl i{width:12px;height:12px;border-radius:50%;border:1px solid #0007;display:inline-block}
-.kmap-panel{position:absolute;right:0;top:0;bottom:0;width:320px;max-width:100%;background:#f4ecd4;box-shadow:-3px 0 12px #0006;transform:translateX(105%);transition:transform .22s;overflow:auto;z-index:6;box-sizing:border-box;padding:14px 16px 22px}
-.kmap.open .kmap-panel{transform:none}.kmap.open .kmap-ui{right:330px}
-.kmap-panel .x{position:absolute;right:8px;top:4px;border:0;background:none;font-size:26px;cursor:pointer;color:#3a2815;padding:0 6px;width:auto;height:auto}
-.kmap-panel h2{margin:0;font-size:24px;padding-right:28px;color:#3a2815}
-.kmap-panel .reg{display:inline-block;margin:6px 0 8px;padding:2px 10px;border-radius:12px;color:#fff;font-size:13px;text-shadow:0 1px 1px #0006}
-.kmap-panel h4{margin:14px 0 5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #c8b88e;padding-bottom:3px;color:#6b5430}
-.kmap-panel .row{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0;color:#3a2815}.kmap-panel .row svg{width:34px;height:34px;flex:none;overflow:visible}
-.kmap-panel .dot{width:16px;height:16px;border-radius:50%;border:1px solid #0006;flex:none}
-.kmap-panel .muted{color:#8a7a58;font-style:italic;font-size:14px}
-.kmap-panel .chips{display:flex;flex-wrap:wrap;gap:5px}.kmap-panel .chip{background:#e6d9b4;border:1px solid #c8b88e;border-radius:12px;padding:2px 9px;font-size:13px;cursor:pointer;color:#3a2815}
-@media(max-width:700px){.kmap-search{left:112px;right:60px;transform:none;width:auto}.kmap{height:calc(100vh - 120px)}.kmap-panel{top:auto;left:0;width:100%;max-height:50%;transform:translateY(105%);border-radius:14px 14px 0 0;box-shadow:0 -3px 12px #0006}.kmap.open .kmap-panel{transform:none}.kmap.open .kmap-ui{right:10px}.kmap-lay{font-size:13px;padding:5px 8px}}`;
-
-  const RES = { 'búza': ['buza', 'Búza'], 'fa': ['fa', 'Fa'], 'tégla': ['tegla', 'Tégla'], 'szén': ['szen', 'Szén'], 'vas': ['vas', 'Vasérc'] };
-  const MK = window.KARPAT_IKONOK;
-  const IKON_VB = '-3 -5 38 38';
-  const EPULET = ['varos', 'var', 'kaszarnya', 'bank', 'apatsag', 'ut'], SEREG = ['sereg', 'gyalogos', 'agyus'];
-  const NEVEK = { varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság', ut: 'Út', sereg: 'Sereg', gyalogos: 'Gyalogos', agyus: 'Ágyú', csata: 'Csata' };
-  const ROM = ['', 'I', 'II', 'III'];
-  const ME_COLOR = '#16a34a';
-  const OTHER = ['#e03b3b', '#2f6fe0', '#9b3fd0', '#f08a00', '#0bb0d6', '#e0449c', '#8a5a2b', '#5b6b7c'];
 
   async function mount(host, opts) {
     opts = opts || {};
-    if (!document.getElementById('kmap-css')) { const st = document.createElement('style'); st.id = 'kmap-css'; st.textContent = CSS; document.head.appendChild(st); }
-    host.innerHTML = '<p style="color:#8a7a58">A térkép betöltése…</p>';
+    host.innerHTML = '<p class="muted">A térkép betöltése…</p>';
     const { svgText, data } = await load();
-    const DATA = data.megyek, REG = data.regiok;
-    const byId = {}, byName = {}; DATA.forEach(c => { byId[c.id] = c; byName[c.nev] = c; });
+    const byName = {};
+    data.megyek.forEach(m => { byName[m.nev] = m; });
+    const regs = data.regiok || {};
 
-    host.innerHTML = `<div class="kmap"><div class="kmap-vp">${svgText}</div>
-      <div class="kmap-lay kc"><b>RÉTEGEK</b>
-        <label><input type="checkbox" data-l="ny" checked>Nyersanyag</label>
-        <label><input type="checkbox" data-l="ow" checked>Tulajdonos (színezés)</label>
-        <label><input type="checkbox" data-l="ob" checked>Tulajdonos (keret)</label>
-        <label><input type="checkbox" data-l="mk" checked>Épületek, seregek, csaták</label>
-        <label><input type="checkbox" data-l="te" checked>Domborzat</label><div class="players"></div></div>
-      <div class="kmap-search kc"><input type="search" placeholder="Megye keresése…" autocomplete="off" spellcheck="false"><div class="sr"></div></div>
-      <div class="kmap-ui"><button data-z="in">+</button><button data-z="out">−</button><button data-z="reset">⟲</button></div>
-      <div class="kmap-zoom kc"></div>
-      <div class="kmap-panel"><button class="x">×</button><h2></h2><span class="reg"></span><div class="pb"></div></div></div>`;
-    const box = host.querySelector('.kmap'), vp = box.querySelector('.kmap-vp'), svg = vp.querySelector('svg');
-    const q = s => box.querySelector(s);
-    q('.kmap-lay b').onclick = () => q('.kmap-lay').classList.toggle('col'); if (window.innerWidth <= 700) q('.kmap-lay').classList.add('col');
-    let tip = document.querySelector('.kmap-tip'); if (!tip) { tip = document.createElement('div'); tip.className = 'kmap-tip'; document.body.appendChild(tip); }
-    const vb0 = svg.getAttribute('viewBox').split(/\s+/).map(Number); let vb = vb0.slice();
-    svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-    const paths = {}; svg.querySelectorAll('#megyek path').forEach(p => { paths[p.id.slice(1)] = p; });
-    const ppu = () => { const r = svg.getBoundingClientRect(); return Math.min(r.width / vb[2], r.height / vb[3]); };
-    const apply = () => { svg.setAttribute('viewBox', vb.join(' ')); q('.kmap-zoom').textContent = 'Nagyítás: ' + (vb0[2] / vb[2]).toFixed(1) + '×'; };
+    host.innerHTML = `
+      <div class="kmap">
+        <div class="kmap-view"></div>
+        <div class="kmap-tools">
+          <button type="button" data-z="in" aria-label="Nagyítás">＋</button>
+          <button type="button" data-z="out" aria-label="Kicsinyítés">－</button>
+          <button type="button" data-z="reset" aria-label="Teljes térkép">⌂</button>
+        </div>
+      </div>
+      <div class="kmap-info card muted">Koppints egy megyére az adataiért.</div>`;
+    const view = host.querySelector('.kmap-view');
+    const info = host.querySelector('.kmap-info');
+    view.innerHTML = svgText;
+    const svg = view.querySelector('svg');
+    const vb0 = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.style.width = '100%'; svg.style.height = 'auto'; svg.style.display = 'block';
+    svg.style.touchAction = 'none'; svg.style.userSelect = 'none';
+
+    // átlátszó kattintási réteg + kijelölés a térkép tetején
+    const top = document.createElementNS(NS, 'g');
+    const sel = document.createElementNS(NS, 'path');
+    sel.setAttribute('fill', 'rgba(255,214,90,.30)');
+    sel.setAttribute('stroke', '#b8860b'); sel.setAttribute('stroke-width', '5');
+    sel.setAttribute('stroke-linejoin', 'round'); sel.style.pointerEvents = 'none';
+    const hits = document.createElementNS(NS, 'g');
+    svg.querySelectorAll('#megyek path').forEach(p => {
+      const h = document.createElementNS(NS, 'path');
+      h.setAttribute('d', p.getAttribute('d')); h.setAttribute('fill', 'transparent');
+      h.dataset.nev = p.dataset.nev; h.style.cursor = 'pointer';
+      hits.appendChild(h);
+    });
+    top.appendChild(sel); top.appendChild(hits); svg.appendChild(top);
+
+    // ---------- nagyítás / mozgatás ----------
+    let vb = vb0.slice();
+    const apply = () => svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' '));
+    const clamp = () => {
+      vb[2] = Math.min(vb0[2], Math.max(vb0[2] / 8, vb[2])); vb[3] = vb[2] * vb0[3] / vb0[2];
+      vb[0] = Math.min(vb0[0] + vb0[2] - vb[2], Math.max(vb0[0], vb[0]));
+      vb[1] = Math.min(vb0[1] + vb0[3] - vb[3], Math.max(vb0[1], vb[1]));
+    };
+    const toSvg = (cx, cy) => {
+      const r = svg.getBoundingClientRect();
+      return [vb[0] + (cx - r.left) / r.width * vb[2], vb[1] + (cy - r.top) / r.height * vb[3]];
+    };
     function zoomAt(f, cx, cy) {
-      const r = svg.getBoundingClientRect(), k = ppu(), offx = (r.width - vb[2] * k) / 2, offy = (r.height - vb[3] * k) / 2;
-      const ux = vb[0] + (cx - r.left - offx) / k, uy = vb[1] + (cy - r.top - offy) / k;
-      let w = vb[2] / f; w = Math.max(vb0[2] / 24, Math.min(vb0[2] * 1.2, w)); f = vb[2] / w;
-      const h = vb[3] / f; vb = [ux - (ux - vb[0]) / f, uy - (uy - vb[1]) / f, w, h]; apply();
+      const [sx, sy] = toSvg(cx, cy);
+      const nw = vb[2] / f; vb[0] = sx - (sx - vb[0]) / f; vb[1] = sy - (sy - vb[1]) / f; vb[2] = nw;
+      clamp(); apply();
     }
-    function flyTo(id, shift) {
-      const b = paths[id].getBBox(), r = svg.getBoundingClientRect(), asp = r.width / r.height;
-      let w = Math.max(b.width * 2.6, b.height * 2.6 * asp, vb0[2] / 10); w = Math.min(w, vb0[2]); const h = w / asp;
-      const tx = b.x + b.width / 2, ty = b.y + b.height / 2 + (shift ? h * 0.18 : 0);
-      const from = vb.slice(), to = [tx - w / 2, ty - h / 2, w, h], t0 = performance.now();
-      (function st(t) { const u = Math.min(1, (t - t0) / 380), e = u * u * (3 - 2 * u); vb = from.map((v, i) => v + (to[i] - v) * e); apply(); if (u < 1) requestAnimationFrame(st); })(t0);
-    }
-    const mobile = () => window.innerWidth <= 700;
-
-    // ---- rétegek ----
-    const g = id => svg.querySelector('#' + id);
-    const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-    const ownG = mk('g', { id: 'tulajdonos' }); ownG.style.mixBlendMode = 'multiply'; g('sikvidek').after(ownG);
-    const ownB = mk('g', { id: 'tulajdonos_keret' }); const roadG = mk('g', { id: 'utak' });
-    const meG = mk('g', {}); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
-    svg.append(ownB, roadG, meG, mkG, hlG);
-    const hl = mk('path', { fill: '#fff', 'fill-opacity': '.1', stroke: '#c9961a', 'stroke-width': 3, 'stroke-linejoin': 'round' });
-    const sel = mk('path', { fill: '#f2c94c', 'fill-opacity': '.16', stroke: '#c9961a', 'stroke-width': 5, 'stroke-linejoin': 'round' });
-    hl.style.display = sel.style.display = 'none'; hlG.append(sel, hl);
-    const layer = { ny: () => g('nyersanyag'), te: null };
-    box.querySelectorAll('.kmap-lay input').forEach(cb => cb.onchange = () => {
-      const on = cb.checked, l = cb.dataset.l;
-      if (l === 'ny') g('nyersanyag').style.display = on ? '' : 'none';
-      if (l === 'ow') ownG.style.display = on ? '' : 'none';
-      if (l === 'ob') { ownB.style.display = on ? '' : 'none'; meG.style.display = on ? '' : 'none'; }
-      if (l === 'mk') { mkG.style.display = on ? '' : 'none'; roadG.style.display = on ? '' : 'none'; }
-      if (l === 'te') ['masszivum', 'terep', 'sikvidek'].forEach(i => { const n = g(i); if (n) n.style.display = on ? '' : 'none'; });
+    host.querySelector('.kmap-tools').addEventListener('click', e => {
+      const z = e.target.closest('button')?.dataset.z; if (!z) return;
+      const r = svg.getBoundingClientRect();
+      if (z === 'reset') { vb = vb0.slice(); apply(); }
+      else zoomAt(z === 'in' ? 1.5 : 1 / 1.5, r.left + r.width / 2, r.top + r.height / 2);
     });
+    svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
 
-    // ---- játékállapot ----
-    const S = { players: [], me: null, colors: {}, owners: {}, markers: [] };
-    const colorOf = pid => S.colors[pid] || '#888';
-    function setPlayers(list, me) {
-      S.players = list; S.me = me; S.colors = {}; let i = 0;
-      list.forEach((p, k) => { S.colors[p.id] = p.id === me ? ME_COLOR : OTHER[k % OTHER.length]; });
-      q('.players').innerHTML = list.map(p => `<div class="pl"><i style="background:${S.colors[p.id]}"></i>${esc(p.nev)}${p.id === me ? ' (te)' : ''}</div>`).join('');
-      renderOwners(); if (selId) showPanel(selId);
-    }
-    function renderOwners() {
-      ownG.innerHTML = ''; ownB.innerHTML = ''; meG.innerHTML = '';
-      for (const id in S.owners) {
-        const pid = S.owners[id], mine = pid === S.me, c = colorOf(pid), d = paths[id].getAttribute('d');
-        ownG.append(mk('path', { d, fill: c, 'fill-opacity': mine ? .72 : .6 }));
-        if (mine) { meG.append(mk('path', { d, fill: 'none', stroke: '#06401c', 'stroke-width': 13, 'stroke-linejoin': 'round', 'stroke-opacity': .55 }));
-          meG.append(mk('path', { d, fill: 'none', stroke: ME_COLOR, 'stroke-width': 7, 'stroke-linejoin': 'round' })); }
-        else { ownB.append(mk('path', { d, fill: 'none', stroke: '#1d1409', 'stroke-width': 10, 'stroke-linejoin': 'round', 'stroke-opacity': .4 }));
-          ownB.append(mk('path', { d, fill: 'none', stroke: c, 'stroke-width': 6, 'stroke-linejoin': 'round' })); }
-      }
-    }
-    function setOwners(o) { S.owners = o; renderOwners(); if (selId) showPanel(selId); }
-    function renderMarkers() {
-      mkG.innerHTML = ''; roadG.innerHTML = ''; const slot = {};
-      // utak: a megye középpontjából a szomszéd felé, a határig (a két megye útjai együtt teljes úttá állnak össze)
-      S.markers.filter(m => m.tipus === 'ut' && m.szomszed != null).forEach(m => {
-        const a = byId[m.megye], b = byId[m.szomszed]; if (!a || !b) return;
-        const mx = (a.cx + b.cx) / 2, my = (a.cy + b.cy) / 2, dx = mx - a.cx, dy = my - a.cy, L = Math.hypot(dx, dy) || 1;
-        const qx = a.cx + dx / 2 - dy / L * L * .12, qy = a.cy + dy / 2 + dx / L * L * .12, d = `M${a.cx},${a.cy} Q${qx},${qy} ${mx},${my}`;
-        roadG.append(mk('path', { d, fill: 'none', stroke: '#2b1b0c', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-opacity': .85 }));
-        roadG.append(mk('path', { d, fill: 'none', stroke: '#d8bd84', 'stroke-width': 5.2, 'stroke-linecap': 'round' }));
-        roadG.append(mk('path', { d, fill: 'none', stroke: '#8a6a35', 'stroke-width': 1.4, 'stroke-dasharray': '4 5', 'stroke-linecap': 'round' }));
-      });
-      S.markers.forEach(m => {
-        const c = byId[m.megye]; if (!c || !MK[m.tipus] || (m.tipus === 'ut' && m.szomszed != null)) return; const k = slot[m.megye] = (slot[m.megye] || 0); slot[m.megye]++;
-        const x = c.cx + (k % 3 - 1) * 30, y = c.cy + 26 + Math.floor(k / 3) * 30 + (m.tipus === 'csata' ? -52 : 0);
-        const s = mk('svg', { x: x - 15, y: y - 15, width: 30, height: 30, viewBox: IKON_VB, overflow: 'visible' });
-        s.innerHTML = '<title>' + esc(m.felirat || NEVEK[m.tipus]) + '</title>' + MK[m.tipus].replace(/__C__/g, m.szin || '#888') +
-          (m.szam ? `<circle cx="27" cy="26" r="6.5" fill="#fff" stroke="#222" stroke-width="1.2"/><text x="27" y="29.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#222" font-family="Georgia">${m.szam}</text>` : '') +
-          (m.szint ? `<circle cx="27" cy="3" r="6" fill="#3a2815" stroke="#f4ecd4" stroke-width="1"/><text x="27" y="6" text-anchor="middle" font-size="8" font-weight="700" fill="#f4ecd4" font-family="Georgia">${ROM[m.szint] || m.szint}</text>` : '');
-        mkG.append(s);
-      });
-    }
-    function setMarkers(m) { S.markers = m; renderMarkers(); if (selId) showPanel(selId); }
-
-    // ---- panel ----
-    let selId = null;
-    function showPanel(id) {
-      const c = byId[id], r = REG[c.regio];
-      q('.kmap-panel h2').textContent = c.nev; const rg = q('.kmap-panel .reg'); rg.textContent = r.nev; rg.style.background = r.szin;
-      const pid = S.owners[id], pl = S.players.find(p => p.id === pid), rs = RES[c.nyersanyag];
-      const ms = S.markers.filter(m => m.megye == id), lst = t => ms.filter(m => t.includes(m.tipus));
-      const li = a => a.length ? a.map(m => `<div class="row"><svg viewBox="${IKON_VB}">${MK[m.tipus].replace(/__C__/g, m.szin || '#888')}</svg>${esc(m.felirat || (m.tipus === 'ut' && m.szomszed != null && byId[m.szomszed] ? 'Út → ' + byId[m.szomszed].nev : NEVEK[m.tipus]))}${m.szint ? ' ' + (ROM[m.szint] || m.szint) + '. szint' : ''}${m.szam ? ' ×' + m.szam : ''}</div>`).join('') : '<div class="muted">nincs</div>';
-      q('.pb').innerHTML = `<h4>Tulajdonos</h4>${pl ? `<div class="row"><span class="dot" style="background:${colorOf(pid)}"></span>${esc(pl.nev)}${pid === S.me ? ' (te)' : ''}</div>` : '<div class="muted">gazdátlan</div>'}
-        <h4>Termelés</h4>${rs ? `<div class="row"><svg viewBox="0 0 24 24"><use href="#ny_${rs[0]}"/></svg>${rs[1]}</div>` : `<div class="row">${esc(c.nyersanyag)}</div>`}
-        <h4>Adatok</h4><div class="row">Népesség: <b>${esc(c.nepesseg)}</b></div><div class="row">Terep: ${esc(c.terep)}</div>
-        <h4>Épületek</h4>${li(lst(EPULET))}<h4>Seregek</h4>${li(lst(SEREG))}<h4>Csata</h4>${li(lst(['csata']))}
-        <h4>Szomszédok</h4><div class="chips">${(c.szomszedok || []).map(n => `<span class="chip" data-n="${esc(n)}">${esc(n)}</span>`).join('')}</div>
-        ${opts.extra ? opts.extra(c) : ''}`;
-      q('.pb').querySelectorAll('.chip').forEach(ch => ch.onclick = () => { const t = byName[ch.dataset.n]; if (t) { select(t.id); flyTo(t.id, mobile()); } });
-    }
-    function select(id) {
-      selId = id; if (id == null) { sel.style.display = 'none'; box.classList.remove('open'); if (opts.onSelect) opts.onSelect(null); return; }
-      sel.setAttribute('d', paths[id].getAttribute('d')); sel.style.display = ''; showPanel(id); box.classList.add('open');
-      if (mobile()) flyTo(id, true);
-      if (opts.onSelect) opts.onSelect(byId[id]);
-    }
-    q('.kmap-panel .x').onclick = () => select(null);
-    // ---- kereső ----
-    const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const si = q('.kmap-search input'), sr = q('.kmap-search .sr'); let sIdx = -1, sList = [];
-    function goTo(c) { sr.style.display = 'none'; si.value = c.nev; si.blur(); select(c.id); flyTo(c.id, mobile()); }
-    function sRender() {
-      const t = norm(si.value.trim()); sList = t ? DATA.filter(c => norm(c.nev).includes(t)).sort((a, b) => (norm(a.nev).startsWith(t) ? 0 : 1) - (norm(b.nev).startsWith(t) ? 0 : 1) || a.nev.localeCompare(b.nev, 'hu')).slice(0, 8) : []; sIdx = sList.length ? 0 : -1;
-      sr.innerHTML = sList.map((c, i) => `<div data-i="${i}" class="${i === sIdx ? 'on' : ''}">${esc(c.nev)} <span style="color:#8a7a58;font-size:12px">· ${esc(REG[c.regio].nev)}</span></div>`).join(''); sr.style.display = sList.length ? 'block' : 'none';
-    }
-    si.addEventListener('input', sRender);
-    si.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && sList[Math.max(sIdx, 0)]) goTo(sList[Math.max(sIdx, 0)]);
-      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sIdx = (sIdx + (e.key === 'ArrowDown' ? 1 : -1) + sList.length) % sList.length; [...sr.children].forEach((d, i) => d.classList.toggle('on', i === sIdx)); }
-      else if (e.key === 'Escape') { si.value = ''; sRender(); si.blur(); } });
-    sr.addEventListener('pointerdown', e => { const d = e.target.closest('[data-i]'); if (d) { e.preventDefault(); goTo(sList[+d.dataset.i]); } });
-    si.addEventListener('blur', () => setTimeout(() => { sr.style.display = 'none'; }, 150));
-    q('.kmap-search').addEventListener('pointerdown', e => e.stopPropagation());
-
-    // ---- bemenet ----
-    vp.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.ctrlKey ? Math.exp(-e.deltaY * .01) : Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0018)), e.clientX, e.clientY); }, { passive: false });
-    const pts = new Map(); let ld = 0, moved = 0;
-    const pathAt = (x, y) => { const p = document.elementFromPoint(x, y); return p && p.closest && p.closest('#megyek path'); };
-    vp.addEventListener('pointerdown', e => { vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; ld = 0; e.preventDefault(); });
-    vp.addEventListener('pointermove', e => {
-      if (!pts.has(e.pointerId)) {
-        const p = e.pointerType === 'mouse' ? pathAt(e.clientX, e.clientY) : null;
-        if (p) { if (hl.dataset.id !== p.id) { hl.dataset.id = p.id; hl.setAttribute('d', p.getAttribute('d')); hl.style.display = ''; } tip.textContent = p.dataset.nev; tip.style.display = 'block'; tip.style.left = (e.clientX + 16) + 'px'; tip.style.top = (e.clientY + 18) + 'px'; }
-        else { hl.style.display = 'none'; hl.dataset.id = ''; tip.style.display = 'none'; } return;
-      }
-      const old = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(e.clientX - old[0]) + Math.abs(e.clientY - old[1]);
-      if (moved > 6) { vp.classList.add('drag'); tip.style.display = 'none'; }
-      if (pts.size === 2) { const a = [...pts.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (ld) zoomAt(d / ld, (a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2); ld = d; moved = 99; return; }
-      if (moved > 6) { const k = ppu(); vb[0] -= (e.clientX - old[0]) / k; vb[1] -= (e.clientY - old[1]) / k; apply(); }
+    const ptrs = new Map(); let moved = 0, pinch0 = 0, downName = null;
+    svg.addEventListener('pointerdown', e => {
+      svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      moved = 0; downName = e.target.dataset ? e.target.dataset.nev : null;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); }
     });
-    const up = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); ld = 0; if (!pts.size) vp.classList.remove('drag');
-      if (was && e.type === 'pointerup' && moved <= 6 && !pts.size) { const p = pathAt(e.clientX, e.clientY); select(p ? +p.id.slice(1) : null); } };
-    vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
-    vp.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { tip.style.display = 'none'; hl.style.display = 'none'; } });
-    vp.addEventListener('dblclick', e => { e.preventDefault(); zoomAt(2, e.clientX, e.clientY); });
-    q('.kmap-ui').addEventListener('click', e => { const z = e.target.closest('button')?.dataset.z; if (!z) return; const r = svg.getBoundingClientRect();
-      if (z === 'reset') { vb = vb0.slice(); apply(); } else zoomAt(z === 'in' ? 1.5 : 1 / 1.5, r.left + r.width / 2, r.top + r.height / 2); });
-    const onKey = e => { if (!document.body.contains(box)) { removeEventListener('keydown', onKey); return; } if (e.target && e.target.tagName === 'INPUT') return;
-      const r = svg.getBoundingClientRect(); if (e.key === '+' || e.key === '=') zoomAt(1.4, r.left + r.width / 2, r.top + r.height / 2); if (e.key === '-') zoomAt(1 / 1.4, r.left + r.width / 2, r.top + r.height / 2); if (e.key === 'Escape') select(null); };
-    addEventListener('keydown', onKey);
-    const onRes = () => { if (!document.body.contains(box)) { removeEventListener('resize', onRes); return; } apply(); }; addEventListener('resize', onRes);
-    apply();
+    svg.addEventListener('pointermove', e => {
+      if (!ptrs.has(e.pointerId)) return;
+      const prev = ptrs.get(e.pointerId); const cur = [e.clientX, e.clientY]; ptrs.set(e.pointerId, cur);
+      if (ptrs.size === 1) {
+        const r = svg.getBoundingClientRect(); const dx = cur[0] - prev[0], dy = cur[1] - prev[1];
+        moved += Math.abs(dx) + Math.abs(dy);
+        vb[0] -= dx / r.width * vb[2]; vb[1] -= dy / r.height * vb[3]; clamp(); apply();
+      } else if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch0) { zoomAt(d / pinch0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); moved += 99; }
+        pinch0 = d;
+      }
+    });
+    const up = e => {
+      const wasTap = ptrs.size === 1 && moved < 8;
+      ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0;
+      if (wasTap && downName) select(downName); else if (wasTap) select(null);
+    };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); });
 
-    function focus(ids) {
-      ids = ids.filter(i => paths[i]); if (!ids.length) return;
-      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ids.forEach(i => { const b = paths[i].getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
-      const r = svg.getBoundingClientRect(), asp = r.width / r.height; let w = Math.max((x1 - x0) * 1.9, (y1 - y0) * 1.9 * asp, vb0[2] / 8); w = Math.min(w, vb0[2]); const h = w / asp;
-      const from = vb.slice(), to = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h], t0 = performance.now();
-      (function st(t) { const u = Math.min(1, (t - t0) / 420), e = u * u * (3 - 2 * u); vb = from.map((v, i) => v + (to[i] - v) * e); apply(); if (u < 1) requestAnimationFrame(st); })(t0);
+    // ---------- kijelölés ----------
+    function select(name) {
+      if (!name || !byName[name]) { sel.setAttribute('d', ''); info.className = 'kmap-info card muted';
+        info.textContent = 'Koppints egy megyére az adataiért.'; if (opts.onSelect) opts.onSelect(null); return; }
+      const m = byName[name];
+      sel.setAttribute('d', svg.querySelector(`#m${m.id}`).getAttribute('d'));
+      const rg = regs[m.regio]; const rn = rg && rg.nev ? rg.nev : m.regio;
+      info.className = 'kmap-info card';
+      info.innerHTML = `<h3 style="margin:0 0 4px">${esc(m.nev)}</h3>
+        <div class="muted">${esc(rn)} · ${esc(m.terep || '')}</div>
+        <div style="margin-top:6px"><b>Nyersanyag:</b> ${esc(m.nyersanyag)} · <b>Népesség:</b> ${esc(m.nepesseg)}</div>
+        <div style="margin-top:4px"><b>Szomszédok:</b> ${(m.szomszedok || []).map(esc).join(', ')}</div>
+        ${opts.extra ? opts.extra(m) : ''}`;
+      if (opts.onSelect) opts.onSelect(m);
     }
-    function pulse(ids) { sel.setAttribute('d', ids.filter(i => paths[i]).map(i => paths[i].getAttribute('d')).join(' ')); sel.style.display = ids.length ? '' : 'none'; }
-    const api = { colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, megyek: DATA, byName, byId };
-    if (opts.demo) {
-      const id = n => byName[n].id;
-      setPlayers([{ id: 'a', nev: 'Nagyúr' }, { id: 'b', nev: 'Pénzügyminiszter' }, { id: 'c', nev: 'Hadügyminiszter' }, { id: 'd', nev: 'Belügyminiszter' }, { id: 'e', nev: 'Igazságügy-miniszter' }, { id: 'f', nev: 'Gazdasági biztos' }], 'a');
-      const own = {}, give = (p, l) => l.forEach(n => { own[id(n)] = p; });
-      give('a', ['Budapest', 'Pest-Pilis-Solt-Kiskun', 'Csongrád', 'Bács-Bodrog']); give('b', ['Pozsony', 'Nyitra', 'Trencsén']); give('c', ['Kolozs', 'Torda-Aranyos', 'Maros-Torda']);
-      give('d', ['Zágráb', 'Varasd', 'Belovár-Kőrös']); give('e', ['Győr', 'Moson', 'Sopron']); give('f', ['Hunyad', 'Alsó-Fehér', 'Szeben']);
-      setOwners(own);
-      setMarkers([{ megye: id('Budapest'), tipus: 'var', szint: 2, felirat: 'Vár' }, { megye: id('Budapest'), tipus: 'bank', szint: 1 }, { megye: id('Budapest'), tipus: 'kaszarnya' },
-        { megye: id('Csongrád'), tipus: 'sereg', szin: colorOf('a'), szam: 5, felirat: 'Saját sereg' }, { megye: id('Csongrád'), tipus: 'varos' },
-        { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'apatsag', szint: 2 }, { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'gyalogos', szin: colorOf('a'), szam: 3 }, { megye: id('Budapest'), tipus: 'ut', szomszed: id('Pest-Pilis-Solt-Kiskun') }, { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut', szomszed: id('Budapest') },
-        { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut', szomszed: id('Fejér') }, { megye: id('Fejér'), tipus: 'ut', szomszed: id('Pest-Pilis-Solt-Kiskun') }, { megye: id('Fejér'), tipus: 'ut', szomszed: id('Veszprém') },
-        { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut', szomszed: id('Heves') }, { megye: id('Pest-Pilis-Solt-Kiskun'), tipus: 'ut', szomszed: id('Csongrád') }, { megye: id('Csongrád'), tipus: 'ut', szomszed: id('Pest-Pilis-Solt-Kiskun') },
-        { megye: id('Kolozs'), tipus: 'sereg', szin: colorOf('c'), szam: 7, felirat: 'Hadügyminiszter serege' }, { megye: id('Kolozs'), tipus: 'csata', felirat: 'Csata folyik' }, { megye: id('Kolozs'), tipus: 'agyus', szin: colorOf('c'), szam: 2 },
-        { megye: id('Pozsony'), tipus: 'varos' }, { megye: id('Győr'), tipus: 'var', szint: 1 }]);
-    }
-    return api;
+    return { select };
   }
+
   window.KarpatMap = { mount };
 })();
