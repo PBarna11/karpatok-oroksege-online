@@ -23,7 +23,6 @@
   #nav a{color:var(--accent-ink);text-decoration:underline}
   #nav .who{opacity:.85}
   main{max-width:760px;margin:0 auto;padding:16px}
-  main.wide{max-width:1100px}
   h2{font-size:1.25rem;margin:24px 0 8px}
   h3{font-size:1.05rem;margin:0 0 6px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
@@ -55,12 +54,6 @@
   #toast.bad{background:var(--bad);color:#fff}
   .placeholder{border:2px dashed var(--line);border-radius:10px;padding:28px 16px;text-align:center;color:var(--muted)}
   a{color:var(--accent)}
-  /* térkép */
-  .kmap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f4ecd4}
-  .kmap-view svg{display:block}
-  .kmap-tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
-  .kmap-tools button{width:40px;height:40px;padding:0;font-size:1.25rem;line-height:1;background:rgba(251,246,234,.92);
-                     color:#2b2118;border-color:#b9a77e}
 </style>
 </head>
 <body>
@@ -73,7 +66,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="terkep.js" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -118,18 +110,16 @@
   }
   async function render() {
     renderTop();
-    document.querySelector('main').classList.remove('wide');
     if (!me) return viewAuth();
     const h = location.hash || '#/';
     if (h.startsWith('#/game/')) return viewGame(h.slice(7));
-    if (h === '#/terkep') return viewMap();
     if (h === '#/admin' && me.is_admin) return viewAdmin();
     return viewHome();
   }
   function renderTop() {
     const nav = document.getElementById('nav');
     if (!me) { nav.innerHTML = ''; return; }
-    nav.innerHTML = `<a href="#/">Játékos tér</a><a href="#/terkep">Térkép</a>${me.is_admin ? '<a href="#/admin">Admin</a>' : ''}
+    nav.innerHTML = `<a href="#/">Játékos tér</a>${me.is_admin ? '<a href="#/admin">Admin</a>' : ''}
       <span class="who">${esc(me.username)}</span><button id="logout" class="ghost">Kilépés</button>`;
     on('logout', 'click', async () => { await sb.auth.signOut(); });
   }
@@ -232,15 +222,6 @@
     });
   }
 
-  // ---------- térkép ----------
-  async function viewMap() {
-    document.querySelector('main').classList.add('wide');
-    $app.innerHTML = `<h2 style="margin-top:4px">A Kárpát-medence térképe</h2>
-      <p class="muted">Húzd a térképet a mozgatáshoz, csipeszd vagy görgess a nagyításhoz, koppints egy megyére az adataiért.</p>
-      <div id="mapbox"></div>`;
-    try { await window.KarpatMap.mount(document.getElementById('mapbox')); } catch (e) { fail(e); }
-  }
-
   // ---------- egy játék oldala (lobbi) ----------
   async function viewGame(id) {
     $app.innerHTML = '<p class="muted">Betöltés…</p>';
@@ -250,7 +231,6 @@
     const full = g.game_players.length >= g.max_players;
     const canStart = g.status === 'lobby' && inGame && (g.created_by === me.id || me.is_admin);
     const names = g.game_players.map(p => `<li>${esc(p.profiles?.username ?? '?')}${p.user_id === g.created_by ? ' ★' : ''}</li>`).join('');
-    if (g.status === 'running') document.querySelector('main').classList.add('wide');
     $app.innerHTML = `
       <p><a href="#/">← Játékos tér</a></p>
       <div class="card">
@@ -264,9 +244,8 @@
           ${me.is_admin ? '<button id="del" class="danger">Törlés (admin)</button>' : ''}
         </div>
       </div>
-      ${g.status === 'running' ? '<div id="gamemap"></div><p class="muted">A tisztségek, akciók és a játékmenet a következő fázisban készül el.</p>' : ''}
+      ${g.status === 'running' ? '<div class="placeholder">A játéktábla (térkép, tisztségek, akciók) a következő fázisban készül el.<br>A játék elindult, és a résztvevők itt fogják folytatni.</div>' : ''}
       ${g.status === 'lobby' ? '<p class="muted">Amikor mindenki csatlakozott, a létrehozó elindíthatja a játékot.</p>' : ''}`;
-    if (g.status === 'running') window.KarpatMap.mount(document.getElementById('gamemap')).catch(fail);
     const act = (id_, fn, args, okMsg) => on(id_, 'click', async () => {
       const { error: e } = await sb.rpc(fn, args);
       if (e) return toast(e.message, true);
