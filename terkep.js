@@ -54,6 +54,8 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 .kmap-panel h4{margin:14px 0 5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #c8b88e;padding-bottom:3px;color:#6b5430}
 .kmap-panel .row{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0;color:#3a2815}.kmap-panel .row svg{width:34px;height:34px;flex:none;overflow:visible}
 .kmap-panel .dot{width:16px;height:16px;border-radius:50%;border:1px solid #0006;flex:none}
+.kmap-panel .pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.kmap-panel .pt2{background:#e9dcb8;border:1px solid #c8b88e;border-radius:10px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}.kmap-panel .pt2 .pi{font-size:1.4rem;line-height:1.1;display:flex;align-items:center}.kmap-panel .pt2 b{font-size:14px;line-height:1.2;word-break:break-word}.kmap-panel .pt2 small{font-size:11px;color:#6b5430}
+.kmap-panel .mrow{display:flex;flex-wrap:wrap;gap:6px}.kmap-panel .mi{position:relative;width:44px;height:44px;background:#fff8e6;border:2px solid #c8b88e;border-radius:50%;display:flex;align-items:center;justify-content:center}.kmap-panel .mi svg{width:34px;height:34px;overflow:visible}.kmap-panel .mi i{position:absolute;right:-4px;bottom:-4px;background:#fff;border:1.5px solid #222;border-radius:50%;min-width:18px;height:18px;font:700 11px/15px Georgia;text-align:center;font-style:normal}.kmap-panel .mi em{position:absolute;left:-3px;top:-3px;background:#3a2815;color:#f4ecd4;border-radius:50%;min-width:15px;height:15px;font:700 9px/15px Georgia;text-align:center;font-style:normal}
 .kmap-panel .muted{color:#8a7a58;font-style:italic;font-size:14px}
 .kmap-panel .chips{display:flex;flex-wrap:wrap;gap:5px}.kmap-panel .chip{background:#e6d9b4;border:1px solid #c8b88e;border-radius:12px;padding:2px 9px;font-size:13px;cursor:pointer;color:#3a2815}
 @media(max-width:700px){.kmap-search{left:112px;right:60px;transform:none;width:auto}.kmap{height:min(52vh,460px)}.kmap-panel{top:auto;left:0;width:100%;max-height:50%;transform:translateY(105%);border-radius:14px 14px 0 0;box-shadow:0 -3px 12px #0006}.kmap.open .kmap-panel{transform:none}.kmap.open .kmap-ui{right:10px}.kmap-lay{font-size:13px;padding:5px 8px}}`;
@@ -96,7 +98,9 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     const ppu = () => { const r = svg.getBoundingClientRect(); return Math.min(r.width / vb[2], r.height / vb[3]); };
     const clamp = () => { const mx = vb0[2] * .35, my = vb0[3] * .35; vb[0] = Math.max(vb0[0] - mx, Math.min(vb0[0] + vb0[2] + mx - vb[2], vb[0])); vb[1] = Math.max(vb0[1] - my, Math.min(vb0[1] + vb0[3] + my - vb[3], vb[1])); };
     let animId = 0, kCache = 0; const stopAnim = () => { animId++; };
-    const apply = () => { clamp(); svg.setAttribute('viewBox', vb.join(' ')); q('.kmap-zoom').textContent = 'Nagyítás: ' + (vb0[2] / vb[2]).toFixed(1) + '×'; };
+    let rafP = 0;
+    const paintVb = () => { rafP = 0; svg.setAttribute('viewBox', vb.join(' ')); q('.kmap-zoom').textContent = 'Nagyítás: ' + (vb0[2] / vb[2]).toFixed(1) + '×'; };
+    const apply = () => { clamp(); if (!rafP) rafP = requestAnimationFrame(paintVb); };
     function zoomAt(f, cx, cy) {
       stopAnim();
       const r = svg.getBoundingClientRect(), k = ppu(), offx = (r.width - vb[2] * k) / 2, offy = (r.height - vb[3] * k) / 2;
@@ -116,7 +120,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     // ---- rétegek ----
     const g = id => svg.querySelector('#' + id);
     const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-    const ownG = mk('g', { id: 'tulajdonos' }); ownG.style.mixBlendMode = 'multiply'; g('sikvidek').after(ownG);
+    const ownG = mk('g', { id: 'tulajdonos' }); g('sikvidek').after(ownG);
     const ownB = mk('g', { id: 'tulajdonos_keret' }); const roadG = mk('g', { id: 'utak' });
     const meG = mk('g', {}); const rebG = mk('g', { id: 'lazadas' }); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
     const defs = mk('defs', {}); defs.innerHTML = '<pattern id="rebHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#8b0000" fill-opacity=".28"/><rect width="7" height="16" fill="#d90429" fill-opacity=".85"/></pattern>'; svg.append(defs);
@@ -193,10 +197,19 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       const pid = S.owners[id], pl = S.players.find(p => p.id === pid), rs = RES[c.nyersanyag];
       const ms = S.markers.filter(m => m.megye == id), lst = t => ms.filter(m => t.includes(m.tipus));
       const li = a => a.length ? a.map(m => `<div class="row"><svg viewBox="${IKON_VB}">${MK[m.tipus].replace(/__C__/g, m.szin || '#888')}</svg>${esc(m.felirat || (m.tipus === 'ut' && m.szomszed != null && byId[m.szomszed] ? 'Út → ' + byId[m.szomszed].nev : NEVEK[m.tipus]))}${m.szint ? ' ' + (ROM[m.szint] || m.szint) + '. szint' : ''}${m.szam ? ' ×' + m.szam : ''}</div>`).join('') : '<div class="muted">nincs</div>';
-      const pbHtml = `<h4>Tulajdonos</h4>${pl ? `<div class="row"><span class="dot" style="background:${colorOf(pid)}"></span>${esc(pl.nev)}${pid === S.me ? ' (te)' : ''}</div>` : '<div class="muted">gazdátlan</div>'}
-        <h4>Termelés</h4>${rs ? `<div class="row"><svg viewBox="0 0 24 24"><use href="#ny_${rs[0]}"/></svg>${rs[1]}</div>` : `<div class="row">${esc(c.nyersanyag)}</div>`}
-        <h4>Adatok</h4><div class="row">Népesség: <b>${esc(c.nepesseg)}</b></div><div class="row">Terep: ${esc(c.terep)}</div>
-        <h4>Épületek</h4>${li(lst(EPULET))}<h4>Seregek</h4>${li(lst(SEREG))}<h4>Csata</h4>${li(lst(['csata']))}
+      const ic = m => `<span class="mi" title="${esc(m.felirat || NEVEK[m.tipus])}"><svg viewBox="${IKON_VB}">${MK[m.tipus].replace(/__C__/g, m.szin || '#888')}</svg>${m.szam ? '<i>' + m.szam + '</i>' : ''}${m.szint ? '<em>' + (ROM[m.szint] || m.szint) + '</em>' : ''}</span>`;
+      const grp = (a, em) => a.length ? `<div class="mrow">${a.map(ic).join('')}</div>` : `<div class="muted">${em}</div>`;
+      const tl = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>${v}</b><small>${l}${tip ? ' <span class="ii" tabindex="0" role="button" data-i="' + esc(tip) + '">i</span>' : ''}</small></div>`;
+      const rIcon = rs ? `<svg viewBox="0 0 24 24" style="width:26px;height:26px"><use href="#ny_${rs[0]}"/></svg>` : '🎁';
+      const pbHtml = `<div class="pgrid2">
+          ${tl(pl ? `<span class="dot" style="background:${colorOf(pid)}"></span>` : '⚪', pl ? esc(pl.nev) + (pid === S.me ? ' (te)' : '') : 'gazdátlan', 'Tulajdonos')}
+          ${tl(rIcon, rs ? rs[1] : esc(String(c.nyersanyag).replace(/\(.*/, '').trim()), 'Termel', 'A megye nyersanyaga. Termeléskor ebből kapsz kockadobás szerinti mennyiséget.')}
+          ${tl('👥', esc(c.nepesseg), 'Népesség', 'A népesség adja az adóbevétel és a pontszám alapját.')}
+          ${tl('⛰️', esc(c.terep), 'Terep')}
+        </div>
+        <h4>Épületek</h4>${grp(lst(EPULET), 'nincs')}
+        <h4>Egységek</h4>${grp(lst(SEREG), 'nincs')}
+        ${lst(['csata']).length ? '<h4>Csata</h4>' + grp(lst(['csata']), '') : ''}
         <h4>Szomszédok</h4><div class="chips">${(c.szomszedok || []).map(n => `<span class="chip" data-n="${esc(n)}">${esc(n)}</span>`).join('')}</div>
         ${opts.extra ? opts.extra(c) : ''}`;
       const pb = q('.pb'), pan = q('.kmap-panel'); if (pb.dataset.h === c.id + '|' + pbHtml) return; const sc = pb.dataset.h && pb.dataset.h.startsWith(c.id + '|') ? pan.scrollTop : 0; pb.dataset.h = c.id + '|' + pbHtml; pb.innerHTML = pbHtml; pan.scrollTop = sc;
