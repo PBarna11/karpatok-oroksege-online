@@ -95,21 +95,32 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     const vb0 = svg.getAttribute('viewBox').split(/\s+/).map(Number); let vb = vb0.slice();
     svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     const paths = {}; svg.querySelectorAll('#megyek path').forEach(p => { paths[p.id.slice(1)] = p; });
-    const ppu = () => { const r = svg.getBoundingClientRect(); return Math.min(r.width / vb[2], r.height / vb[3]); };
+    const ppu = () => { const r = vp.getBoundingClientRect(); return Math.min(r.width / vb[2], r.height / vb[3]); };
     const clamp = () => { const mx = vb0[2] * .35, my = vb0[3] * .35; vb[0] = Math.max(vb0[0] - mx, Math.min(vb0[0] + vb0[2] + mx - vb[2], vb[0])); vb[1] = Math.max(vb0[1] - my, Math.min(vb0[1] + vb0[3] + my - vb[3], vb[1])); };
     let animId = 0, kCache = 0; const stopAnim = () => { animId++; };
-    let rafP = 0;
-    const paintVb = () => { rafP = 0; svg.setAttribute('viewBox', vb.join(' ')); q('.kmap-zoom').textContent = 'Nagyítás: ' + (vb0[2] / vb[2]).toFixed(1) + '×'; };
-    const apply = () => { clamp(); if (!rafP) rafP = requestAnimationFrame(paintVb); };
+    let rafP = 0, vbC = vb.slice(), commitT = 0, maxT = 0;
+    const kOf = (v, r) => Math.min(r.width / v[2], r.height / v[3]);
+    const label = () => { q('.kmap-zoom').textContent = 'Nagyítás: ' + (vb0[2] / vb[2]).toFixed(1) + '×'; };
+    // kézmozdulat közben csak a kész rajzot mozgatjuk/nagyítjuk (gyors), a vektoros újrarajzolás utána történik
+    function commit() { clearTimeout(commitT); clearTimeout(maxT); commitT = maxT = 0; svg.setAttribute('viewBox', vb.join(' ')); svg.style.transform = ''; vbC = vb.slice(); label(); }
+    function paintT() {
+      rafP = 0; const r = vp.getBoundingClientRect(), kn = kOf(vb, r), ko = kOf(vbC, r);
+      const s = kn / ko, tx = (r.width - vb[2] * kn) / 2 + (vbC[0] - vb[0]) * kn - s * (r.width - vbC[2] * ko) / 2, ty = (r.height - vb[3] * kn) / 2 + (vbC[1] - vb[1]) * kn - s * (r.height - vbC[3] * ko) / 2;
+      svg.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; label();
+      clearTimeout(commitT); commitT = setTimeout(commit, 140); if (!maxT) maxT = setTimeout(commit, 400);
+    }
+    const apply = () => { clamp(); if (!rafP) rafP = requestAnimationFrame(paintT); };
+    const applyNow = () => { clamp(); if (rafP) { cancelAnimationFrame(rafP); rafP = 0; } commit(); };
+    svg.style.transformOrigin = '0 0'; svg.style.willChange = 'transform';
     function zoomAt(f, cx, cy) {
       stopAnim();
-      const r = svg.getBoundingClientRect(), k = ppu(), offx = (r.width - vb[2] * k) / 2, offy = (r.height - vb[3] * k) / 2;
+      const r = vp.getBoundingClientRect(), k = ppu(), offx = (r.width - vb[2] * k) / 2, offy = (r.height - vb[3] * k) / 2;
       const ux = vb[0] + (cx - r.left - offx) / k, uy = vb[1] + (cy - r.top - offy) / k;
       let w = vb[2] / f; w = Math.max(vb0[2] / 24, Math.min(vb0[2] * 1.2, w)); f = vb[2] / w;
       const h = vb[3] / f; vb = [ux - (ux - vb[0]) / f, uy - (uy - vb[1]) / f, w, h]; apply();
     }
     function flyTo(id, shift) {
-      const b = paths[id].getBBox(), r = svg.getBoundingClientRect(), asp = r.width / r.height;
+      const b = paths[id].getBBox(), r = vp.getBoundingClientRect(), asp = r.width / r.height;
       let w = Math.max(b.width * 2.6, b.height * 2.6 * asp, vb0[2] / 10); w = Math.min(w, vb0[2]); const h = w / asp;
       const tx = b.x + b.width / 2, ty = b.y + b.height / 2 + (shift ? h * 0.18 : 0);
       const from = vb.slice(), to = [tx - w / 2, ty - h / 2, w, h], t0 = performance.now(), my = ++animId;
@@ -167,9 +178,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
         const a = byId[m.megye], b = byId[m.szomszed]; if (!a || !b) return;
         const mx = (a.cx + b.cx) / 2, my = (a.cy + b.cy) / 2, dx = mx - a.cx, dy = my - a.cy, L = Math.hypot(dx, dy) || 1;
         const qx = a.cx + dx / 2 - dy / L * L * .12, qy = a.cy + dy / 2 + dx / L * L * .12, d = `M${a.cx},${a.cy} Q${qx},${qy} ${mx},${my}`;
-        roadG.append(mk('path', { d, fill: 'none', stroke: '#2b1b0c', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-opacity': .85 }));
-        roadG.append(mk('path', { d, fill: 'none', stroke: '#d8bd84', 'stroke-width': 5.2, 'stroke-linecap': 'round' }));
-        roadG.append(mk('path', { d, fill: 'none', stroke: '#8a6a35', 'stroke-width': 1.4, 'stroke-dasharray': '4 5', 'stroke-linecap': 'round' }));
+        roadG.append(mk('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-opacity': .95 }));
       });
       const rebDone = {};
       S.markers.filter(m => m.tipus === 'csata' && m.felirat === 'Lázadás').forEach(m => {
@@ -260,23 +269,23 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
     vp.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { tip.style.display = 'none'; hl.style.display = 'none'; } });
     vp.addEventListener('dblclick', e => { e.preventDefault(); if (e.pointerType !== 'touch') zoomAt(2, e.clientX, e.clientY); });
-    q('.kmap-ui').addEventListener('click', e => { const z = e.target.closest('button')?.dataset.z; if (!z) return; const r = svg.getBoundingClientRect();
+    q('.kmap-ui').addEventListener('click', e => { const z = e.target.closest('button')?.dataset.z; if (!z) return; const r = vp.getBoundingClientRect();
       if (z === 'reset') { vb = vb0.slice(); apply(); } else zoomAt(z === 'in' ? 1.5 : 1 / 1.5, r.left + r.width / 2, r.top + r.height / 2); });
     const onKey = e => { if (!document.body.contains(box)) { removeEventListener('keydown', onKey); return; } if (e.target && e.target.tagName === 'INPUT') return;
-      const r = svg.getBoundingClientRect(); if (e.key === '+' || e.key === '=') zoomAt(1.4, r.left + r.width / 2, r.top + r.height / 2); if (e.key === '-') zoomAt(1 / 1.4, r.left + r.width / 2, r.top + r.height / 2); if (e.key === 'Escape') select(null); };
+      const r = vp.getBoundingClientRect(); if (e.key === '+' || e.key === '=') zoomAt(1.4, r.left + r.width / 2, r.top + r.height / 2); if (e.key === '-') zoomAt(1 / 1.4, r.left + r.width / 2, r.top + r.height / 2); if (e.key === 'Escape') select(null); };
     addEventListener('keydown', onKey);
-    const onRes = () => { if (!document.body.contains(box)) { removeEventListener('resize', onRes); return; } apply(); }; addEventListener('resize', onRes);
-    apply();
+    const onRes = () => { if (!document.body.contains(box)) { removeEventListener('resize', onRes); return; } applyNow(); }; addEventListener('resize', onRes);
+    applyNow();
 
     function focus(ids) {
       ids = ids.filter(i => paths[i]); if (!ids.length) return;
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ids.forEach(i => { const b = paths[i].getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
-      const r = svg.getBoundingClientRect(), asp = r.width / r.height; let w = Math.max((x1 - x0) * 1.9, (y1 - y0) * 1.9 * asp, vb0[2] / 8); w = Math.min(w, vb0[2]); const h = w / asp;
+      const r = vp.getBoundingClientRect(), asp = r.width / r.height; let w = Math.max((x1 - x0) * 1.9, (y1 - y0) * 1.9 * asp, vb0[2] / 8); w = Math.min(w, vb0[2]); const h = w / asp;
       const from = vb.slice(), to = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h], t0 = performance.now(), my = ++animId;
       (function st(t) { if (my !== animId) return; const u = Math.min(1, (t - t0) / 420), e = u * u * (3 - 2 * u); vb = from.map((v, i) => v + (to[i] - v) * e); apply(); if (u < 1) requestAnimationFrame(st); })(t0);
     }
     function pulse(ids) { sel.setAttribute('d', ids.filter(i => paths[i]).map(i => paths[i].getAttribute('d')).join(' ')); sel.style.display = ids.length ? '' : 'none'; }
-    const api = { colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, megyek: DATA, byName, byId };
+    const api = { refresh() { if (selId) showPanel(selId); }, colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, megyek: DATA, byName, byId };
     if (opts.demo) {
       const id = n => byName[n].id;
       setPlayers([{ id: 'a', nev: 'Nagyúr' }, { id: 'b', nev: 'Pénzügyminiszter' }, { id: 'c', nev: 'Hadügyminiszter' }, { id: 'd', nev: 'Belügyminiszter' }, { id: 'e', nev: 'Igazságügy-miniszter' }, { id: 'f', nev: 'Gazdasági biztos' }], 'a');

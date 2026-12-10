@@ -92,8 +92,8 @@
   .rchip.on{outline:2px solid var(--accent)}
   .rchip .ri{font-size:1.3rem}.rchip b{font-size:1.05rem}.rchip.big b{font-size:1.5rem}.rchip small{font-size:.68rem;color:var(--muted)}
   .pop{font-size:.74rem;line-height:1.3;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;padding:4px 10px;max-height:84px;overflow:auto;box-shadow:0 6px 10px #0004}
-  .ctl{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 10px;margin:6px 0;font-size:.92rem}
-  .ctl .cl{line-height:1.3}.ctl .ca{text-align:center}.ctl button{padding:8px 10px;font-size:.9rem}
+  .ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:4px 8px;margin:4px 0;font-size:.8rem;line-height:1.2}.ctl .ca{justify-self:end;text-align:center}.ctl .dots i{width:9px;height:9px;border-width:1.5px}.ctl .dots{gap:3px}
+  .ctl .cl{line-height:1.3}.ctl .ca{text-align:center}.ctl button{padding:7px 12px;font-size:.88rem}
   .dots{display:flex;gap:4px;justify-content:center;margin-bottom:2px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);display:block}.dots i.on{background:var(--accent)}
   .tabs5{display:flex;gap:6px;margin:8px 0}
   .tabs5 button{flex:1;display:flex;flex-direction:column;align-items:center;padding:7px 2px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;line-height:1.1}
@@ -132,7 +132,16 @@
   body.game main{flex:1;min-height:0;padding:0 6px 4px;max-width:none;width:100%}
   body.game #app{height:100%}body.game #pv{height:100%;display:flex;flex-direction:column}body.game #pv>*{flex:none}
   body.game #gamemap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}body.game #gamemap .kmap{flex:1;height:auto!important;min-height:200px!important}
+  #banner,#pickbar{position:fixed;left:8px;right:8px;top:112px;z-index:55;pointer-events:none}#banner .card,#pickbar .card{pointer-events:auto;margin:0;padding:8px 12px;box-shadow:0 4px 14px #0006}
+  #setupbox{position:fixed;left:8px;right:8px;bottom:84px;z-index:50}#setupbox .card{margin:0;padding:8px 10px;box-shadow:0 4px 14px #0006}
   body.game .tabs5{margin:4px 0 0}body.game .ctl{margin:4px 0}
+  .bc{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:6px 0}
+  .bi{width:46px;height:46px;flex:none;background:#fff8e6;border:2px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center}.bi svg{width:36px;height:36px;overflow:visible}
+  .bm{flex:1;min-width:0;line-height:1.3}.bb{display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:42%}.bb button{padding:6px 10px;font-size:.88rem}.bb button small{display:block;font-size:.62rem;opacity:.85}.why{color:var(--bad);font-size:.68rem;text-align:right;line-height:1.15}
+  .cs{display:inline-flex;flex-wrap:wrap;gap:3px;margin-top:2px}.cc{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 6px;font-size:.78rem}.cc.lack{background:#e7b3ab55;border-color:var(--bad);color:var(--bad);font-weight:700}
+  .chain{display:flex;align-items:center;justify-content:center;gap:4px;margin:4px 0}.nd{display:flex;flex-direction:column;align-items:center;gap:1px}.nd i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;border:2px solid var(--line);background:var(--bg);color:var(--muted)}.nd small{font-size:.66rem;color:var(--muted)}.nd.done i{background:var(--ok);border-color:var(--ok);color:#fff}.nd.next i{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px #c4553a33}.arr{color:var(--muted);font-size:1.1rem;margin-bottom:12px}
+  .rds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rd{padding:5px 10px;font-size:.82rem}.okc{background:var(--ok);color:#fff;border-radius:99px;padding:3px 10px;font-size:.82rem}
+  .tgt{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.tgt button{padding:6px 10px;font-size:.85rem;flex:none}
   .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
   .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:130px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);text-align:center;padding:10px}
   .tile span{font-size:2.4rem}.tile small{color:var(--muted)}
@@ -483,7 +492,7 @@
     const K = window.KarpatKezdo;
     document.querySelector('main').classList.add('wide'); document.body.classList.add('game');
     $app.innerHTML = `<div id="pv">
-      <div id="banner"></div><div id="setupbox"></div>
+      <div id="banner"></div><div id="pickbar"></div><div id="setupbox"></div>
       <div id="hdr"><div class="card resbar" id="resbar"></div><div id="respop"></div></div>
       <div class="card ctl" id="ctl"></div>
       <div id="gamemap"></div>
@@ -491,7 +500,7 @@
       <div class="sheet" id="sheet" hidden></div><div class="diceov" id="dice" hidden></div></div>`;
     const el = s => document.getElementById(s);
     const baseTitle = document.title;
-    let detail = null, V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper' }, draft = '';
+    let detail = null, buildTarget = null, pickMode = false, bsub = { sheet: 'b', panel: 'b' }, V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper' }, draft = '';
     function flashAct(before) {
       const m = V && mr(); if (!m || before == null || m.actions_left >= before) return;
       toast(`⚡ −${before - m.actions_left} akció felhasználva (marad: ${m.actions_left})`);
@@ -514,7 +523,7 @@
       try {
         const { data, error } = await sb.rpc('game_view', { p_game: id });
         if (error) return toast(error.message, true);
-        V = data; V.armies = V.armies || []; V._t = Date.now(); checkNew(); paint();
+        V = data; V.armies = V.armies || []; V.roads = V.roads || []; V.recruited = V.recruited || []; V.costs = V.costs || {}; V._t = Date.now(); checkNew(); paint();
       } finally { loading = false; }
     }
     // ---- értesítés új körről ----
@@ -527,7 +536,7 @@
       if (last !== null && last !== cur) {
         const text = gm.status === 'finished' ? 'A játék véget ért!' : (gm.round_no === 1 && last === '0' ? 'Elindult az 1. kör!' : 'Új kör kezdődött: ' + gm.round_no + '. kör – újra van akciód!');
         el('banner').innerHTML = `<div class="card newround"><b>🔔 ${esc(text)}</b> <button id="bn_ok" class="ghost" style="margin-left:10px">Rendben</button></div>`;
-        el('bn_ok').onclick = () => { el('banner').innerHTML = ''; document.title = baseTitle; };
+        el('bn_ok').onclick = () => { el('banner').innerHTML = ''; document.title = baseTitle; }; setTimeout(() => { if (el('banner')) el('banner').innerHTML = ''; }, 12000);
         document.title = '🔔 ' + text; beep(); toast(text);
         try { if ('Notification' in window && Notification.permission === 'granted') new Notification('A Kárpátok öröksége', { body: text + ' (' + g.name + ')' }); } catch (e) {}
       }
@@ -546,7 +555,8 @@
       T.setPlayers(V.roles.map(r => ({ id: r.role, nev: rname(r) })), V.me);
       const own = {}; V.counties.forEach(c => { if (c.owner) own[c.id] = c.owner; }); T.setOwners(own);
       const mk = [], ownerOf = {}; V.counties.forEach(c => { ownerOf[c.id] = c.owner; });
-      V.buildings.forEach(b => mk.push({ megye: b.county, tipus: b.type, szin: T.colorOf(ownerOf[b.county]) }));
+      V.buildings.forEach(b => mk.push({ megye: b.county, tipus: b.type === 'varos' && b.level >= 2 ? 'var' : b.type, szin: T.colorOf(ownerOf[b.county]), szint: (b.type === 'bank' || b.type === 'apatsag') ? b.level : 0, felirat: ({ varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság' })[b.type === 'varos' && b.level >= 2 ? 'var' : b.type] + (b.level > 1 && b.type !== 'varos' ? ' ' + b.level + '. szint' : '') }));
+      V.roads.forEach(r => mk.push({ megye: r.county, tipus: 'ut', szomszed: r.to }));
       V.units.forEach(u => {
         const ar = V.armies.filter(a => a.county === u.county && a.owner === u.owner), fg = u.gy - ar.reduce((a, x) => a + x.gy, 0), fa = u.ag - ar.reduce((a, x) => a + x.ag, 0), nm = K.ROLE_INFO[u.owner].nev;
         for (let i = 0; i < fg; i++) mk.push({ megye: u.county, tipus: 'gyalogos', szin: T.colorOf(u.owner), felirat: nm + ' gyalogosa' });
@@ -571,6 +581,7 @@
           if (fg + fa >= 2) h += `<div class="row">Szabad: ${fg} gyalogos, ${fa} ágyús</div><div class="row"><label>Gyalogos <input class="mg" id="mg_g" type="number" min="0" max="${fg}" value="${fg}" style="width:60px;padding:5px"></label><label>Ágyús <input class="mg" id="mg_a" type="number" min="0" max="${fa}" value="${fa}" style="width:60px;padding:5px"></label></div><div class="row"><button data-merge="${c.id}">⚑ Egyesítés seregbe · 1 akció</button></div>`;
           ar.forEach(a => { h += `<div class="row">⚑ Sereg: ${[a.gy ? a.gy + ' gyalogos' : '', a.ag ? a.ag + ' ágyús' : ''].filter(Boolean).join(' + ')} <button class="ghost" data-split="${a.id}" style="padding:4px 10px">Szétbont</button></div>`; });
         } }
+      if (gc && m && gc.owner === m.role && V.game.round_no > 0) h += '<h4>Építés és toborzás</h4>' + buildPanel(c.id, 'panel');
       return h;
     }
     // ---- fölső sáv: készletek ----
@@ -594,9 +605,9 @@
       else if (setup) ct.innerHTML = `<div class="cl"><b>Kezdés: letelepedés</b><br><span class="muted">határidő: <span id="cd"></span> · kész: ${rdy}/${humans.length}</span></div>`;
       else {
         const n = Number(cfg.actions), left = m ? m.actions_left : 0;
-        ct.innerHTML = `<div class="cl"><b>${gm.round_no}. kör</b> <span class="muted">/ ${gm.total_rounds}</span> ${ii('Az új kör azonnal indul, ha minden játékos felhasználta az akcióit vagy befejezte a körét; különben a határidőkor. A fel nem használt akció a kör végén elvész.')}<br><span class="muted">⏱ <span id="cd"></span> · kész: ${rdy}/${humans.length}</span></div>
-          ${m ? `<div class="ca"><div class="dots" title="${left} akciód maradt">${Array.from({ length: Math.min(n, 12) }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('')}${n > 12 ? '+' : ''}</div><b>Akció: ${left}/${n}</b> ${ii('Egy akció: egy megye termelése, adószint-váltás vagy az állami boltból vett minden megkezdett 10 db nyersanyag. Később az építés, toborzás és mozgatás is akció lesz.')}</div>
-          <button id="endturn" class="${m.ready ? 'ghost' : ''}" ${m.ready ? 'disabled' : ''}>${m.ready ? '✓ Kész vagy' : 'Befejeztem a körömet'}</button>` : ''}`;
+        ct.innerHTML = `<div class="cl"><b>${gm.round_no}. kör</b> ${ii('Az új kör azonnal indul, ha minden játékos felhasználta az akcióit vagy befejezte a körét; különben a határidőkor. A fel nem használt akció a kör végén elvész. A kész játékosok száma: ' + rdy + '/' + humans.length + '.')}<br><span class="muted">⏱ <span id="cd"></span></span></div>
+          ${m ? `<button id="endturn" class="${m.ready ? 'ghost' : ''}" ${m.ready ? 'disabled' : ''}>${m.ready ? '✓ Kész vagy' : 'Befejeztem a körömet'}</button>
+          <div class="ca"><div class="dots" title="${left} akciód maradt">${Array.from({ length: Math.min(n, 12) }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('')}${n > 12 ? '+' : ''}</div><b>${left}/${n}</b> ${ii('Egy akció: egy megye termelése, adószint-váltás, az állami boltból vett minden megkezdett 10 db nyersanyag, építés, fejlesztés, út, toborzás, sereg egyesítése. Később a mozgatás is akció lesz.')}</div>` : ''}`;
         el('endturn') && (el('endturn').onclick = () => { if (confirm('Biztosan befejezed a köröd? A megmaradt akcióid elvesznek.')) call('end_turn', { p_game: id }); });
       }
       // letelepedés
@@ -635,7 +646,7 @@
     const costOf = (used, q) => { let c = 0; for (let i = used; i < used + q; i++) c += tierPrice(i); return c; };
     function tabRank() {
       const rows = V.roles.slice().sort((a, b) => b.score - a.score);
-      return `<p style="margin:0 0 8px"><b>Pontok</b> ${ii('A pontok folyamatosan számolódnak. Egy játékosra kattintva a térkép az ő területeire ugrik. Pont jár: a megyékért (2 + népesség, vagyis 3–7 pont megyénként), épületekért (város 3, kaszárnya 2), egységekért (gyalogos 1, ágyús 2) és a munkaerőért (20 fő = 1 pont). Mások pénzét és készletét nem látod.')}</p>
+      return `<p style="margin:0 0 8px"><b>Pontok</b> ${ii('A pontok folyamatosan számolódnak. Egy játékosra kattintva a térkép az ő területeire ugrik. Pont jár: a megyékért (2 + népesség, vagyis 3–7 pont megyénként), épületekért (város 3, vár 5, kaszárnya 2, bank 2–4, apátság 3–5), egységekért (gyalogos 1, ágyús 2) és a munkaerőért (20 fő = 1 pont). Mások pénzét és készletét nem látod.')}</p>
         <table class="tbl rank">${rows.map((r, i) => `<tr data-focus="${r.role}" class="${r.role === V.me ? 'me' : ''}"><td class="rk">${i + 1}.</td><td><span class="dot" style="background:${T ? T.colorOf(r.role) : '#888'}"></span><b>${esc(K.ROLE_INFO[r.role].nev)}</b> <span class="muted">${esc(r.username || (r.is_bot ? 'bot' : '?'))}</span></td><td class="pt"><b>${r.score}</b> pont</td><td class="go" data-detail="${r.role}">›</td></tr>`).join('')}</table>`;
     }
     const suppTxt = cid => { const u = V.units.filter(x => x.county === cid && x.owner === V.me).reduce((a, x) => a + x.gy + x.ag, 0); return (u === 0 ? '33' : String(Math.min(75, 50 + 12.5 * (u - 1))).replace('.', ',')) + '% (' + u + ' egység)'; };
@@ -646,7 +657,7 @@
       const tile = (ic, v, lab, tip) => `<div class="stile"><span>${ic}</span><b>${v}</b><small>${lab}${tip ? ' ' + ii(tip) : ''}</small></div>`;
       return `<div class="dhead" style="border-left:8px solid ${col}"><b>${esc(K.ROLE_INFO[role].nev)}</b> <span class="muted">${esc(r.username || (r.is_bot ? 'bot' : ''))}</span><div class="dscore">${r.score} pont ${ii('A pontok forrásai lent láthatók: megyék, épületek, egységek és munkaerő.')}</div></div>
         <h4 class="sec">Honnan van a pontja</h4>
-        <div class="sgrid">${tile('🗺️', p.counties || 0, 'Megyék (' + (p.counties_n || 0) + ' db)', 'Megyénként 2 + népesség pont.')}${tile('🏛️', p.buildings || 0, 'Épületek (' + (p.buildings_n || 0) + ' db)', 'Város 3, kaszárnya 2, bank 2 pont.')}${tile('⚔️', p.units == null ? '🔒' : p.units, 'Egységek', p.units == null ? 'Más játékosok egységeit nem látod, ezért a pontjuk sem látszik.' : 'Gyalogos 1, ágyús 2 pont.')}${tile('👷', p.workers || 0, 'Munkaerő', '20 munkás = 1 pont.')}</div>
+        <div class="sgrid">${tile('🗺️', p.counties || 0, 'Megyék (' + (p.counties_n || 0) + ' db)', 'Megyénként 2 + népesség pont.')}${tile('🏛️', p.buildings || 0, 'Épületek (' + (p.buildings_n || 0) + ' db)', 'Város 3, vár 5, kaszárnya 2, bank 2–4, apátság 3–5 pont.')}${tile('⚔️', p.units == null ? '🔒' : p.units, 'Egységek', p.units == null ? 'Más játékosok egységeit nem látod, ezért a pontjuk sem látszik.' : 'Gyalogos 1, ágyús 2 pont.')}${tile('👷', p.workers || 0, 'Munkaerő', '20 munkás = 1 pont.')}</div>
         <h4 class="sec">Eddigi teljesítmény ${ii('A játék során gyűjtött számok. Ami még nincs a játékban (hadviselés, építés), az később kezd el számolódni.')}</h4>
         <div class="sgrid">${STATN.map(x => tile(x[1], fmt(st[x[0]] || 0), x[2])).join('')}</div>
         <p style="margin-top:14px"><button data-focus="${role}" class="ghost">📍 Ugrás a területeire</button></p>`;
@@ -684,14 +695,57 @@
       });
       return out.length ? `<table class="shop">${out.join('')}</table>` : '<p class="muted">Nincs egyesíthető egység.</p>';
     }
+    const RK = { w: '👷', buza: '🌾', fa: '🪵', vas: '🔩', szen: '🪨', tegla: '🧱', pb: '🪙' }, RKN = { w: 'munkaerő', buza: 'búza', fa: 'fa', vas: 'vasérc', szen: 'szén', tegla: 'tégla', pb: 'PB' };
+    const BTIP = { varos: 'Alap épület. Bank és kaszárnya csak városban építhető. Pont: 3.', var: 'A város 2. szintje. A csatákban előnyt ad (később). Pont: 5.', kaszarnya: 'A kaszárnya önmagában nem gyárt egységet: toborzáskor az egység árát ki kell fizetned. Egy kaszárnya körönként egy egységet tud felállítani. Csak városban építhető. Pont: 2.', bank: 'Csak városban építhető. A nyersanyag-beváltás később kerül be. Pont: 2 / 3 / 4 a szinttől függően.', apatsag: '1. szint: +1 építési hely, +1 dobásnyi segítség a lázadás leverésében. 2. szint: +2 hely, +2. 3. szint: +3 hely, és a megye többé nem lázad fel. Pont: 3 / 4 / 5.', ut: 'Az utat a saját megyédből építed a szomszéd felé. Fehér vonal jelzi a térképen. Az utak később a mozgatást könnyítik.', gy: 'Alap egység. Pont: 1, fenntartás: 15 PB / kör. Kaszárnya kell hozzá.', ag: 'Erősebb egység. Pont: 2, fenntartás: 30 PB / kör. Kaszárnya kell hozzá.' };
+    const lvlOf = (cid, t) => (V.buildings.find(b => b.county === cid && b.type === t) || {}).level || 0;
+    const slotsOf = cid => ({ used: V.buildings.filter(b => b.county === cid).length, cap: (T && T.byId[cid] ? Number(T.byId[cid].nepesseg) : 0) + lvlOf(cid, 'apatsag') });
+    const ctxOf = cid => { const m = mr(), gc = V.counties.find(x => x.id === cid); return { m, gc, own: !!(m && gc && gc.owner === m.role), run: V.game.status === 'running' && V.game.round_no > 0 }; };
+    const have = k => { const m = mr(); return k === 'w' ? m.workers : k === 'pb' ? Math.floor(Number(m.money)) : m.res[k]; };
+    const costChips = c => '<span class="cs">' + Object.entries(c).map(([k, v]) => `<span class="cc ${have(k) < v ? 'lack' : ''}" title="${RKN[k]}">${RK[k]}${v}</span>`).join('') + '</span>';
+    const lackTxt = c => Object.entries(c).filter(([k, v]) => have(k) < v).map(([k]) => RKN[k]).join(', ');
+    function whyNot(cid, type, tgt) {
+      const x = ctxOf(cid), m = x.m, cost = V.costs[type][tgt - 1];
+      if (!x.own) return 'Nem a te megyéd'; if (!x.run) return 'Most nem lehet'; if (x.gc.rebel) return 'Lázadó megye'; if (m.actions_left < 1) return 'Nincs akciód';
+      if (tgt === 1) { if ((type === 'bank' || type === 'kaszarnya') && !lvlOf(cid, 'varos')) return 'Város kell hozzá'; const sl = slotsOf(cid); if (sl.used + 1 > sl.cap + (type === 'apatsag' ? 1 : 0)) return 'Nincs szabad hely'; }
+      const l = lackTxt(cost); return l ? 'Hiányzik: ' + l : '';
+    }
+    function bCard(cid, type, tgt, label) {
+      const cost = V.costs[type][tgt - 1], why = whyNot(cid, type, tgt), dt = type === 'varos' && tgt === 2 ? 'var' : type;
+      return `<div class="bc"><div class="bi"><svg viewBox="-3 -5 38 38">${window.KARPAT_IKONOK[dt].replace(/__C__/g, myColor())}</svg></div><div class="bm"><b>${label}</b> ${ii(BTIP[dt])}<div>${costChips(cost)}</div></div><div class="bb"><button data-build="${cid}:${type}" ${why ? 'disabled' : ''}>${tgt > 1 ? 'Fejleszt' : 'Épít'}<small>1 akció</small></button>${why ? `<small class="why">${esc(why)}</small>` : ''}</div></div>`;
+    }
+    function chain(cid, type, names) {
+      const cur = lvlOf(cid, type);
+      return `<div class="chain">${names.map((n, i) => { const st = i + 1 <= cur ? 'done' : i === cur ? 'next' : 'lock'; return `<span class="nd ${st}"><i>${st === 'done' ? '✓' : st === 'lock' ? '🔒' : i + 1}</i><small>${n}</small></span>`; }).join('<span class="arr">➜</span>')}</div>` +
+        (cur < names.length ? bCard(cid, type, cur + 1, names[cur]) : '<div class="muted" style="margin:4px 0 10px">✓ Legmagasabb szint</div>');
+    }
+    function buildPanel(cid, scope) {
+      const x = ctxOf(cid); if (!x.m) return '';
+      const sub = bsub[scope], tabs = [['b', '🏠 Alap'], ['l', '📈 Szintes'], ['u', '🪖 Egységek']].concat(scope === 'sheet' ? [['s', '⚑ Seregek']] : []);
+      let h = `<div class="stabs">${tabs.map(t => `<button data-bsub="${scope}:${t[0]}" class="${sub === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>`;
+      const sl = slotsOf(cid);
+      if (sub === 's') return h + armyRows(x.m);
+      h += `<div class="muted" style="margin:0 0 6px">Hely: <b>${sl.used}/${sl.cap}</b> ${ii('Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de szabadon fejleszthető.')}</div>`;
+      if (sub === 'b') {
+        h += lvlOf(cid, 'varos') ? '<div class="muted">✓ Van város</div>' : bCard(cid, 'varos', 1, 'Város');
+        h += lvlOf(cid, 'kaszarnya') ? '<div class="muted">✓ Van kaszárnya</div>' : bCard(cid, 'kaszarnya', 1, 'Kaszárnya');
+        const nb = (T.byId[cid].szomszedok || []).map(n => T.byName[n]).filter(Boolean), roads = V.roads.filter(r => r.county === cid);
+        h += `<h4 class="sec">Utak ${ii(BTIP.ut)}</h4><div class="muted">Egy út ára: ${costChips(V.costs.ut[0])}</div><div class="rds">` + nb.map(n => { const ex = roads.some(r => r.to === n.id), ok = x.own && x.run && x.m.actions_left > 0 && !x.gc.rebel && !lackTxt(V.costs.ut[0]); return ex ? `<span class="chip okc">✓ ${esc(n.nev)}</span>` : `<button class="rd" data-road="${cid}:${n.id}" ${ok ? '' : 'disabled'}>→ ${esc(n.nev)}</button>`; }).join('') + '</div>';
+      } else if (sub === 'l') {
+        h += '<h4 class="sec">Város → Vár</h4>' + (lvlOf(cid, 'varos') ? chain(cid, 'varos', ['Város', 'Vár']) : '<div class="muted">Előbb építs várost (Alap fül).</div>');
+        h += '<h4 class="sec">Bank</h4>' + chain(cid, 'bank', ['1. szint', '2. szint', '3. szint']);
+        h += '<h4 class="sec">Apátság</h4>' + chain(cid, 'apatsag', ['1. szint', '2. szint', '3. szint']);
+      } else if (sub === 'u') {
+        const why = (k) => !lvlOf(cid, 'kaszarnya') ? 'Kaszárnya kell hozzá' : V.recruited.includes(cid) ? 'Ez a kaszárnya ebben a körben már gyártott' : !x.own ? 'Nem a te megyéd' : x.gc.rebel ? 'Lázadó megye' : x.m.actions_left < 1 ? 'Nincs akciód' : lackTxt(V.costs[k]) ? 'Hiányzik: ' + lackTxt(V.costs[k]) : '';
+        h += [['gy', 'Gyalogos', 'gyalogos'], ['ag', 'Ágyús', 'agyus']].map(u => { const w = why(u[0]); return `<div class="bc"><div class="bi"><svg viewBox="-3 -5 38 38">${window.KARPAT_IKONOK[u[2]].replace(/__C__/g, myColor())}</svg></div><div class="bm"><b>${u[1]}</b> ${ii(BTIP[u[0]])}<div>${costChips(V.costs[u[0]])}</div></div><div class="bb"><button data-recruit="${cid}:${u[0]}" ${w ? 'disabled' : ''}>Toboroz<small>1 akció</small></button>${w ? `<small class="why">${esc(w)}</small>` : ''}</div></div>`; }).join('');
+      }
+      return h;
+    }
     function tabBuild() {
       const m = mr(); if (!m) return '';
-      const mine = V.counties.filter(c => c.owner === m.role).map(c => c.id);
-      const rows = mine.map(c => { const bs = V.buildings.filter(b => b.county === c).map(b => ({ varos: 'város', kaszarnya: 'kaszárnya', bank: 'bank' }[b.type] || b.type)), u = V.units.find(x => x.county === c && x.owner === m.role);
-        return `<tr><td><b>${esc(cname(c))}</b></td><td>${bs.join(', ') || '–'}</td><td>${u ? (u.gy ? u.gy + ' gyalogos' : '') + (u.ag ? ' ' + u.ag + ' ágyús' : '') : '–'}</td></tr>`; }).join('');
-      return `<div class="placeholder">⚒️ Építés és toborzás – hamarosan ${ii('Épületek (város, kaszárnya, bank…), gyalogos és ágyús egységek, mozgatás. Az építés és a toborzás akcióba fog kerülni, nyersanyagot és munkaerőt használ. A térképen a megyére kattintva is elérhető lesz.')}</div>
-        <h4 class="sec">Seregek ${ii('Az egységek alapból külön állnak. Ugyanabban a megyében álló szabad egységeket egy seregbe lehet vonni: a sereg később egy akcióval mozog, a térképen külön jelölés mutatja, és rákattintva látszik, mi tartozik bele. Az egyesítés 1 akcióba kerül, a szétbontás ingyenes.')}</h4>${armyRows(m)}
-        <h4 class="sec">Jelenlegi állomány</h4><table class="tbl"><tr><th>Megye</th><th>Épület</th><th>Egység</th></tr>${rows}</table>`;
+      let cid = buildTarget; if (!(V.counties.find(c => c.id === cid) || {}).owner || V.counties.find(c => c.id === cid).owner !== m.role) cid = null;
+      const hd = `<div class="tgt"><div>📍 <b>${cid ? esc(cname(cid)) : 'Nincs megye kiválasztva'}</b> ${ii('Az építés és a toborzás megyéhez kötött. Koppints a gombra, majd válassz egy saját megyét a térképen. A megyére kattintva közvetlenül is építhetsz.')}</div><button data-pick="1" class="ghost">Kiválasztás a térképen</button></div>`;
+      if (!cid) return hd + `<div class="stabs"><button data-bsub="sheet:s" class="${bsub.sheet === 's' ? 'on' : ''}">⚑ Seregek</button></div>` + (bsub.sheet === 's' ? armyRows(m) : '');
+      return hd + buildPanel(cid, 'sheet');
     }
     function tabAdmin() {
       const cur = { round_minutes: V.game.round_minutes, total_rounds: V.game.total_rounds, settings: V.game.settings };
@@ -719,7 +773,7 @@
       const ta = el('art'); if (ta) ta.oninput = () => { draft = ta.value; };
     }
     function paint() {
-      paintMap(); paintBars(); if (!(tab === 'adm' && !el('sheet').hidden)) paintSheet(); tick();
+      paintMap(); T && T.refresh && T.refresh(); paintBars(); if (!(tab === 'adm' && !el('sheet').hidden)) paintSheet(); tick();
     }
     function tick() {
       if (!V) return;
@@ -753,6 +807,12 @@
       const dt = t.closest('[data-detail]'); if (dt) { detail = dt.dataset.detail; history.pushState({ d: 1 }, ''); paintSheet(); return; }
       const sbt = t.closest('[data-sub]'); if (sbt) { const [a, b] = sbt.dataset.sub.split(':'); sub[a] = b; paintSheet(); return; }
       const f = t.closest('[data-focus]'); if (f && T) { const ids = V.counties.filter(c => c.owner === f.dataset.focus).map(c => c.id); closeAll(); if (ids.length) { T.focus(ids); T.pulse(ids); } el('gamemap').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      const bs = t.closest('[data-bsub]'); if (bs) { const [sc, k] = bs.dataset.bsub.split(':'); bsub[sc] = k; if (sc === 'sheet') paintSheet(); else T && T.refresh(); return; }
+      const bb = t.closest('[data-build],[data-road],[data-recruit],[data-pick]');
+      if (bb) { if (bb.dataset.pick) { pickMode = true; closeAll(); el('pickbar').innerHTML = '<div class="card newround">📍 Koppints egy saját megyére a térképen. <button id="pk_x" class="ghost" style="margin-left:8px">Mégse</button></div>'; el('pk_x').onclick = () => { pickMode = false; el('pickbar').innerHTML = ''; }; }
+        else if (bb.dataset.build) { const [c, ty] = bb.dataset.build.split(':'); call('build', { p_game: id, p_county: Number(c), p_type: ty }, () => toast('Kész.')); }
+        else if (bb.dataset.road) { const [c, to] = bb.dataset.road.split(':'); call('build_road', { p_game: id, p_from: Number(c), p_to: Number(to) }, () => toast('Út megépült.')); }
+        else { const [c, k] = bb.dataset.recruit.split(':'); call('recruit', { p_game: id, p_county: Number(c), p_kind: k }, () => toast('Egység toborozva.')); } return; }
       const mb = t.closest('[data-merge],[data-split]');
       if (mb) { if (mb.dataset.split) call('split_army', { p_game: id, p_army: Number(mb.dataset.split) });
         else { const gi = document.getElementById('mg_g'), ai = document.getElementById('mg_a'), inPanel = gi && mb.closest('.kmap-panel');
@@ -771,6 +831,7 @@
     await load();
     timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) load(); }, 20000), { _c: () => { window.removeEventListener('popstate', onPop); history.pushState = origPush; document.removeEventListener('visibilitychange', visHandler); document.body.classList.remove('noscroll'); } });
     try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, onSelect: c => {
+      const m0 = V && mr(); if (c && m0 && V.counties.some(x => x.id === c.id && x.owner === m0.role)) { buildTarget = c.id; if (pickMode) { pickMode = false; el('pickbar').innerHTML = ''; tab = 'build'; history.pushState({ t: 1 }, ''); paintBars(); paintSheet(); return; } } else if (pickMode && c) toast('Saját megyét válassz.', true);
       const m = V && mr(); if (!c || !m || !V.game || V.game.round_no !== 0 || m.setup_done) return;
       if (!V.counties.some(x => x.id === c.id && x.owner === m.role)) return toast('Csak saját megyét választhatsz.', true);
       sel[sel.step || 'city'] = c.id; sel.step = sel.step === 'city' && !sel.extra ? 'extra' : sel.step; paintBars(); paintMap(); } }); paint(); } catch (e) { fail(e); }
