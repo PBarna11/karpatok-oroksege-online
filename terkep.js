@@ -18,12 +18,12 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261209b';
+  const VER = '20261210b';
   let cache = null;
   async function load() {
     if (cache) return cache;
     const [svgText, data] = await Promise.all([
-      fetch('terkep3.svg?v=' + VER).then(r => { if (!r.ok) throw new Error('terkep3.svg nem tölthető be'); return r.text(); }),
+      fetch('terkep3_hit.svg?v=' + VER).then(r => { if (!r.ok) throw new Error('terkep3_hit.svg nem tölthető be'); return r.text(); }),
       fetch('terkep3_data.json?v=' + VER).then(r => { if (!r.ok) throw new Error('terkep3_data.json nem tölthető be'); return r.json(); })
     ]);
     cache = { svgText, data }; return cache;
@@ -35,7 +35,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 .kmap-vp{position:absolute;inset:0;touch-action:none;cursor:grab}.kmap-vp.drag{cursor:grabbing}
 .kmap-vp svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .kmap-vp svg *{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.kmap-vp svg>*:not(#megyek){pointer-events:none}.kmap-vp svg #megyek path{cursor:pointer}
+.kmap-vp svg>*:not(#megyek){pointer-events:none}.kmap-vp svg #megyek path{cursor:pointer;fill-opacity:0;stroke:none}
 .kmap .lbl{fill:#2d2417;text-anchor:middle;paint-order:stroke;stroke:#f7f1de;stroke-linejoin:round;font-family:Georgia,serif}
 .kmap .kc{background:#f4ecd4f2;border-radius:10px;box-shadow:0 2px 8px #0005}
 .kmap-tip{position:fixed;pointer-events:none;background:#2a2118ee;color:#f7f1de;padding:5px 10px;border-radius:7px;font-size:17px;display:none;white-space:nowrap;box-shadow:0 2px 6px #0007;z-index:50}
@@ -54,11 +54,11 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 .kmap-panel h4{margin:14px 0 5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #c8b88e;padding-bottom:3px;color:#6b5430}
 .kmap-panel .row{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0;color:#3a2815}.kmap-panel .row svg{width:34px;height:34px;flex:none;overflow:visible}
 .kmap-panel .dot{width:16px;height:16px;border-radius:50%;border:1px solid #0006;flex:none}
-.kmap-panel .pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.kmap-panel .pt2{background:#e9dcb8;border:1px solid #c8b88e;border-radius:10px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}.kmap-panel .pt2 .pi{font-size:1.4rem;line-height:1.1;display:flex;align-items:center}.kmap-panel .pt2 b{font-size:14px;line-height:1.2;word-break:break-word}.kmap-panel .pt2 small{font-size:11px;color:#6b5430}
+.kmap-panel .thead{height:46px;border-radius:10px;margin:2px 0 8px;display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:10px;border:1px solid #c8b88e;text-shadow:0 1px 2px #fff8}.kmap-panel .pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.kmap-panel .pt2{background:#e9dcb8;border:1px solid #c8b88e;border-radius:10px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}.kmap-panel .pt2 .pi{font-size:1.4rem;line-height:1.1;display:flex;align-items:center}.kmap-panel .pt2 b{font-size:14px;line-height:1.2;word-break:break-word}.kmap-panel .pt2 small{font-size:11px;color:#6b5430}
 .kmap-panel .mrow{display:flex;flex-wrap:wrap;gap:6px}.kmap-panel .mi{position:relative;width:44px;height:44px;background:#fff8e6;border:2px solid #c8b88e;border-radius:50%;display:flex;align-items:center;justify-content:center}.kmap-panel .mi svg{width:34px;height:34px;overflow:visible}.kmap-panel .mi i{position:absolute;right:-4px;bottom:-4px;background:#fff;border:1.5px solid #222;border-radius:50%;min-width:18px;height:18px;font:700 11px/15px Georgia;text-align:center;font-style:normal}.kmap-panel .mi em{position:absolute;left:-3px;top:-3px;background:#3a2815;color:#f4ecd4;border-radius:50%;min-width:15px;height:15px;font:700 9px/15px Georgia;text-align:center;font-style:normal}
 .kmap-panel .muted{color:#8a7a58;font-style:italic;font-size:14px}
 .kmap-panel .chips{display:flex;flex-wrap:wrap;gap:5px}.kmap-panel .chip{background:#e6d9b4;border:1px solid #c8b88e;border-radius:12px;padding:2px 9px;font-size:13px;cursor:pointer;color:#3a2815}
-@media(max-width:700px){.kmap-search{left:112px;right:60px;transform:none;width:auto}.kmap{height:min(52vh,460px)}.kmap-panel{top:auto;left:0;width:100%;max-height:50%;transform:translateY(105%);border-radius:14px 14px 0 0;box-shadow:0 -3px 12px #0006}.kmap.open .kmap-panel{transform:none}.kmap.open .kmap-ui{right:10px}.kmap-lay{font-size:13px;padding:5px 8px}}`;
+@media(max-width:700px){.kmap-panel.full{position:fixed;top:var(--hb,60px);left:0;right:0;bottom:0;width:100%;max-height:none;border-radius:0;z-index:44;box-shadow:none;transform:none}.kmap-search{left:112px;right:60px;transform:none;width:auto}.kmap{height:min(52vh,460px)}.kmap-panel{top:auto;left:0;width:100%;max-height:50%;transform:translateY(105%);border-radius:14px 14px 0 0;box-shadow:0 -3px 12px #0006}.kmap.open .kmap-panel{transform:none}.kmap.open .kmap-ui{right:10px}.kmap-lay{font-size:13px;padding:5px 8px}}`;
 
   const RES = { 'búza': ['buza', 'Búza'], 'fa': ['fa', 'Fa'], 'tégla': ['tegla', 'Tégla'], 'szén': ['szen', 'Szén'], 'vas': ['vas', 'Vasérc'] };
   const MK = window.KARPAT_IKONOK;
@@ -67,7 +67,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
   const NEVEK = { varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság', ut: 'Út', sereg: 'Sereg', gyalogos: 'Gyalogos', agyus: 'Ágyú', csata: 'Csata' };
   const ROM = ['', 'I', 'II', 'III'];
   const ME_COLOR = '#16a34a';
-  const OTHER = ['#e03b3b', '#2f6fe0', '#9b3fd0', '#f08a00', '#0bb0d6', '#e0449c', '#8a5a2b', '#5b6b7c'];
+  const OTHER = ['#9b3fd0', '#f08a00', '#0bb0d6', '#e0449c', '#8a5a2b', '#5b6b7c', '#c9a800', '#2a9d8f'];
 
   async function mount(host, opts) {
     opts = opts || {};
@@ -83,7 +83,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
         <label><input type="checkbox" data-l="ow" checked>Tulajdonos (színezés)</label>
         <label><input type="checkbox" data-l="ob" checked>Tulajdonos (keret)</label>
         <label><input type="checkbox" data-l="mk" checked>Épületek, seregek, csaták</label>
-        <label><input type="checkbox" data-l="te" checked>Domborzat</label><div class="players"></div></div>
+<div class="players"></div></div>
       <div class="kmap-search kc"><input type="search" placeholder="Megye keresése…" autocomplete="off" spellcheck="false"><div class="sr"></div></div>
       <div class="kmap-ui"><button data-z="in">+</button><button data-z="out">−</button><button data-z="reset">⟲</button></div>
       <div class="kmap-zoom kc"></div>
@@ -116,7 +116,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       stopAnim();
       const r = vp.getBoundingClientRect(), k = ppu(), offx = (r.width - vb[2] * k) / 2, offy = (r.height - vb[3] * k) / 2;
       const ux = vb[0] + (cx - r.left - offx) / k, uy = vb[1] + (cy - r.top - offy) / k;
-      let w = vb[2] / f; w = Math.max(vb0[2] / 24, Math.min(vb0[2] * 1.2, w)); f = vb[2] / w;
+      let w = vb[2] / f; w = Math.max(vb0[2] / 10, Math.min(vb0[2] * 1.2, w)); f = vb[2] / w;
       const h = vb[3] / f; vb = [ux - (ux - vb[0]) / f, uy - (uy - vb[1]) / f, w, h]; apply();
     }
     function flyTo(id, shift) {
@@ -131,26 +131,27 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     // ---- rétegek ----
     const g = id => svg.querySelector('#' + id);
     const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-    const ownG = mk('g', { id: 'tulajdonos' }); g('sikvidek').after(ownG);
+    const img = (n, id) => mk('image', { id, href: n + '.webp?v=' + VER, x: vb0[0], y: vb0[1], width: vb0[2], height: vb0[3], preserveAspectRatio: 'none', decoding: 'async' });
+    const imB = img('bottom', 'alap'), imT = img('top', 'felso'), imN = img('ny', 'nyersanyag');
+    const ownG = mk('g', { id: 'tulajdonos' }); svg.prepend(imN); svg.prepend(imT); svg.prepend(ownG); svg.prepend(imB);
     const ownB = mk('g', { id: 'tulajdonos_keret' }); const roadG = mk('g', { id: 'utak' });
-    const meG = mk('g', {}); const rebG = mk('g', { id: 'lazadas' }); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
+    const routeG = mk('g', { id: 'utvonal' }); const meG = mk('g', {}); const rebG = mk('g', { id: 'lazadas' }); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
     const defs = mk('defs', {}); defs.innerHTML = '<pattern id="rebHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#8b0000" fill-opacity=".28"/><rect width="7" height="16" fill="#d90429" fill-opacity=".85"/></pattern>'; svg.append(defs);
-    svg.append(ownB, roadG, meG, rebG, mkG, hlG);
+    svg.append(ownB, roadG, routeG, meG, rebG, mkG, hlG);
     const hl = mk('path', { fill: '#fff', 'fill-opacity': '.1', stroke: '#c9961a', 'stroke-width': 3, 'stroke-linejoin': 'round' });
     const sel = mk('path', { fill: '#f2c94c', 'fill-opacity': '.16', stroke: '#c9961a', 'stroke-width': 5, 'stroke-linejoin': 'round' });
     hl.style.display = sel.style.display = 'none'; hlG.append(sel, hl);
-    const layer = { ny: () => g('nyersanyag'), te: null };
-    box.querySelectorAll('.kmap-lay input').forEach(cb => cb.onchange = () => {
+        box.querySelectorAll('.kmap-lay input').forEach(cb => cb.onchange = () => {
       const on = cb.checked, l = cb.dataset.l;
-      if (l === 'ny') g('nyersanyag').style.display = on ? '' : 'none';
+      if (l === 'ny') imN.style.display = on ? '' : 'none';
       if (l === 'ow') ownG.style.display = on ? '' : 'none';
       if (l === 'ob') { ownB.style.display = on ? '' : 'none'; meG.style.display = on ? '' : 'none'; }
       if (l === 'mk') { mkG.style.display = on ? '' : 'none'; roadG.style.display = on ? '' : 'none'; }
-      if (l === 'te') ['masszivum', 'terep', 'sikvidek'].forEach(i => { const n = g(i); if (n) n.style.display = on ? '' : 'none'; });
     });
 
     // ---- játékállapot ----
-    const S = { players: [], me: null, colors: {}, owners: {}, markers: [] };
+    const S = { players: [], me: null, colors: {}, owners: {}, markers: [], rel: {} };
+    const RELC = { war: '#d90429', peace: '#2f6fe0', ally: '#22c55e' };
     const colorOf = pid => S.colors[pid] || '#888';
     function setPlayers(list, me) {
       const sig = JSON.stringify([list, me]); if (sig === S.sigP) return; S.sigP = sig;
@@ -166,20 +167,32 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
         ownG.append(mk('path', { d, fill: c, 'fill-opacity': mine ? .72 : .6 }));
         if (mine) { meG.append(mk('path', { d, fill: 'none', stroke: '#06401c', 'stroke-width': 13, 'stroke-linejoin': 'round', 'stroke-opacity': .55 }));
           meG.append(mk('path', { d, fill: 'none', stroke: ME_COLOR, 'stroke-width': 7, 'stroke-linejoin': 'round' })); }
-        else { ownB.append(mk('path', { d, fill: 'none', stroke: '#1d1409', 'stroke-width': 10, 'stroke-linejoin': 'round', 'stroke-opacity': .4 }));
-          ownB.append(mk('path', { d, fill: 'none', stroke: c, 'stroke-width': 6, 'stroke-linejoin': 'round' })); }
+        else { const rc = RELC[S.rel[pid]];
+          ownB.append(mk('path', { d, fill: 'none', stroke: '#1d1409', 'stroke-width': 10, 'stroke-linejoin': 'round', 'stroke-opacity': .4 }));
+          ownB.append(mk('path', { d, fill: 'none', stroke: rc || c, 'stroke-width': 6, 'stroke-linejoin': 'round' }));
+          if (rc) ownB.append(mk('path', { d, fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-dasharray': S.rel[pid] === 'war' ? '10 6' : '' })); }
       }
+    }
+    function setRelations(r) { const sig = JSON.stringify(r); if (sig === S.sigR) return; S.sigR = sig; S.rel = r; renderOwners(); }
+    function setRoutes(list) {
+      const sig = JSON.stringify(list); if (sig === S.sigRt) return; S.sigRt = sig; routeG.innerHTML = '';
+      list.forEach(r => { const a = byId[r.from], b = byId[r.to]; if (!a || !b) return;
+        const dx = b.cx - a.cx, dy = b.cy - a.cy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, ex = b.cx - ux * 12, ey = b.cy - uy * 12;
+        routeG.append(mk('path', { d: `M${a.cx},${a.cy} L${ex},${ey}`, fill: 'none', stroke: '#1d4ed8', 'stroke-width': 5, 'stroke-dasharray': '12 8', 'stroke-linecap': 'round', 'stroke-opacity': .9 }));
+        routeG.append(mk('path', { d: `M${b.cx},${b.cy} L${b.cx - ux * 24 - uy * 11},${b.cy - uy * 24 + ux * 11} L${b.cx - ux * 24 + uy * 11},${b.cy - uy * 24 - ux * 11} Z`, fill: '#1d4ed8', stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round' })); });
     }
     function setOwners(o) { const sig = JSON.stringify(o); if (sig === S.sigO) return; S.sigO = sig; S.owners = o; renderOwners(); if (selId) showPanel(selId); }
     function renderMarkers() {
       mkG.innerHTML = ''; roadG.innerHTML = ''; rebG.innerHTML = ''; const slot = {};
-      // utak: a megye középpontjából a szomszéd felé, a határig (a két megye útjai együtt teljes úttá állnak össze)
-      S.markers.filter(m => m.tipus === 'ut' && m.szomszed != null).forEach(m => {
-        const a = byId[m.megye], b = byId[m.szomszed]; if (!a || !b) return;
-        const mx = (a.cx + b.cx) / 2, my = (a.cy + b.cy) / 2, dx = mx - a.cx, dy = my - a.cy, L = Math.hypot(dx, dy) || 1;
-        const qx = a.cx + dx / 2 - dy / L * L * .12, qy = a.cy + dy / 2 + dx / L * L * .12, d = `M${a.cx},${a.cy} Q${qx},${qy} ${mx},${my}`;
-        roadG.append(mk('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-opacity': .95 }));
-      });
+      // utak: a megyében épülnek; a szomszédos, utas megyék (azonos tulajdonos) összekapcsolódnak
+      const rd = {}; S.markers.filter(m => m.tipus === 'ut').forEach(m => { rd[m.megye] = m.owner || 1; });
+      for (const id in rd) {
+        const a = byId[id]; if (!a) continue;
+        roadG.append(mk('circle', { cx: a.cx, cy: a.cy, r: 4.5, fill: '#fff', 'fill-opacity': .95 }));
+        (a.szomszedok || []).forEach(n => { const b = byName[n]; if (!b || rd[b.id] !== rd[id] || b.id < a.id) return;
+          const mx = (a.cx + b.cx) / 2, my = (a.cy + b.cy) / 2, dx = b.cx - a.cx, dy = b.cy - a.cy, L = Math.hypot(dx, dy) || 1;
+          roadG.append(mk('path', { d: `M${a.cx},${a.cy} Q${mx - dy / L * L * .1},${my + dx / L * L * .1} ${b.cx},${b.cy}`, fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-opacity': .95 })); });
+      }
       const rebDone = {};
       S.markers.filter(m => m.tipus === 'csata' && m.felirat === 'Lázadás').forEach(m => {
         if (rebDone[m.megye] || !paths[m.megye]) return; rebDone[m.megye] = 1; const d = paths[m.megye].getAttribute('d');
@@ -187,7 +200,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
         const a = mk('animate', { attributeName: 'opacity', values: '1;.55;1', dur: '1.8s', repeatCount: 'indefinite' }); rebG.lastChild.append(a);
       });
       S.markers.forEach(m => {
-        const c = byId[m.megye]; if (!c || !MK[m.tipus] || (m.tipus === 'ut' && m.szomszed != null)) return; const k = slot[m.megye] = (slot[m.megye] || 0); slot[m.megye]++;
+        const c = byId[m.megye]; if (!c || !MK[m.tipus] || m.tipus === 'ut') return; const k = slot[m.megye] = (slot[m.megye] || 0); slot[m.megye]++;
         const x = c.cx + (k % 3 - 1) * 38, y = c.cy + 28 + Math.floor(k / 3) * 38 + (m.tipus === 'csata' ? -56 : 0);
         const s = mk('svg', { x: x - 19, y: y - 19, width: 38, height: 38, viewBox: IKON_VB, overflow: 'visible' });
         s.innerHTML = '<title>' + esc(m.felirat || NEVEK[m.tipus]) + '</title>' + (m.tipus === 'csata' ? '' : `<circle cx="16" cy="14" r="19" fill="#fff8e6" fill-opacity=".93" stroke="${m.szin || '#3a2815'}" stroke-width="3"/>`) + MK[m.tipus].replace(/__C__/g, m.szin || '#888') +
@@ -199,6 +212,18 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     function setMarkers(m) { const sig = JSON.stringify(m); if (sig === S.sigM) return; S.sigM = sig; S.markers = m; renderMarkers(); if (selId) showPanel(selId); }
 
     // ---- panel ----
+    function terr(t) {
+      t = String(t || ''); const has = k => t.indexOf(k) >= 0; let bg, em = '';
+      if (has('magashegység')) bg = 'linear-gradient(180deg,#dfe8f2 0%,#9fb1c4 45%,#6f7f66 100%)';
+      else if (has('középhegység')) bg = 'linear-gradient(180deg,#e9e0c8 0%,#b9a57b 50%,#7d8a58 100%)';
+      else if (has('puszta')) bg = 'linear-gradient(180deg,#fbe7a8 0%,#e8c565 60%,#c9a43f 100%)';
+      else if (has('dombság')) bg = 'linear-gradient(180deg,#f0e6bd 0%,#cdbf7e 55%,#93a05a 100%)';
+      else if (has('városi')) bg = 'linear-gradient(180deg,#e8dcc4 0%,#b9a78a 100%)';
+      else if (has('mocsár')) bg = 'linear-gradient(180deg,#e7efc9 0%,#a9c2a0 60%,#6c9aa0 100%)';
+      else bg = 'linear-gradient(180deg,#fbf0c4 0%,#e5d583 55%,#a9c06a 100%)';
+      if (has('magashegység')) em += '🏔️⛰️🏔️'; if (has('középhegység')) em += '⛰️'; if (has('dombság')) em += '🌄'; if (has('erdős')) em += '🌲🌲'; if (has('puszta')) em += '🐎'; if (has('síkság') && !has('puszta')) em += '🌾'; if (has('mocsár')) em += '🪷'; if (has('városi')) em += '🏙️';
+      return { bg, em: em || '🌾' };
+    }
     let selId = null;
     function showPanel(id) {
       const c = byId[id], r = REG[c.regio];
@@ -210,27 +235,30 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       const grp = (a, em) => a.length ? `<div class="mrow">${a.map(ic).join('')}</div>` : `<div class="muted">${em}</div>`;
       const tl = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>${v}</b><small>${l}${tip ? ' <span class="ii" tabindex="0" role="button" data-i="' + esc(tip) + '">i</span>' : ''}</small></div>`;
       const rIcon = rs ? `<svg viewBox="0 0 24 24" style="width:26px;height:26px"><use href="#ny_${rs[0]}"/></svg>` : '🎁';
-      const pbHtml = `<div class="pgrid2">
+      const td = terr(c.terep);
+      const pbHtml = `<div class="thead" style="background:${td.bg}"><span>${td.em}</span></div><div class="pgrid2">
           ${tl(pl ? `<span class="dot" style="background:${colorOf(pid)}"></span>` : '⚪', pl ? esc(pl.nev) + (pid === S.me ? ' (te)' : '') : 'gazdátlan', 'Tulajdonos')}
           ${tl(rIcon, rs ? rs[1] : esc(String(c.nyersanyag).replace(/\(.*/, '').trim()), 'Termel', 'A megye nyersanyaga. Termeléskor ebből kapsz kockadobás szerinti mennyiséget.')}
           ${tl('👥', esc(c.nepesseg), 'Népesség', 'A népesség adja az adóbevétel és a pontszám alapját.')}
           ${tl('⛰️', esc(c.terep), 'Terep')}
+          ${opts.extraTop ? opts.extraTop(c) : ''}
         </div>
         <h4>Épületek</h4>${grp(lst(EPULET), 'nincs')}
-        <h4>Egységek</h4>${grp(lst(SEREG), 'nincs')}
+        ${opts.extra ? '' : '<h4>Egységek</h4>' + grp(lst(SEREG), 'nincs')}
         ${lst(['csata']).length ? '<h4>Csata</h4>' + grp(lst(['csata']), '') : ''}
-        <h4>Szomszédok</h4><div class="chips">${(c.szomszedok || []).map(n => `<span class="chip" data-n="${esc(n)}">${esc(n)}</span>`).join('')}</div>
-        ${opts.extra ? opts.extra(c) : ''}`;
+        ${opts.extra ? opts.extra(c) : ''}
+        <h4>Szomszédok</h4><div class="chips">${(c.szomszedok || []).map(n => `<span class="chip" data-n="${esc(n)}">${esc(n)}</span>`).join('')}</div>`;
       const pb = q('.pb'), pan = q('.kmap-panel'); if (pb.dataset.h === c.id + '|' + pbHtml) return; const sc = pb.dataset.h && pb.dataset.h.startsWith(c.id + '|') ? pan.scrollTop : 0; pb.dataset.h = c.id + '|' + pbHtml; pb.innerHTML = pbHtml; pan.scrollTop = sc;
       q('.pb').querySelectorAll('.chip').forEach(ch => ch.onclick = () => { const t = byName[ch.dataset.n]; if (t) { select(t.id); flyTo(t.id, mobile()); } });
     }
     function select(id) {
-      selId = id; if (id == null) { sel.style.display = 'none'; box.classList.remove('open'); if (opts.onSelect) opts.onSelect(null); return; }
+      q('.kmap-panel').classList.remove('full'); selId = id; if (id == null) { sel.style.display = 'none'; box.classList.remove('open'); if (opts.onSelect) opts.onSelect(null); return; }
       sel.setAttribute('d', paths[id].getAttribute('d')); sel.style.display = ''; showPanel(id); box.classList.add('open');
       if (mobile()) flyTo(id, true);
       if (opts.onSelect) opts.onSelect(byId[id]);
     }
     q('.kmap-panel .x').onclick = () => select(null);
+    q('.kmap-panel').addEventListener('scroll', () => { const p = q('.kmap-panel'); if (mobile() && p.scrollTop > 6) p.classList.add('full'); }, { passive: true });
     // ---- kereső ----
     const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const si = q('.kmap-search input'), sr = q('.kmap-search .sr'); let sIdx = -1, sList = [];
@@ -285,7 +313,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       (function st(t) { if (my !== animId) return; const u = Math.min(1, (t - t0) / 420), e = u * u * (3 - 2 * u); vb = from.map((v, i) => v + (to[i] - v) * e); apply(); if (u < 1) requestAnimationFrame(st); })(t0);
     }
     function pulse(ids) { sel.setAttribute('d', ids.filter(i => paths[i]).map(i => paths[i].getAttribute('d')).join(' ')); sel.style.display = ids.length ? '' : 'none'; }
-    const api = { refresh() { if (selId) showPanel(selId); }, colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, megyek: DATA, byName, byId };
+    const api = { refresh() { if (selId) showPanel(selId); }, colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, setRelations, setRoutes, megyek: DATA, byName, byId };
     if (opts.demo) {
       const id = n => byName[n].id;
       setPlayers([{ id: 'a', nev: 'Nagyúr' }, { id: 'b', nev: 'Pénzügyminiszter' }, { id: 'c', nev: 'Hadügyminiszter' }, { id: 'd', nev: 'Belügyminiszter' }, { id: 'e', nev: 'Igazságügy-miniszter' }, { id: 'f', nev: 'Gazdasági biztos' }], 'a');
