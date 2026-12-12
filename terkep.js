@@ -8,6 +8,8 @@ apatsag:'<ellipse cx="16" cy="28.6" rx="14" ry="2.2" fill="#0003"/><g stroke="#2
 ut:'<ellipse cx="16" cy="26" rx="14" ry="3.5" fill="#0002"/><path d="M1 24c7-2 6-9 12-11s9-1 18-4v6c-9 3-11 2-17 4s-5 8-13 9z" fill="#c9b27c" stroke="#3a2815" stroke-width="1.2" stroke-linejoin="round"/><g fill="#9b8656" stroke="#5b4a28" stroke-width=".6"><ellipse cx="7" cy="23" rx="2.2" ry="1.3"/><ellipse cx="13" cy="17.5" rx="2.4" ry="1.4"/><ellipse cx="19.5" cy="14.5" rx="2.2" ry="1.3"/><ellipse cx="26" cy="12" rx="2" ry="1.2"/><ellipse cx="10.5" cy="25" rx="1.8" ry="1"/><ellipse cx="22" cy="18" rx="2" ry="1.1"/></g>',
 gyalogos:'<ellipse cx="16" cy="29" rx="11" ry="2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><path d="M26 4v25" stroke-width="1.6"/><path d="M26 0l-2.4 6h4.8z" fill="#cfd6de"/><path d="M12 13c-3 0-5 2-5 6v6h10v-6c0-4-2-6-5-6z" fill="#7a5a3a"/><circle cx="12" cy="9" r="3.6" fill="#f0c9a0"/><path d="M8 9a4 4 0 0 1 8 0z" fill="#aab4c0"/><path d="M12 3.2v2.4" stroke-width="1.6"/><path d="M5 15h12v6c0 4-3 6-6 7-3-1-6-3-6-7z" fill="__C__"/><path d="M11 17v8M8 20.5h6" stroke="#fff" stroke-width="1.6" fill="none"/></g>',
 agyus:'<ellipse cx="16" cy="29" rx="14" ry="2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><path d="M3 15.5 21 8.5l3 7-18 7z" fill="#5d6672"/><rect x="2" y="14" width="5" height="9" rx="1.5" transform="rotate(-21 4 18)" fill="#454d58"/><circle cx="14" cy="23" r="5.5" fill="#8a5a2e"/><circle cx="14" cy="23" r="1.8" fill="#3a2815"/><path d="M14 17.5v11M8.5 23h11M10 19l8 8M18 19l-8 8" stroke="#3a2815" stroke-width=".8" fill="none"/><circle cx="27.5" cy="25.5" r="2.6" fill="#2d2f34"/><path d="M26 7.6l3.4-3.4M27.2 9.6l4.2-1.2" stroke="#e8801c" stroke-width="1.8" stroke-linecap="round"/></g>',
+lovas:'<ellipse cx="16" cy="29" rx="12" ry="2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><path d="M5 25v-8c0-3 2-5 5-5h9l3-5 3 1-1.5 4.5c2 1 3 3 3 6.5v6h-3v-5h-3.5v5h-3v-4.5h-6V25z" fill="#8a5a2b"/><path d="M10.5 12.5 9 8l4 1.5z" fill="#8a5a2b"/><path d="M12 12.5h8l-1 3.2h-6z" fill="__C__"/><circle cx="24.6" cy="9.4" r=".9" fill="#2b2118"/><path d="M4 18c-2 1-2.5 3-2 6" fill="none" stroke="#5a3b1a" stroke-width="1.6" stroke-linecap="round"/></g>',
+korhaz:'<ellipse cx="16" cy="28.6" rx="14" ry="2.2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><rect x="5" y="11" width="22" height="16" fill="#efe7d3"/><path d="M3 12 16 3l13 9z" fill="__C__"/><rect x="13.5" y="21" width="5" height="6" fill="#8a5a2b"/><path d="M14.7 13.5h2.6V16H20v2.6h-2.7v2.4h-2.6v-2.4H12V16h2.7z" fill="#d62828" stroke="#7a1010" stroke-width=".6"/></g>',
 sereg:'<ellipse cx="16" cy="29.5" rx="10" ry="1.8" fill="#0003"/><g stroke="#222" stroke-width="1.4" stroke-linejoin="round"><path d="M16 3 27 7v8c0 7-5 11-11 14C10 26 5 22 5 15V7z" fill="__C__"/><path d="M16 3 27 7v8c0 7-5 11-11 14z" fill="#0002" stroke="none"/><path d="M16 8.5l1.7 3.6 4 .5-3 2.7.8 3.9L16 17.2l-3.5 2 .8-3.9-3-2.7 4-.5z" fill="#fff" stroke="#fff" stroke-width=".4"/></g>',
 csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 8L28 5l-3.6 8.2L31 16l-6.8 2.6L27 27l-8-4.4L16 31l-3-8.4L5 27l2.8-8.4L1 16l6.6-2.8L4 5l8.8 4z" fill="#f0641e" stroke="#5a1500" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 7l2 6 6 1-5 3.8 1.2 6-4.2-3.4-4.2 3.4 1.2-6L8 14l6-1z" fill="#ffc83a"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M10 10l12 12M22 10 10 22"/></g><g stroke="#3a2815" stroke-width=".8" stroke-linecap="round"><path d="M10 10l12 12M22 10 10 22"/></g>'
 };
@@ -18,7 +20,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261212c';
+  const VER = '20261212d';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -67,8 +69,8 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
   const RES = { 'búza': ['buza', 'Búza'], 'fa': ['fa', 'Fa'], 'tégla': ['tegla', 'Tégla'], 'szén': ['szen', 'Szén'], 'vas': ['vas', 'Vasérc'] };
   const MK = window.KARPAT_IKONOK;
   const IKON_VB = '-3 -5 38 38';
-  const EPULET = ['varos', 'var', 'kaszarnya', 'bank', 'apatsag', 'ut'], SEREG = ['sereg', 'gyalogos', 'agyus'];
-  const NEVEK = { varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság', ut: 'Út', sereg: 'Sereg', gyalogos: 'Gyalogos', agyus: 'Ágyú', csata: 'Csata' };
+  const EPULET = ['varos', 'var', 'kaszarnya', 'korhaz', 'bank', 'apatsag', 'ut'], SEREG = ['sereg', 'gyalogos', 'agyus', 'lovas'];
+  const NEVEK = { varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', korhaz: 'Kórház', lovas: 'Lovas', bank: 'Bank', apatsag: 'Apátság', ut: 'Út', sereg: 'Sereg', gyalogos: 'Puskás', agyus: 'Ágyús', csata: 'Csata' };
   const ROM = ['', 'I', 'II', 'III'];
   const ME_COLOR = '#16a34a';
   const OTHER = ['#9b3fd0', '#f08a00', '#0bb0d6', '#8a5a2b', '#5b6b7c', '#c9a800', '#6d4cff', '#b36b00'];
