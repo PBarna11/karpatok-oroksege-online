@@ -9,10 +9,7 @@
     --bg:#f3ead7; --card:#fbf6ea; --ink:#2b2118; --muted:#6f6254; --line:#d8c9a8;
     --accent:#7a2e1d; --accent-ink:#fff; --gold:#b08a3e; --ok:#3d6b35; --bad:#a3281c;
   }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#1d1812; --card:#28211a; --ink:#efe5d0; --muted:#a99b85; --line:#4a3f31;
-           --accent:#c4553a; --accent-ink:#fff; --gold:#d3ad5c; --ok:#7fb26f; --bad:#e07a6d; }
-  }
+  :root{color-scheme:light}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
        font:16px/1.5 Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
@@ -142,6 +139,16 @@
   .slogan{text-align:center;font-style:italic;color:var(--accent);font-size:1.05rem;margin:4px 0 10px}.ov-in ul{margin:4px 0;padding-left:20px}.ov-in li{margin:3px 0}
   .ov-go{position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin-top:10px}.ov-go button{width:100%;padding:12px;font-size:1.05rem}.ov-go button small{display:block;font-size:.7rem;opacity:.85}.ov-go .why{text-align:center;margin-top:4px}
   .item{cursor:pointer}.item .go{font-size:1.5rem;color:var(--accent)}.lvb{display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:99px;background:var(--accent);color:var(--accent-ink);margin-left:4px;vertical-align:middle}.donei{opacity:.75}
+  .upop{position:absolute;left:8px;right:8px;bottom:8px;z-index:8;background:#fbf6ea;color:#2b2118;border:1px solid #c8b88e;border-radius:12px;box-shadow:0 3px 14px #0006;padding:10px 12px;max-width:420px;margin:0 auto}
+  .upop .uh{display:flex;align-items:center;gap:8px}.upop .uh b{flex:1;font-size:16px}.upop .uh .px{border:0;background:none;font-size:22px;color:#2b2118;padding:0 4px;cursor:pointer;width:auto}
+  .upop .hp{height:9px;border-radius:5px;background:#e3d6b5;overflow:hidden;margin:6px 0 2px}.upop .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#d94b3d,#e8a33a,#4a9d46)}
+  .upop .ub{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.upop .ub button{flex:1;min-width:84px;padding:7px 8px}.upop small{color:#6f6254}
+  .urow .mvb{border:0;background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:2px 12px;font-size:1.1rem;cursor:pointer}
+  .urow .sbt{padding:2px 8px;font-size:.85rem}
+  .kmap-panel .urow,.kmap-panel .nt{background:#fff8e6;color:#2b2118;border-color:#c8b88e}
+  .kmap-panel select,.kmap-panel input{color:#2b2118;background:#fff}
+  .kmap-panel button{color:#fff}.kmap-panel button.ghost{color:#7a2e1d;background:transparent}
+  .msgb{display:flex;gap:6px}.msgb input{flex:1;min-width:0}
   .urow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;cursor:pointer}.urow b{flex:1}.urow .go{color:var(--accent);font-size:1.3rem}
   .relpill{display:inline-block;color:#fff;font-weight:700;padding:3px 12px;border-radius:99px;font-size:.9rem}.rpl{font-size:.7rem;color:#fff;padding:1px 7px;border-radius:99px;margin-left:5px;vertical-align:middle}
   .dipb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.dipb button{flex:1 1 140px}
@@ -173,8 +180,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="kezdo.js?v=20261210b" charset="utf-8"></script>
-<script src="terkep.js?v=20261210b" charset="utf-8"></script>
+<script src="kezdo.js?v=20261211a" charset="utf-8"></script>
+<script src="terkep.js?v=20261211a" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -398,7 +405,7 @@
       const btn = e.target.querySelector('button'); btn.disabled = true;
       try {
         const n = Number(document.getElementById('gm').value);
-        const d = await fetch('terkep3_data.json?v=20261210b').then(r => r.json());
+        const d = await fetch('terkep3_data.json?v=20261211a').then(r => r.json());
         const roles = window.KarpatKezdo.general(d.megyek, n);
         const { data, error } = await sb.rpc('create_game', { p_name: document.getElementById('gn').value, p_max: n, p_roles: roles, p_round_minutes: 1440, p_rounds: 35, p_settings: {} });
         if (error) return toast(error.message, true);
@@ -516,7 +523,7 @@
       <div class="sheet" id="sheet" hidden></div><div id="ov" hidden></div><div class="diceov" id="dice" hidden></div></div>`;
     const el = s => document.getElementById(s);
     const baseTitle = document.title;
-    let ov = null, ovAt = 0, noteFresh = new Set(), detail = null, moveSel = null, buildTarget = null, pickMode = false, bsub = { sheet: 'b', panel: 'b' }, V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper' }, draft = '';
+    let ov = null, ovAt = 0, noteFresh = new Set(), detail = null, moveSel = null, buildTarget = null, pickMode = null, upop = null, bpRes = '', mdraft = '', V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper', cat: 'b' }, draft = '';
     function flashAct(before) {
       const m = V && mr(); if (!m || before == null || m.actions_left >= before) return;
       toast(`⚡ −${before - m.actions_left} akció felhasználva (marad: ${m.actions_left})`);
@@ -569,13 +576,13 @@
       T.setPlayers(V.roles.map(r => ({ id: r.role, nev: rname(r) })), V.me);
       const own = {}; V.counties.forEach(c => { if (c.owner) own[c.id] = c.owner; }); T.setOwners(own);
       const mk = [], ownerOf = {}; V.counties.forEach(c => { ownerOf[c.id] = c.owner; });
-      V.buildings.forEach(b => mk.push({ megye: b.county, tipus: b.type === 'varos' && b.level >= 2 ? 'var' : b.type, szin: T.colorOf(ownerOf[b.county]), szint: (b.type === 'bank' || b.type === 'apatsag') ? b.level : 0, felirat: ({ varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság' })[b.type === 'varos' && b.level >= 2 ? 'var' : b.type] + (b.level > 1 && b.type !== 'varos' ? ' ' + b.level + '. szint' : '') }));
+      V.buildings.forEach(b => mk.push({ megye: b.county, tipus: b.type === 'varos' && b.level >= 2 ? 'var' : b.type, szin: T.colorOf(ownerOf[b.county]), szint: (b.type === 'bank' || b.type === 'apatsag') ? b.level : 0, ref: { kind: 'bld', cid: b.county, type: b.type, level: b.level }, felirat: ({ varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság' })[b.type === 'varos' && b.level >= 2 ? 'var' : b.type] + (b.level > 1 && b.type !== 'varos' ? ' ' + b.level + '. szint' : '') }));
       V.roads.forEach(r => mk.push({ megye: r.county, tipus: 'ut', owner: r.owner }));
       V.units.forEach(u => {
         const ar = V.armies.filter(a => a.county === u.county && a.owner === u.owner), fg = u.gy - ar.reduce((a, x) => a + x.gy, 0), fa = u.ag - ar.reduce((a, x) => a + x.ag, 0), nm = K.ROLE_INFO[u.owner].nev;
-        for (let i = 0; i < fg; i++) mk.push({ megye: u.county, tipus: 'gyalogos', szin: T.colorOf(u.owner), felirat: nm + ' gyalogosa' });
-        for (let i = 0; i < fa; i++) mk.push({ megye: u.county, tipus: 'agyus', szin: T.colorOf(u.owner), felirat: nm + ' ágyúsa' });
-        ar.forEach(a => mk.push({ megye: u.county, tipus: 'sereg', szin: T.colorOf(u.owner), szam: a.gy + a.ag, felirat: 'Egyesített sereg (' + nm + '): ' + [a.gy ? a.gy + ' gyalogos' : '', a.ag ? a.ag + ' ágyús' : ''].filter(Boolean).join(', ') }));
+        for (let i = 0; i < fg; i++) mk.push({ megye: u.county, tipus: 'gyalogos', szin: T.colorOf(u.owner), ref: { kind: 'gy', cid: u.county, owner: u.owner }, felirat: nm + ' gyalogosa' });
+        for (let i = 0; i < fa; i++) mk.push({ megye: u.county, tipus: 'agyus', szin: T.colorOf(u.owner), ref: { kind: 'ag', cid: u.county, owner: u.owner }, felirat: nm + ' ágyúsa' });
+        ar.forEach(a => mk.push({ megye: u.county, tipus: 'sereg', szin: T.colorOf(u.owner), ref: { kind: 'army', cid: u.county, id: a.id, owner: u.owner }, szam: a.gy + a.ag, felirat: 'Egyesített sereg (' + nm + '): ' + [a.gy ? a.gy + ' gyalogos' : '', a.ag ? a.ag + ' ágyús' : ''].filter(Boolean).join(', ') }));
       });
       if (V.game.round_no === 0 && sel.city) mk.push({ megye: sel.city, tipus: 'varos', szin: T.colorOf(V.me), felirat: 'A városod helye' });
       if (V.game.round_no === 0 && sel.extra) mk.push({ megye: sel.extra, tipus: 'gyalogos', szin: T.colorOf(V.me), felirat: 'Az extra gyalogosod' });
@@ -594,29 +601,56 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       if (!V) return '';
       const pop = Number(c.nepesseg) || 0, gc = V.counties.find(x => x.id === c.id), nb = V.buildings.filter(b => b.county === c.id).length, base = pop * 55 + nb * 25, m = mr();
       let h = '';
-      if (gc && m && gc.owner === m.role) h += gc.rebel ? tlI('🔥', 'lázad', 'Adószint', 'A lázadó megye nem termel és nem ad adót. Leverés esélye a kör végén: ' + suppTxt(c.id) + '.') : tlI('💰', ['low', 'normal', 'high'].indexOf(m.tax) + 1 + '. szint', 'Adószint', TAXN[m.tax][0] + ' adó. Alap adó: ' + base + ' PB / kör (népesség × 55' + (nb ? ' + ' + nb + ' épület × 25' : '') + '), a jelenlegi adóval: ' + Math.round(base * taxMult(m.tax)) + ' PB / kör. Az adószintet a 🎲 Termelés fülön állíthatod.');
+      if (gc && m && gc.owner === m.role) h += gc.rebel ? tlI('🔥', 'lázad', 'Adószint', 'A lázadó megye nem termel és nem ad adót. Leverés esélye a kör végén: ' + suppTxt(c.id) + '.') : tlI('💰', Math.round(base * taxMult(m.tax)) + ' PB', 'Adó / kör · ' + (['low', 'normal', 'high'].indexOf(m.tax) + 1) + '. szint', TAXN[m.tax][0] + ' adó. Alap adó: ' + base + ' PB / kör (népesség × 55' + (nb ? ' + ' + nb + ' épület × 25' : '') + '), a jelenlegi adóval: ' + Math.round(base * taxMult(m.tax)) + ' PB / kör. Az adószintet a 🎲 Termelés fülön állíthatod.');
       return h + tlI('⭐', 2 + pop, 'Pontérték', '2 + népesség pont jár a megyéért.');
     }
+    const resSel = () => `<select id="bpres" aria-label="Budapest nyersanyaga">${[['', '🎁 automatikus (legkisebb készlet)'], ...RESL.map(r => [r, RESI[r] + ' ' + RESN[r]])].map(o => `<option value="${o[0]}" ${bpRes === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>`;
+    const ownC = cid => { const gc = V && V.counties.find(x => x.id === cid), m = V && mr(); return !!(gc && m && gc.owner === m.role); };
+    const panelTabs = c => V && V.game.status === 'running' && V.game.round_no > 0 && ownC(c.id);
     function extraFn(c) {
       if (!V) return '';
       const gc = V.counties.find(x => x.id === c.id), m = mr(); let h = '';
       const run = V.game.round_no > 0 && V.game.status === 'running';
       const mine = m && unitInfo(c.id, m.role);
+      if (gc && m && gc.owner === m.role && cresKey(c.id) === 'barmi') h += `<h4>Mit termel? ${ii('Budapest bármilyen nyersanyagot adhat. Itt választod ki, melyiket kapod a termeléskor. Automatikus: a legkisebb készletedet növeli.')}</h4>${resSel()}`;
       if (mine && mine.u.gy + mine.u.ag > 0) {
         const { fg, fa, mg, ma, ar } = mine;
-        h += `<h4>Egységeid ${ii('Koppints egy egységre vagy seregre a részletekért. Egy egység vagy sereg mozgatása 1 akció, a saját úttal ellátott szomszéd megyék között ingyenes. Egy egység körönként egyszer mozoghat. Szabad egységeket seregbe vonhatsz (1 akció), a sereg egy akcióval mozog, szétbontani ingyen lehet. Ellenséges megyébe belépni csak háborúval lehet majd.')}</h4>`;
-        if (fg) h += `<div class="urow" data-uinfo="gy:${c.id}">🪖 <b>Gyalogos ×${fg}</b><span class="go">›</span></div>`;
-        if (fa) h += `<div class="urow" data-uinfo="ag:${c.id}">💣 <b>Ágyús ×${fa}</b><span class="go">›</span></div>`;
-        ar.forEach(a => { h += `<div class="urow" data-uinfo="army:${a.id}">⚑ <b>Sereg: ${[a.gy ? a.gy + ' gyalogos' : '', a.ag ? a.ag + ' ágyús' : ''].filter(Boolean).join(' + ')}</b>${a.moved ? ' <span class="muted">(mozgott)</span>' : ''}<span class="go">›</span></div>`; });
-        if (fg + fa > 0) h += `<div class="row" style="margin-top:6px"><label>🪖 <input class="mg" id="mg_g" type="number" min="0" max="${fg}" value="${mg}" style="width:56px;padding:5px"></label><label>💣 <input class="mg" id="mg_a" type="number" min="0" max="${fa}" value="${ma}" style="width:56px;padding:5px"></label>
-            <button data-move="units:${c.id}" ${run && mg + ma > 0 ? '' : 'disabled'}>➜ Mozgat</button>${fg + fa >= 2 ? `<button data-merge="${c.id}" class="ghost" ${run ? '' : 'disabled'}>⚑ Egyesít · 1 akció</button>` : ''}</div>`;
+        h += `<h4>Egységeid ${ii('Koppints egy sorra a részletekért. A ➜ gomb a térképre ugrik, és felkínálja a szomszéd megyéket. Egy egység vagy sereg mozgatása 1 akció, a saját úttal ellátott szomszéd megyék között ingyenes. Egy egység körönként egyszer mozoghat. Szabad egységeket seregbe vonhatsz (1 akció), a sereg egy akcióval mozog, szétbontani ingyen lehet. Ellenséges megyébe belépni csak háborúval lehet majd.')}</h4>`;
+        if (fg) h += `<div class="urow" data-uinfo="gy:${c.id}">🪖 <b>Gyalogos ×${fg}</b><button class="mvb" data-mvu="gy:${c.id}" ${run && mg > 0 ? '' : 'disabled'} aria-label="Mozgat">➜</button></div>`;
+        if (fa) h += `<div class="urow" data-uinfo="ag:${c.id}">💣 <b>Ágyús ×${fa}</b><button class="mvb" data-mvu="ag:${c.id}" ${run && ma > 0 ? '' : 'disabled'} aria-label="Mozgat">➜</button></div>`;
+        ar.forEach(a => { h += `<div class="urow" data-uinfo="army:${a.id}">⚑ <b>Sereg: ${[a.gy ? a.gy + ' gyalogos' : '', a.ag ? a.ag + ' ágyús' : ''].filter(Boolean).join(' + ')}</b>${a.moved ? ' <span class="muted">(mozgott)</span>' : ''}<button class="ghost sbt" data-split="${a.id}">Szétbont</button><button class="mvb" data-mvu="army:${a.id}" ${run && !a.moved ? '' : 'disabled'} aria-label="Mozgat">➜</button></div>`; });
+        if (fg + fa >= 2) h += `<div class="row" style="margin-top:6px"><label>🪖 <input class="mg" id="mg_g" type="number" min="0" max="${fg}" value="${Math.min(fg, 2)}" style="width:56px;padding:5px"></label><label>💣 <input class="mg" id="mg_a" type="number" min="0" max="${fa}" value="${fg >= 2 ? 0 : Math.min(fa, 2 - fg)}" style="width:56px;padding:5px"></label><button data-merge="${c.id}" class="ghost" ${run ? '' : 'disabled'}>⚑ Egyesít seregbe · 1 akció</button></div>`;
       }
       V.roles.filter(r => r.role !== V.me && V.diplo.some(d => d.other === r.role && d.status === 'ally')).forEach(r => {
         const ui = unitInfo(c.id, r.role); if (!ui || ui.u.gy + ui.u.ag < 1) return;
         h += `<h4>Társ egységei</h4><div class="urow" data-uinfo="ally:${c.id}:${r.role}">🤝 <b>${esc(K.ROLE_INFO[r.role].nev)}: ${[ui.u.gy ? ui.u.gy + ' gyalogos' : '', ui.u.ag ? ui.u.ag + ' ágyús' : ''].filter(Boolean).join(' + ')}</b><span class="go">›</span></div>`;
       });
-      if (gc && m && gc.owner === m.role && run) h += '<h4>Építés és toborzás</h4>' + buildPanel(c.id, 'panel');
       return h;
+    }
+    function extraPage(c, pt) { return buildPage(c.id, pt === 'recruit' ? 'u' : 'b'); }
+    // ---- kis felugró: egység / épület a térképen ----
+    function paintUpop() {
+      const box = el('gamemap') && el('gamemap').querySelector('.kmap'); if (!box) return;
+      let p = box.querySelector('.upop');
+      if (!upop || !V) { if (p) p.remove(); return; }
+      const r = upop, m = mr(), run = V.game.round_no > 0 && V.game.status === 'running'; let h = '';
+      const cn = esc(cname(r.cid)), hp = '<div class="hp" title="Életerő"><i></i></div><small>❤️ Életerő: 100% ' + ii('A sérülés a háborús résszel jön. Most minden egység teljes életerejű.') + '</small>';
+      const head = (ic, t) => `<div class="uh"><span style="font-size:22px">${ic}</span><b>${t}</b><button class="px" data-upx="1" aria-label="Bezár">✕</button></div>`;
+      if (r.kind === 'bld') {
+        const it = ITEMS[r.type === 'varos' && r.level >= 2 ? 'varos' : r.type], lvl = r.level;
+        h = head('🏛️', esc(it.lv[Math.min(lvl, it.lv.length) - 1] || it.name) + ' – ' + cn) + `<small>${esc((it.fx || [])[Math.min(lvl, (it.fx || []).length) - 1] || it.slogan)}</small><div class="ub"><button class="ghost" data-uinfo2="bld:${r.cid}:${r.type}">ℹ️ Részletek</button></div>`;
+      } else if (r.kind === 'army') {
+        const a = V.armies.find(x => x.id === r.id); if (!a) { upop = null; return paintUpop(); }
+        const own = m && a.owner === m.role;
+        h = head('⚑', 'Sereg – ' + cn) + `<div>${[a.gy ? '🪖 ' + a.gy + ' gyalogos' : '', a.ag ? '💣 ' + a.ag + ' ágyús' : ''].filter(Boolean).join(' · ')}</div>${hp}` + (own ? `<div class="ub"><button data-mvu="army:${a.id}" ${run && !a.moved ? '' : 'disabled'}>➜ Mozgat</button><button disabled title="Háborús résszel jön">⚔️ Támadás</button><button class="ghost" data-split="${a.id}">Szétbont</button><button class="ghost" data-uinfo="army:${a.id}">ℹ️</button></div>` : '<p class="muted" style="margin:6px 0 0">Nem a te egységed.</p>');
+      } else {
+        const ui = unitInfo(r.cid, r.owner), own = m && r.owner === m.role; if (!ui) { upop = null; return paintUpop(); }
+        const n = r.kind === 'gy' ? ui.fg : ui.fa, mv = r.kind === 'gy' ? ui.mg : ui.ma;
+        h = head(r.kind === 'gy' ? '🪖' : '💣', (r.kind === 'gy' ? 'Gyalogos' : 'Ágyús') + ' ×' + n + ' – ' + cn) + hp +
+          (own ? `<div class="ub"><label style="display:flex;align-items:center;gap:4px"><input id="upn" type="number" min="1" max="${Math.max(1, mv)}" value="1" style="width:54px;padding:5px"></label><button data-mvu="${r.kind}:${r.cid}" data-pn="1" ${run && mv > 0 ? '' : 'disabled'}>➜ Mozgat</button><button disabled title="Háborús résszel jön">⚔️ Támadás</button><button class="ghost" data-uinfo="${r.kind}:${r.cid}">ℹ️ Részletek</button></div>` : '<p class="muted" style="margin:6px 0 0">Nem a te egységed.</p>');
+      }
+      if (!p) { p = document.createElement('div'); p.className = 'upop'; box.appendChild(p); }
+      p.innerHTML = h;
     }
     // ---- fölső sáv: készletek ----
     function paintBars() {
@@ -676,16 +710,16 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       box.innerHTML = `<div class="pop">${h}</div>`;
     }
     // ---- előugró lapok (fülek) ----
-    const TABN = { adm: '⚙️ Admin: beállítások', rank: '🏆 Ranglista', prod: '🎲 Termelés', trade: '⚖️ Kereskedelem', build: '⚒️ Építés és hadsereg', news: '📰 Napló', note: '🔔 Értesítések' };
+    const TABN = { adm: '⚙️ Admin: beállítások', rank: '🏆 Ranglista', prod: '🎲 Termelés', trade: '⚖️ Kereskedelem', build: '⚒️ Építés', news: '📰 Napló', note: '🔔 Értesítések' };
     function subtabs(key, list) { return `<div class="stabs">${list.map(s => `<button data-sub="${key}:${s[0]}" class="${sub[key] === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>`; }
     const costOf = (used, q) => { let c = 0; for (let i = used; i < used + q; i++) c += tierPrice(i); return c; };
     const REL = { war: ['Háború', '#d90429'], peace: ['Béke', '#2f6fe0'], ally: ['Társ', '#16a34a'], none: ['Semleges', '#8a8f98'] };
     const relOf = role => (V.diplo.find(d => d.other === role) || {}).status || 'none';
-    const humanR = r => r && r.role !== V.me && V.me && r.user_id && !r.is_bot;
-    const pill = role => { const st = relOf(role); return st === 'none' ? '' : `<span class="rpl" style="background:${REL[st][1]}">${REL[st][0]}</span>`; };
+    const humanR = r => r && r.role !== V.me && V.me && (r.user_id || r.is_bot);
+    const pill = role => { const st = relOf(role); return role === V.me ? '' : `<span class="rpl" style="background:${REL[st][1]}">${REL[st][0]}</span>`; };
     function dipBox(role) {
       const st = relOf(role), out = V.proposals.filter(p => p.from === V.me && p.to === role), inc = V.proposals.filter(p => p.from === role && p.to === V.me), nm = K.ROLE_INFO[role].nev;
-      let h = `<h4 class="sec">Diplomácia ${ii('Béke és társ csak közös megegyezéssel jön létre: a másik félnek el kell fogadnia. Háborút egyoldalúan is üzenhetsz. Társak kölcsönösen látják egymás egységeit. A térképen a háborús ország vörös, a békés kék, a társ zöld keretet kap. Háború alatt nem köthető szövetség, előbb béke kell.')}</h4><p style="margin:0 0 6px">Jelenlegi állapot: <span class="relpill" style="background:${REL[st][1]}">${REL[st][0]}</span></p>`;
+      let h = `<h4 class="sec">Diplomácia ${ii('Béke és társ csak közös megegyezéssel jön létre: a másik félnek el kell fogadnia. Háborút egyoldalúan is üzenhetsz. Társak kölcsönösen látják egymás egységeit. A térképen a háborús ország vörös, a békés kék, a társ zöld keretet kap. Háború alatt nem köthető szövetség, előbb béke kell.')}</h4><p style="margin:0 0 6px">Állapot: <span class="relpill" style="background:${REL[st][1]}">${REL[st][0]}</span></p>`;
       inc.forEach(p => { h += `<div class="nt fresh">${esc(nm)} ${p.kind === 'peace' ? 'békét javasol' : 'társi szövetséget javasol'}.<div class="dipb"><button data-ans="${p.id}:1">✓ Elfogad</button><button class="ghost" data-ans="${p.id}:0">Elutasít</button></div></div>`; });
       out.forEach(p => { h += `<div class="muted">⏳ Függő javaslatod: ${p.kind === 'peace' ? 'béke' : 'társ'} <button class="ghost" data-cancel="${p.id}" style="padding:2px 10px">Visszavon</button></div>`; });
       const run = V.game.status === 'running';
@@ -705,7 +739,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     }
     function tabRank() {
       const rows = V.roles.slice().sort((a, b) => b.score - a.score);
-      return `<p style="margin:0 0 8px"><b>Pontok</b> ${ii('A pontok folyamatosan számolódnak. Egy játékosra kattintva a térkép az ő területeire ugrik. Pont jár: a megyékért (2 + népesség, vagyis 3–7 pont megyénként), épületekért (város 3, vár 5, kaszárnya 2, bank 2–4, apátság 3–5), egységekért (gyalogos 1, ágyús 2) és a munkaerőért (20 fő = 1 pont). Mások pénzét és készletét nem látod.')}</p>
+      return `<p style="margin:0 0 8px"><b>Pontok</b> ${ii('A pontok folyamatosan számolódnak. Egy játékosra kattintva a térkép az ő területeire ugrik. Pont jár: a megyékért (2 + népesség, vagyis 3–7 pont megyénként), épületekért (város 3, vár 5, kaszárnya 2, bank 2–4, apátság 3–5) és a munkaerőért (20 fő = 1 pont). Mások pénzét és készletét nem látod.')}</p>
         <table class="tbl rank">${rows.map((r, i) => `<tr data-focus="${r.role}" class="${r.role === V.me ? 'me' : ''}"><td class="rk">${i + 1}.</td><td><span class="dot" style="background:${T ? T.colorOf(r.role) : '#888'}"></span><b>${esc(K.ROLE_INFO[r.role].nev)}</b>${pill(r.role)} <span class="muted">${esc(r.username || (r.is_bot ? 'bot' : '?'))}</span></td><td class="pt"><b>${r.score}</b> pont</td><td class="go" data-detail="${r.role}">›</td></tr>`).join('')}</table>`;
     }
     const suppTxt = cid => { const u = V.units.filter(x => x.county === cid && x.owner === V.me).reduce((a, x) => a + x.gy + x.ag, 0); return (u === 0 ? '33' : String(Math.min(75, 50 + 12.5 * (u - 1))).replace('.', ',')) + '% (' + u + ' egység)'; };
@@ -714,10 +748,11 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const r = V.roles.find(x => x.role === role); if (!r) return '';
       const p = r.parts || {}, st = r.stats || {}, col = T ? T.colorOf(role) : '#888';
       const tile = (ic, v, lab, tip) => `<div class="stile"><span>${ic}</span><b>${v}</b><small>${lab}${tip ? ' ' + ii(tip) : ''}</small></div>`;
-      return `<div class="dhead" style="border-left:8px solid ${col}"><b>${esc(K.ROLE_INFO[role].nev)}</b>${pill(role)} <span class="muted">${esc(r.username || (r.is_bot ? 'bot' : ''))}</span><div class="dscore">${r.score} pont ${ii('A pontok forrásai lent láthatók: megyék, épületek, egységek és munkaerő.')}</div></div>
+      return `<div class="dhead" style="border-left:8px solid ${col}"><b>${esc(K.ROLE_INFO[role].nev)}</b>${pill(role)} <span class="muted">${esc(r.username || (r.is_bot ? 'bot' : ''))}</span><div class="dscore">${r.score} pont ${ii('A pontok forrásai lent láthatók: megyék, épületek és munkaerő.')}</div></div>
         ${humanR(r) ? dipBox(role) : ''}
+        ${humanR(r) ? `<h4 class="sec">Kapcsolat</h4><div class="msgb"><input id="msgt" maxlength="300" placeholder="Személyes üzenet…" value="${esc(mdraft)}"><button data-sendmsg="${role}">✉️ Küld</button></div><div class="dipb"><button class="ghost" disabled>🤝 Kereskedelmi ajánlat · hamarosan</button></div>` : ''}
         <h4 class="sec">Honnan van a pontja</h4>
-        <div class="sgrid">${tile('🗺️', p.counties || 0, 'Megyék (' + (p.counties_n || 0) + ' db)', 'Megyénként 2 + népesség pont.')}${tile('🏛️', p.buildings || 0, 'Épületek (' + (p.buildings_n || 0) + ' db)', 'Város 3, vár 5, kaszárnya 2, bank 2–4, apátság 3–5 pont.')}${tile('⚔️', p.units == null ? '🔒' : p.units, 'Egységek', p.units == null ? 'Más játékosok egységeit nem látod, ezért a pontjuk sem látszik.' : 'Gyalogos 1, ágyús 2 pont.')}${tile('👷', p.workers || 0, 'Munkaerő', '20 munkás = 1 pont.')}</div>
+        <div class="sgrid">${tile('🗺️', p.counties || 0, 'Megyék (' + (p.counties_n || 0) + ' db)', 'Megyénként 2 + népesség pont.')}${tile('🏛️', p.buildings || 0, 'Épületek (' + (p.buildings_n || 0) + ' db)', 'Város 3, vár 5, kaszárnya 2, bank 2–4, apátság 3–5 pont.')}${tile('👷', p.workers || 0, 'Munkaerő', '20 munkás = 1 pont.')}</div>
         <h4 class="sec">Eddigi teljesítmény ${ii('A játék során gyűjtött számok. Ami még nincs a játékban (hadviselés, építés), az később kezd el számolódni.')}</h4>
         <div class="sgrid">${STATN.map(x => tile(x[1], fmt(st[x[0]] || 0), x[2])).join('')}</div>
         <p style="margin-top:14px"><button data-focus="${role}" class="ghost">📍 Ugrás a területeire</button></p>`;
@@ -731,7 +766,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         ${m.tax_next === m.tax ? '' : `<p class="muted" style="margin:4px 0 12px">Következő körtől: ${TAXN[m.tax_next][0].toLowerCase()} adó</p>`}
         <h4 class="sec">Termelés – akciók: ${m.actions_left} / ${cfg.actions} ${ii('Egy termelés 1 akció. Egy megye körönként egyszer termelhet. A mennyiség kockadobás × ' + cfg.prod_mult + ', tehát ' + cfg.prod_mult + '–' + cfg.prod_mult * cfg.prod_sides + ' nyersanyag, és mindig a megye saját nyersanyagát adja. Budapest bármilyen nyersanyagot adhat: a legkisebb készletedet növeli.')}</h4>
         <table class="shop">${myC.map(c => { const done = m.produced.includes(c.id), k = cresKey(c.id);
-          return `<tr><td><b>${esc(cname(c.id))}</b></td><td>${resLabel(k)}</td><td style="text-align:right">${c.rebel ? `<span class="bad">lázad</span><br><small class="muted">leverés: ${suppTxt(c.id)} / kör</small>` : done ? '<span class="muted">✓ termelt</span>' : `<button data-prod="${c.id}" ${(!run || m.actions_left < 1) ? 'disabled' : ''}>🎲 Termel</button>`}</td></tr>`; }).join('')}</table>`;
+          return `<tr><td><b>${esc(cname(c.id))}</b></td><td>${k === 'barmi' ? resSel() : resLabel(k)}</td><td style="text-align:right">${c.rebel ? `<span class="bad">lázad</span><br><small class="muted">leverés: ${suppTxt(c.id)} / kör</small>` : done ? '<span class="muted">✓ termelt</span>' : `<button data-prod="${c.id}" ${(!run || m.actions_left < 1) ? 'disabled' : ''}>🎲 Termel</button>`}</td></tr>`; }).join('')}</table>`;
     }
     function tabTrade() {
       const m = mr(); if (!m) return '<p class="muted">Nincs tisztséged.</p>';
@@ -779,6 +814,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       ag: { name: 'Ágyús', lv: ['Ágyús'], ic: ['agyus'], max: 1, unit: 'ag', slogan: UN.ag.slogan, desc: '', fx: [], special: '' }
     };
     function itemSt(cid, key) {
+      if (cid == null) { const it = ITEMS[key]; return { lvl: 0, max: it.max, cost: key === 'ut' ? V.costs.ut[0] : it.unit ? V.costs[it.unit] : V.costs[key][0], why: '', act: it.unit ? 'Toboroz' : 'Épít', cat: 1 }; }
       const x = ctxOf(cid), m = x.m, it = ITEMS[key];
       if (key === 'ut') { const has = V.roads.some(r => r.county === cid); return { lvl: has ? 1 : 0, max: 1, cost: V.costs.ut[0], why: has ? '' : (!x.own ? 'Nem a te megyéd' : !x.run ? 'Most nem lehet' : x.gc.rebel ? 'Lázadó megye' : m.actions_left < 1 ? 'Nincs akciód' : lackTxt(V.costs.ut[0]) ? 'Hiányzik: ' + lackTxt(V.costs.ut[0]) : ''), act: 'Épít' }; }
       if (it.unit) { const k = it.unit, why = !lvlOf(cid, 'kaszarnya') ? 'Kaszárnya kell hozzá' : V.recruited.includes(cid) ? 'Ez a kaszárnya ebben a körben már gyártott' : !x.own ? 'Nem a te megyéd' : !x.run ? 'Most nem lehet' : x.gc.rebel ? 'Lázadó megye' : m.actions_left < 1 ? 'Nincs akciód' : lackTxt(V.costs[k]) ? 'Hiányzik: ' + lackTxt(V.costs[k]) : ''; return { lvl: 0, max: 1, cost: V.costs[k], why, act: 'Toboroz' }; }
@@ -789,16 +825,16 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const it = ITEMS[key], st = itemSt(cid, key), done = st.done || (key === 'ut' && st.lvl);
       const icon = it.ic[Math.max(0, Math.min(it.ic.length - 1, (done ? it.max : st.lvl + 1) - 1))], lvTxt = it.max > 1 ? `<span class="lvb">📈 szintes ${st.lvl}/${it.max}</span>` : '';
       const nm = it.max > 1 || key === 'varos' ? it.lv[Math.min(st.lvl, it.lv.length - 1)] : it.name;
-      return `<div class="bc item ${done ? 'donei' : ''}" data-item="${cid}:${key}"><div class="bi"><svg viewBox="-3 -5 38 38">${window.KARPAT_IKONOK[icon].replace(/__C__/g, myColor())}</svg></div><div class="bm"><b>${esc(it.name)}</b>${lvTxt}${key !== 'varos' && it.max > 1 && st.lvl ? ` <span class="muted">(${esc(nm)})</span>` : ''}<div>${done ? '<span class="muted">✓ ' + (it.max > 1 ? 'legmagasabb szint' : key === 'ut' ? 'megvan' : 'megvan') + '</span>' : costChips(st.cost)}</div>${!done && st.why ? `<small class="why" style="text-align:left;display:block">${esc(st.why)}</small>` : ''}</div><div class="bb"><span class="go">›</span></div></div>`;
+      return `<div class="bc item ${done ? 'donei' : ''}" data-item="${cid == null ? '' : cid}:${key}"><div class="bi"><svg viewBox="-3 -5 38 38">${window.KARPAT_IKONOK[icon].replace(/__C__/g, myColor())}</svg></div><div class="bm"><b>${esc(it.name)}</b>${lvTxt}${key !== 'varos' && it.max > 1 && st.lvl ? ` <span class="muted">(${esc(nm)})</span>` : ''}<div>${done ? '<span class="muted">✓ ' + (it.max > 1 ? 'legmagasabb szint' : key === 'ut' ? 'megvan' : 'megvan') + '</span>' : costChips(st.cost)}</div>${!done && st.why ? `<small class="why" style="text-align:left;display:block">${esc(st.why)}</small>` : ''}</div><div class="bb"><span class="go">›</span></div></div>`;
     }
-    function buildPanel(cid, scope) {
+    const KB = ['varos', 'kaszarnya', 'bank', 'apatsag', 'ut'], KU = ['gy', 'ag'];
+    function buildPage(cid, kind) {
       const x = ctxOf(cid); if (!x.m) return '';
       const sl = slotsOf(cid);
-      let h = `<div class="muted" style="margin:0 0 6px">Építési hely: <b>${sl.used}/${sl.cap}</b> ${ii('Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de a szintes épületek (📈) fejleszthetők. Koppints egy sorra a részletekért és az építéshez.')}</div>`;
-      h += ['varos', 'kaszarnya', 'bank', 'apatsag', 'ut', 'gy', 'ag'].map(k => itemRow(cid, k)).join('');
-      if (scope === 'sheet') h += '<h4 class="sec">Seregek</h4>' + armyRows(x.m);
-      return h;
+      return (kind === 'u' ? `<div class="muted" style="margin:0 0 6px">Toborzás: <b>${esc(cname(cid))}</b> ${ii('Egy kaszárnya körönként egy egységet tud felállítani. Az egység árát ki kell fizetned. Koppints egy sorra a részletekért és a toborzáshoz.')}</div>` :
+        `<div class="muted" style="margin:0 0 6px">Építési hely: <b>${sl.used}/${sl.cap}</b> ${ii('Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de a szintes épületek (📈) fejleszthetők. Koppints egy sorra a részletekért és az építéshez.')}</div>`) + (kind === 'u' ? KU : KB).map(k => itemRow(cid, k)).join('');
     }
+    const catIcons = (key, cur) => `<div class="stabs"><button data-sub="${key}:b" class="${cur === 'b' ? 'on' : ''}">🏗️ Építés</button><button data-sub="${key}:u" class="${cur === 'u' ? 'on' : ''}">🪖 Toborzás</button></div>`;
     // ---- teljes képernyős ablak: épület / egység / egység-infó ----
     function openOv(o) { ov = o; history.pushState({ o: 1 }, ''); ovAt = hist; paintOv(); }
     function paintOv() {
@@ -816,14 +852,14 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         <table class="shop">${it.lv.map((n, i) => `<tr><td><b>${esc(n)}</b></td><td style="text-align:right">${costChips(V.costs[key][i])}</td></tr>`).join('')}</table>` : '';
       const icon = it.ic[Math.max(0, Math.min(it.ic.length - 1, (done ? it.max : st.lvl + 1) - 1))];
       const fx = un ? un.fx : it.fx, desc = un ? un.desc : it.desc, slog = un ? un.slogan : it.slogan;
-      const nextNm = it.lv[Math.min(st.lvl, it.lv.length - 1)];
+      const nextNm = it.lv[Math.min(st.lvl, it.lv.length - 1)]; /* katalógus: 1. szint */
       const attr = key === 'ut' ? `data-road="${cid}"` : un ? `data-recruit="${cid}:${it.unit}"` : `data-build="${cid}:${key}"`;
-      const sl = slotsOf(cid);
-      return [it.name + ' – ' + cname(cid), `<div class="ov-ic"><svg viewBox="-3 -5 38 38">${window.KARPAT_IKONOK[icon].replace(/__C__/g, myColor())}</svg></div>
+      const sl = cid == null ? null : slotsOf(cid), cat = cid == null;
+      return [it.name + (cat ? '' : ' – ' + cname(cid)), `<div class="ov-ic"><svg viewBox="-3 -5 38 38">${window.KARPAT_IKONOK[icon].replace(/__C__/g, myColor())}</svg></div>
         <div class="slogan">${esc(slog)}</div><p>${esc(desc)}</p>
         <h4 class="sec">Hatása</h4><ul>${fx.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${it.special ? `<p class="muted">✦ ${esc(it.special)}</p>` : ''}${lvlRows}
-        ${key === 'ut' || un ? '' : `<p class="muted">Építési hely a megyében: <b>${sl.used}/${sl.cap}</b></p>`}
-        <div class="ov-go">${done ? '<div class="muted" style="text-align:center">✓ ' + (it.max > 1 ? 'Elérted a legmagasabb szintet' : 'Ez már megvan') + '</div>' : `<p style="margin:0 0 6px;text-align:center">Ára: ${costChips(st.cost)}</p><button ${attr} ${st.why ? 'disabled' : ''}>${st.act}: ${esc(nextNm)}<small>1 akció</small></button>${st.why ? `<div class="why">${esc(st.why)}</div>` : ''}`}</div>`];
+        ${key === 'ut' || un || cat ? '' : `<p class="muted">Építési hely a megyében: <b>${sl.used}/${sl.cap}</b></p>`}
+        <div class="ov-go">${done ? '<div class="muted" style="text-align:center">✓ ' + (it.max > 1 ? 'Elérted a legmagasabb szintet' : 'Ez már megvan') + '</div>' : `<p style="margin:0 0 6px;text-align:center">Ára${cat ? ' (1. szint)' : ''}: ${costChips(st.cost)}</p><button ${cat ? `data-pickfor="${key}"` : attr} ${st.why ? 'disabled' : ''}>${cat ? '📍 Megye kiválasztása' : st.act + ': ' + esc(nextNm)}<small>${cat ? 'a térképen, megerősítéssel' : '1 akció'}</small></button>${st.why ? `<div class="why">${esc(st.why)}</div>` : ''}`}</div>`];
     }
     function ovUnit(o) {
       const m = mr(), run = V.game.round_no > 0 && V.game.status === 'running', col = myColor();
@@ -847,14 +883,13 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       if (n < 1) return ['', ''];
       return [un.name + ' – ' + cname_, `<div class="ov-ic"><svg viewBox="-3 -5 38 38">${ic}</svg></div><div class="slogan">${esc(un.slogan)}</div><p>${esc(un.desc)}</p>
         <div class="sgrid">${tile(un.em, n, 'Szabad darab')}${tile('⭐', n * un.pts, 'Pont', un.pts + ' pont / db')}${tile('🪙', n * un.up + ' PB', 'Fenntartás / kör', un.up + ' PB / db')}${spd}${tile(mv > 0 ? '✅' : '⏳', mv + ' / ' + n, 'Mozdítható', 'Ennyi egység még nem mozgott ebben a körben.')}</div>
-        <div class="ov-go"><div class="row"><label>Hány darabot mozgatsz? <input id="ovn" type="number" min="1" max="${mv}" value="${mv}" style="width:64px;padding:6px"></label></div><button data-ovmove="${k}:${o.cid}" ${run && mv > 0 ? '' : 'disabled'}>➜ Mozgat · 1 akció / egység</button></div>`];
+        <div class="ov-go"><div class="row"><label>Hány darabot mozgatsz? <input id="ovn" type="number" min="1" max="${mv}" value="${mv}" style="width:64px;padding:6px"></label></div><button data-ovmove="${k}:${o.cid}" ${run && mv > 0 ? '' : 'disabled'}>➜ Mozgat · 1 akció / egység</button>
+        ${n >= 2 ? `<div class="row" style="margin-top:10px"><label>Seregbe vonás: <input id="ovm" type="number" min="2" max="${n}" value="${n}" style="width:64px;padding:6px"></label></div><button class="ghost" data-ovmerge="${k}:${o.cid}" ${run ? '' : 'disabled'}>⚑ Egyesít seregbe · 1 akció</button>` : ''}</div>`];
     }
     function tabBuild() {
       const m = mr(); if (!m) return '';
-      let cid = buildTarget; const gc = V.counties.find(c => c.id === cid); if (!gc || gc.owner !== m.role) cid = null;
-      const hd = `<div class="tgt"><div>📍 <b>${cid ? esc(cname(cid)) : 'Nincs megye kiválasztva'}</b> ${ii('Az építés és a toborzás megyéhez kötött. A megyére kattintva közvetlenül is építhetsz.')}</div><button data-pick="1" class="ghost">Másik megye</button></div>`;
-      if (!cid) return hd + '<h4 class="sec">Seregek</h4>' + armyRows(m);
-      return hd + buildPanel(cid, 'sheet');
+      const k = sub.cat;
+      return catIcons('cat', k) + `<p class="muted" style="margin:0 0 6px">${k === 'u' ? 'Toborozható egységek' : 'Építhető épületek'} ${ii('Koppints egy sorra a részletekért. Az „Megye kiválasztása” gomb után a térképen jelölöd meg, hova épüljön, és megerősítést kérünk. Megyéből is építhetsz: koppints egy saját megyére, és használd az Építés / Toborzás füleket.')}</p>` + (k === 'u' ? KU : KB).map(x => itemRow(null, x)).join('');
     }
     function tabAdmin() {
       const cur = { round_minutes: V.game.round_minutes, round_days: V.game.round_days, total_rounds: V.game.total_rounds, settings: V.game.settings };
@@ -879,7 +914,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       sh.hidden = false; document.body.classList.add('noscroll'); sh.style.top = Math.max(0, el('hdr').getBoundingClientRect().bottom) + 'px'; document.documentElement.style.setProperty('--hb', Math.max(0, el('hdr').getBoundingClientRect().bottom) + 'px');
       const mm = mr(); sh.innerHTML = `<div class="sh-in"><div class="sh-h">${detail ? '<button class="back" id="sh_b">←</button>' : ''}<b>${detail ? esc(K.ROLE_INFO[detail].nev) : TABN[tab]}</b>${mm && V.game.status === 'running' && V.game.round_no > 0 ? `<span class="sh-act">⚡ Akció: <b>${mm.actions_left}/${V.game.settings.actions}</b></span>` : ''}<button class="x" id="sh_x" aria-label="Bezár">✕</button></div><div class="sh-b">${body}</div></div>`;
       const nb = sh.querySelector('.sh-b'); nb.scrollTop = st;
-      const ta = el('art'); if (ta) ta.oninput = () => { draft = ta.value; };
+      const ta = el('art'); if (ta) ta.oninput = () => { draft = ta.value; }; const mt = el('msgt'); if (mt) mt.oninput = () => { mdraft = mt.value; };
     }
     function paintBell() {
       const b = el('bell'); if (!b) return;
@@ -887,7 +922,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       b.classList.toggle('has', n > 0); b.querySelector('i').textContent = n;
     }
     function paint() {
-      paintMap(); T && T.refresh && T.refresh(); paintBars(); if (!(tab === 'adm' && !el('sheet').hidden)) paintSheet(); paintOv(); paintBell(); tick();
+      paintMap(); T && T.refresh && T.refresh(); paintBars(); if (!(tab === 'adm' && !el('sheet').hidden)) paintSheet(); paintOv(); paintBell(); paintUpop(); tick();
     }
     function tick() {
       if (!V) return;
@@ -900,19 +935,25 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       }
     }
     function startMove(ms) {
-      moveSel = ms; const nbs = (T.byId[ms.from].szomszedok || []).map(n => T.byName[n]).filter(Boolean).map(n => n.id); T.pulse(nbs);
+      moveSel = ms; upop = null; paintUpop(); T.select && T.select(null); const nbs = (T.byId[ms.from].szomszedok || []).map(n => T.byName[n]).filter(Boolean).map(n => n.id); T.pulse(nbs);
       el('pickbar').innerHTML = '<div class="card newround">➜ Koppints a szomszédos célmegyére (a kiemelt megyék közül). <button id="mv_x" class="ghost" style="margin-left:8px">Mégse</button></div>'; el('mv_x').onclick = () => { moveSel = null; el('pickbar').innerHTML = ''; T.pulse([]); };
     }
-    function startPick() {
-      pickMode = true; if (tab || hist > 0) closeAll(); T && T.select && T.select(null);
-      el('pickbar').innerHTML = '<div class="card newround">📍 Építés: koppints egy saját megyére a térképen. <button id="pk_x" class="ghost" style="margin-left:8px">Mégse</button></div>'; el('pk_x').onclick = () => { pickMode = false; el('pickbar').innerHTML = ''; };
+    function startPick(key) {
+      pickMode = key; upop = null; if (tab || hist > 0 || ov) closeAll(); T && T.select && T.select(null); paintUpop();
+      el('pickbar').innerHTML = `<div class="card newround">📍 ${esc(ITEMS[key].name)}: koppints egy saját megyére a térképen. <button id="pk_x" class="ghost" style="margin-left:8px">Mégse</button></div>`; el('pk_x').onclick = () => { pickMode = null; el('pickbar').innerHTML = ''; };
+    }
+    function doItem(cid, key) {
+      const it = ITEMS[key];
+      if (key === 'ut') call('build_road', { p_game: id, p_county: cid }, () => toast('Út megépült.'));
+      else if (it.unit) call('recruit', { p_game: id, p_county: cid, p_kind: it.unit }, () => toast('Egység toborozva.'));
+      else call('build', { p_game: id, p_county: cid, p_type: key }, () => toast('Kész.'));
     }
     // ---- dobókocka ----
     async function rollProduce(cid) {
       const before = mr() ? mr().actions_left : null, dice = el('dice'), faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
       dice.hidden = false; dice.innerHTML = '<div class="dbox"><div class="die rolling" id="die">⚀</div><div id="dtxt">Dobás…</div></div>';
       let n = 0; const iv = setInterval(() => { const d = el('die'); if (d) d.textContent = faces[n++ % 6]; }, 90), t0 = Date.now();
-      const { data, error } = await sb.rpc('produce', { p_game: id, p_county: cid });
+      const { data, error } = await sb.rpc('produce', { p_game: id, p_county: cid, p_res: cresKey(cid) === 'barmi' && bpRes ? bpRes : null });
       await new Promise(r => setTimeout(r, Math.max(0, 1100 - (Date.now() - t0)))); clearInterval(iv);
       if (error) { dice.hidden = true; toast(error.message, true); return load(); }
       const d = el('die'); d.classList.remove('rolling'); d.classList.add('done'); d.textContent = data.roll <= 6 ? faces[data.roll - 1] : data.roll;
@@ -924,7 +965,17 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const t = e.target;
       if (t.closest('[data-pop]')) { const k = t.closest('[data-pop]').dataset.pop; pop = pop === k ? null : k; paintBars(); return; }
       if (t.closest('#ov_b')) { history.back(); return; }
-      const it = t.closest('[data-item]'); if (it) { const [c, k] = it.dataset.item.split(':'); openOv({ t: 'item', cid: Number(c), key: k }); return; }
+      const upx = t.closest('[data-upx]'); if (upx) { upop = null; paintUpop(); return; }
+      const mu = t.closest('[data-mvu]'); if (mu) { const [kd, ref] = mu.dataset.mvu.split(':'), nI = document.getElementById('upn'); let ms;
+        if (kd === 'army') { const a = V.armies.find(x => x.id === Number(ref)); if (!a) return; ms = { army: a.id, from: a.county }; }
+        else { const ui = unitInfo(Number(ref), V.me); if (!ui) return; const mvx = kd === 'gy' ? ui.mg : ui.ma, n = mu.dataset.pn ? Math.min(mvx, Math.max(1, Number(nI && nI.value) || 1)) : mvx; if (n < 1) return toast('Nincs mozdítható egység.', true); ms = { from: Number(ref), gy: kd === 'gy' ? n : 0, ag: kd === 'ag' ? n : 0 }; }
+        startMove(ms); return; }
+      const sp = t.closest('[data-split]'); if (sp) { call('split_army', { p_game: id, p_army: Number(sp.dataset.split) }, () => { upop = null; }); return; }
+      const sm = t.closest('[data-sendmsg]'); if (sm) { const v = (el('msgt') || {}).value || ''; if (!v.trim()) return; call('send_message', { p_game: id, p_target: sm.dataset.sendmsg, p_text: v.trim() }, () => { mdraft = ''; toast('Üzenet elküldve.'); paintSheet(); }); return; }
+      const pf = t.closest('[data-pickfor]'); if (pf) { startPick(pf.dataset.pickfor); return; }
+      const u2 = t.closest('[data-uinfo2]'); if (u2) { const p = u2.dataset.uinfo2.split(':'); openOv({ t: 'item', cid: Number(p[1]), key: p[2] }); return; }
+      const omg = t.closest('[data-ovmerge]'); if (omg) { const [kd, cc] = omg.dataset.ovmerge.split(':'), n = Math.max(2, Number((document.getElementById('ovm') || {}).value) || 2); call('merge_units', { p_game: id, p_county: Number(cc), p_gy: kd === 'gy' ? n : 0, p_ag: kd === 'ag' ? n : 0 }, () => history.back()); return; }
+      const it = t.closest('[data-item]'); if (it) { const [c, k] = it.dataset.item.split(':'); openOv({ t: 'item', cid: c === '' ? null : Number(c), key: k }); return; }
       const ui = t.closest('[data-uinfo]'); if (ui) { const p = ui.dataset.uinfo.split(':'); if (p[0] === 'army') { const a = V.armies.find(x => x.id === Number(p[1])); if (a) openOv({ t: 'unit', kind: 'army', id: a.id, cid: a.county }); } else if (p[0] === 'ally') openOv({ t: 'unit', kind: 'ally', cid: Number(p[1]), owner: p[2] }); else openOv({ t: 'unit', kind: p[0], cid: Number(p[1]) }); return; }
       const om = t.closest('[data-ovmove]'); if (om) { const [kd, ref] = om.dataset.ovmove.split(':'), ni = document.getElementById('ovn'); let ms;
         if (kd === 'army') { const a = V.armies.find(x => x.id === Number(ref)); if (!a) return; ms = { army: a.id, from: a.county }; }
@@ -937,7 +988,6 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const an = t.closest('[data-ans]'); if (an) { const [pid, ac] = an.dataset.ans.split(':'); call('answer_proposal', { p_game: id, p_id: Number(pid), p_accept: ac === '1' }, () => toast(ac === '1' ? 'Elfogadtad.' : 'Elutasítottad.')); return; }
       const cn = t.closest('[data-cancel]'); if (cn) { call('cancel_proposal', { p_game: id, p_id: Number(cn.dataset.cancel) }); return; }
       if (t.closest('[data-tab]')) { const k = t.closest('[data-tab]').dataset.tab;
-        if (k === 'build' && tab !== 'build') { startPick(); return; }
         if (k === 'note' && tab !== 'note') { noteFresh = new Set(V.notes.filter(n => !n.read).map(n => n.id)); sb.rpc('mark_notes_read', { p_game: id }).then(() => load()); }
         tab = tab === k ? null : k; if (tab) { pop = null; scrollTo(0, 0); history.pushState({ t: 1 }, ''); } else if (hist > 0) { history.go(-hist); return; } paintBars(); paintSheet(); return; }
       if (t.closest('#sh_x')) { closeAll(); return; }
@@ -952,9 +1002,9 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         startMove(moveSel); return; }
       const bb = t.closest('[data-build],[data-road],[data-recruit],[data-pick]');
       if (bb) { if (bb.dataset.pick) startPick();
-        else if (bb.dataset.build) { const [c, ty] = bb.dataset.build.split(':'); call('build', { p_game: id, p_county: Number(c), p_type: ty }, () => toast('Kész.')); }
-        else if (bb.dataset.road) call('build_road', { p_game: id, p_county: Number(bb.dataset.road) }, () => toast('Út megépült.'));
-        else { const [c, k] = bb.dataset.recruit.split(':'); call('recruit', { p_game: id, p_county: Number(c), p_kind: k }, () => toast('Egység toborozva.')); } return; }
+        else if (bb.dataset.build) { const [c, ty] = bb.dataset.build.split(':'); call('build', { p_game: id, p_county: Number(c), p_type: ty }, () => { toast('Kész.'); if (ov) history.back(); }); }
+        else if (bb.dataset.road) call('build_road', { p_game: id, p_county: Number(bb.dataset.road) }, () => { toast('Út megépült.'); if (ov) history.back(); });
+        else { const [c, k] = bb.dataset.recruit.split(':'); call('recruit', { p_game: id, p_county: Number(c), p_kind: k }, () => { toast('Egység toborozva.'); if (ov) history.back(); }); } return; }
       const mb = t.closest('[data-merge],[data-split]');
       if (mb) { if (mb.dataset.split) call('split_army', { p_game: id, p_army: Number(mb.dataset.split) });
         else { const gi = document.getElementById('mg_g'), ai = document.getElementById('mg_a'), inPanel = gi && mb.closest('.kmap-panel');
@@ -968,15 +1018,23 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       else if (b.id === 'admfinish') { if (confirm('Biztosan lezárod a játékot? Ezt nem lehet visszavonni.')) call('admin_finish_game', { p_game: id }, () => toast('A játék lezárva.')); }
       else if (b.id === 'artgo') { const v = draft.trim(); if (v) call('publish_article', { p_game: id, p_body: v }, () => { draft = ''; toast('A cikk megjelent a hírlapban.'); }); }
     });
+    el('pv').addEventListener('change', e => { if (e.target.id === 'bpres') { bpRes = e.target.value; if (tab === 'prod') paintSheet(); else if (T && T.refresh) { const p = el('gamemap').querySelector('.kmap-panel .pb'); if (p) p.dataset.h = ''; T.refresh(); } } });
     document.addEventListener('visibilitychange', visHandler);
     function visHandler() { if (!document.hidden) { document.title = baseTitle; load(); } }
     await load();
     timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) load(); }, 20000), { _c: () => { window.removeEventListener('popstate', onPop); history.pushState = origPush; document.removeEventListener('visibilitychange', visHandler); document.body.classList.remove('noscroll'); } });
-    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, onSelect: c => {
+    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, hasTabs: panelTabs, extraPage: extraPage, onMarker: r => { if (moveSel || pickMode || !r) return false; T.select(null); upop = r; paintUpop(); return true; }, onSelect: c => {
       if (moveSel && c) { const ms = moveSel, nb = (T.byId[ms.from].szomszedok || []).map(n => T.byName[n]).filter(Boolean).map(n => n.id); moveSel = null; el('pickbar').innerHTML = ''; T.pulse([]);
         if (!nb.includes(c.id)) { toast('Csak szomszédos megyébe lehet lépni.', true); return; }
         if (ms.army) call('move_army', { p_game: id, p_army: ms.army, p_to: c.id }, () => toast('Sereg mozgatva.')); else call('move_units', { p_game: id, p_from: ms.from, p_to: c.id, p_gy: ms.gy, p_ag: ms.ag }, () => toast('Egységek mozgatva.')); return; }
-      const m0 = V && mr(); if (c && m0 && V.counties.some(x => x.id === c.id && x.owner === m0.role)) { buildTarget = c.id; if (pickMode) { pickMode = false; el('pickbar').innerHTML = ''; tab = 'build'; history.pushState({ t: 1 }, ''); setTimeout(() => T.select(null), 0); paintBars(); paintSheet(); return; } } else if (pickMode && c) toast('Saját megyét válassz.', true);
+      if (upop) { upop = null; paintUpop(); }
+      if (pickMode) { if (!c) return; const key = pickMode;
+        if (!ownC(c.id)) { toast('Saját megyét válassz.', true); return; }
+        const st = itemSt(c.id, key); if (st.why) { toast(st.why, true); return; }
+        setTimeout(() => T.select(null), 0);
+        const nm = ITEMS[key].name;
+        if (confirm('Biztosan: ' + nm + ' – ' + c.nev + '? (' + (ITEMS[key].unit ? 'toborzás' : 'építés') + ', 1 akció)')) { pickMode = null; el('pickbar').innerHTML = ''; doItem(c.id, key); }
+        return; }
       const m = V && mr(); if (!c || !m || !V.game || V.game.round_no !== 0 || m.setup_done) return;
       if (!V.counties.some(x => x.id === c.id && x.owner === m.role)) return toast('Csak saját megyét választhatsz.', true);
       sel[sel.step || 'city'] = c.id; sel.step = sel.step === 'city' && !sel.extra ? 'extra' : sel.step; paintBars(); paintMap(); } }); try { const ui = el('gamemap').querySelector('.kmap-ui'); if (ui) ui.insertAdjacentHTML('afterbegin', '<button id="bell" data-tab="note" aria-label="Értesítések">🔔<i>0</i></button>'); } catch (e) {} paint(); } catch (e) { fail(e); }
