@@ -18,7 +18,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261212a';
+  const VER = '20261212b';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -62,7 +62,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 .kmap-panel .mrow{display:flex;flex-wrap:wrap;gap:6px}.kmap-panel .mi{position:relative;width:44px;height:44px;background:#fff8e6;border:2px solid #c8b88e;border-radius:50%;display:flex;align-items:center;justify-content:center}.kmap-panel .mi svg{width:34px;height:34px;overflow:visible}.kmap-panel .mi i{position:absolute;right:-4px;bottom:-4px;background:#fff;border:1.5px solid #222;border-radius:50%;min-width:18px;height:18px;font:700 11px/15px Georgia;text-align:center;font-style:normal}.kmap-panel .mi em{position:absolute;left:-3px;top:-3px;background:#3a2815;color:#f4ecd4;border-radius:50%;min-width:15px;height:15px;font:700 9px/15px Georgia;text-align:center;font-style:normal}
 .kmap-panel .muted{color:#8a7a58;font-style:italic;font-size:14px}
 .kmap-panel .chips{display:flex;flex-wrap:wrap;gap:5px}.kmap-panel .chip{background:#e6d9b4;border:1px solid #c8b88e;border-radius:12px;padding:2px 9px;font-size:13px;cursor:pointer;color:#3a2815}
-@media(max-width:700px){.kmap-panel .grab{display:block}.kmap-panel.full{position:fixed;top:var(--hb,60px);left:0;right:0;bottom:0;width:100%;max-height:none;border-radius:0;z-index:44;box-shadow:none;transform:none}.kmap-search{left:112px;right:60px;transform:none;width:auto}.kmap{height:min(52vh,460px)}.kmap-panel{top:auto;left:0;width:100%;max-height:50%;transform:translateY(105%);border-radius:14px 14px 0 0;box-shadow:0 -3px 12px #0006}.kmap.open .kmap-panel{transform:none}.kmap.open .kmap-ui{right:10px}.kmap-lay{font-size:13px;padding:5px 8px}}`;
+@media(max-width:700px){.kmap-panel .grab{display:block;padding:8px 0;margin:-14px auto 0;background:none;height:auto;width:100%;position:relative}.kmap-panel .grab:after{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#b9a57b;margin:0 auto}.kmap-search{left:112px;right:60px;transform:none;width:auto}.kmap{height:min(52vh,460px)}.kmap-panel{position:fixed;top:auto;left:0;right:0;width:100%;max-height:none;bottom:var(--pb,0px);height:var(--ph,45vh);transform:translateY(calc(100% + var(--pb,0px) + 30px));border-radius:14px 14px 0 0;box-shadow:0 -3px 12px #0006;overflow-y:hidden;z-index:44;touch-action:none}.kmap-panel.full{overflow-y:auto;touch-action:pan-y;border-radius:0}.kmap-panel.snap{transition:height .24s,bottom .24s,transform .22s}.kmap.open .kmap-panel{transform:none}.kmap.open .kmap-ui{right:10px}.kmap-lay{font-size:13px;padding:5px 8px}}`;
 
   const RES = { 'búza': ['buza', 'Búza'], 'fa': ['fa', 'Fa'], 'tégla': ['tegla', 'Tégla'], 'szén': ['szen', 'Szén'], 'vas': ['vas', 'Vasérc'] };
   const MK = window.KARPAT_IKONOK;
@@ -71,7 +71,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
   const NEVEK = { varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság', ut: 'Út', sereg: 'Sereg', gyalogos: 'Gyalogos', agyus: 'Ágyú', csata: 'Csata' };
   const ROM = ['', 'I', 'II', 'III'];
   const ME_COLOR = '#16a34a';
-  const OTHER = ['#9b3fd0', '#f08a00', '#0bb0d6', '#e0449c', '#8a5a2b', '#5b6b7c', '#c9a800', '#2a9d8f'];
+  const OTHER = ['#9b3fd0', '#f08a00', '#0bb0d6', '#8a5a2b', '#5b6b7c', '#c9a800', '#6d4cff', '#b36b00'];
 
   async function mount(host, opts) {
     opts = opts || {};
@@ -174,30 +174,41 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
         if (mine) { meG.append(mk('path', { d, fill: 'none', stroke: '#06401c', 'stroke-width': 13, 'stroke-linejoin': 'round', 'stroke-opacity': .55 }));
           meG.append(mk('path', { d, fill: 'none', stroke: ME_COLOR, 'stroke-width': 7, 'stroke-linejoin': 'round' })); }
         else { const rc = RELC[S.rel[pid]];
-          ownB.append(mk('path', { d, fill: 'none', stroke: '#1d1409', 'stroke-width': 10, 'stroke-linejoin': 'round', 'stroke-opacity': .4 }));
-          ownB.append(mk('path', { d, fill: 'none', stroke: rc || c, 'stroke-width': 6, 'stroke-linejoin': 'round' }));
+          ownB.append(mk('path', { d, fill: 'none', stroke: '#1d1409', 'stroke-width': rc ? 15 : 10, 'stroke-linejoin': 'round', 'stroke-opacity': .5 }));
+          ownB.append(mk('path', { d, fill: 'none', stroke: rc || c, 'stroke-width': rc ? 10 : 6, 'stroke-linejoin': 'round' }));
           if (rc) ownB.append(mk('path', { d, fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-dasharray': S.rel[pid] === 'war' ? '10 6' : '' })); }
       }
     }
     function setRelations(r) { const sig = JSON.stringify(r); if (sig === S.sigR) return; S.sigR = sig; S.rel = r; renderOwners(); }
-    function setRoutes(list) {
-      const sig = JSON.stringify(list); if (sig === S.sigRt) return; S.sigRt = sig; routeG.innerHTML = '';
-      list.forEach(r => { const a = byId[r.from], b = byId[r.to]; if (!a || !b) return;
-        const dx = b.cx - a.cx, dy = b.cy - a.cy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, ex = b.cx - ux * 12, ey = b.cy - uy * 12;
-        routeG.append(mk('path', { d: `M${a.cx},${a.cy} L${ex},${ey}`, fill: 'none', stroke: '#1d4ed8', 'stroke-width': 5, 'stroke-dasharray': '12 8', 'stroke-linecap': 'round', 'stroke-opacity': .9 }));
+    function setRoutes(list) { const sig = JSON.stringify(list); if (sig === S.sigRt) return; S.sigRt = sig; S.routes = list; renderRoutes(); }
+    function renderRoutes() {
+      routeG.innerHTML = '';
+      (S.routes || []).forEach(r => { const a = byId[r.from], b = byId[r.to]; if (!a || !b) return;
+        const onRoad = S.rd && S.rd[a.id] && S.rd[b.id], cv = onRoad ? fullCurve(a, b) : null;
+        const dx = b.cx - a.cx, dy = b.cy - a.cy, L = Math.hypot(dx, dy) || 1; let ux = dx / L, uy = dy / L;
+        if (cv) { const tx = b.cx - cv.c[0], ty = b.cy - cv.c[1], tl = Math.hypot(tx, ty) || 1; ux = tx / tl; uy = ty / tl; }
+        const ex = b.cx - ux * 12, ey = b.cy - uy * 12;
+        routeG.append(mk('path', { d: cv ? cv.d : `M${a.cx},${a.cy} L${ex},${ey}`, fill: 'none', stroke: '#1d4ed8', 'stroke-width': 5, 'stroke-dasharray': '12 8', 'stroke-linecap': 'round', 'stroke-opacity': .9 }));
         routeG.append(mk('path', { d: `M${b.cx},${b.cy} L${b.cx - ux * 24 - uy * 11},${b.cy - uy * 24 + ux * 11} L${b.cx - ux * 24 + uy * 11},${b.cy - uy * 24 - ux * 11} Z`, fill: '#1d4ed8', stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round' })); });
     }
     function setOwners(o) { const sig = JSON.stringify(o); if (sig === S.sigO) return; S.sigO = sig; S.owners = o; renderOwners(); if (selId) showPanel(selId); }
+    // a két megye közti út görbéje (mindig ugyanaz, a kisebb azonosítótól számítva)
+    function ctrlOf(p, q2) { const dx = q2.cx - p.cx, dy = q2.cy - p.cy; return [(p.cx + q2.cx) / 2 - dy * .1, (p.cy + q2.cy) / 2 + dx * .1]; }
+    function halfCurve(a, b) { // a-tól a felezőpontig
+      const f = a.id < b.id, p0 = f ? a : b, p2 = f ? b : a, c = ctrlOf(p0, p2), m = [(p0.cx + 2 * c[0] + p2.cx) / 4, (p0.cy + 2 * c[1] + p2.cy) / 4];
+      return f ? `M${p0.cx},${p0.cy} Q${(p0.cx + c[0]) / 2},${(p0.cy + c[1]) / 2} ${m[0]},${m[1]}` : `M${p2.cx},${p2.cy} Q${(p2.cx + c[0]) / 2},${(p2.cy + c[1]) / 2} ${m[0]},${m[1]}`;
+    }
+    function fullCurve(a, b) { const f = a.id < b.id, p0 = f ? a : b, p2 = f ? b : a, c = ctrlOf(p0, p2); return { d: `M${a.cx},${a.cy} Q${c[0]},${c[1]} ${b.cx},${b.cy}`, c }; }
     function renderMarkers() {
       mkG.innerHTML = ''; roadG.innerHTML = ''; rebG.innerHTML = ''; const slot = {};
-      // utak: a megyében épülnek; a szomszédos, utas megyék (azonos tulajdonos) összekapcsolódnak
-      const rd = {}; S.markers.filter(m => m.tipus === 'ut').forEach(m => { rd[m.megye] = m.owner || 1; });
+      // utak: minden szomszéd felé indul egy félút; ha a szomszédban is van út, a két fél összeér
+      const rd = {}; S.markers.filter(m => m.tipus === 'ut').forEach(m => { rd[m.megye] = m.owner || 1; }); S.rd = rd;
       for (const id in rd) {
         const a = byId[id]; if (!a) continue;
-        roadG.append(mk('circle', { cx: a.cx, cy: a.cy, r: 4.5, fill: '#fff', 'fill-opacity': .95 }));
-        (a.szomszedok || []).forEach(n => { const b = byName[n]; if (!b || rd[b.id] !== rd[id] || b.id < a.id) return;
-          const mx = (a.cx + b.cx) / 2, my = (a.cy + b.cy) / 2, dx = b.cx - a.cx, dy = b.cy - a.cy, L = Math.hypot(dx, dy) || 1;
-          roadG.append(mk('path', { d: `M${a.cx},${a.cy} Q${mx - dy / L * L * .1},${my + dx / L * L * .1} ${b.cx},${b.cy}`, fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-opacity': .95 })); });
+        roadG.append(mk('circle', { cx: a.cx, cy: a.cy, r: 5, fill: '#fff', 'fill-opacity': .97, stroke: '#0004', 'stroke-width': 1 }));
+        (a.szomszedok || []).forEach(n => { const b = byName[n]; if (!b) return; const h = halfCurve(a, b);
+          roadG.append(mk('path', { d: h, fill: 'none', stroke: '#0003', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+          roadG.append(mk('path', { d: h, fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-opacity': .97 })); });
       }
       const rebDone = {};
       S.markers.filter(m => m.tipus === 'csata' && m.felirat === 'Lázadás').forEach(m => {
@@ -215,7 +226,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
         s.dataset.mi = S.markers.indexOf(m); mkG.append(s);
       });
     }
-    function setMarkers(m) { const sig = JSON.stringify(m); if (sig === S.sigM) return; S.sigM = sig; S.markers = m; renderMarkers(); if (selId) showPanel(selId); }
+    function setMarkers(m) { const sig = JSON.stringify(m); if (sig === S.sigM) return; S.sigM = sig; S.markers = m; renderMarkers(); renderRoutes(); if (selId) showPanel(selId); }
 
     // ---- panel ----
     function terr(t) {
@@ -263,21 +274,34 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       q('.pb').querySelectorAll('.chip').forEach(ch => ch.onclick = () => { const t = byName[ch.dataset.n]; if (t) { select(t.id); flyTo(t.id, mobile()); } });
     }
     function select(id) {
-      q('.kmap-panel').classList.remove('full'); if (id !== selId) S.ptab = 'info'; selId = id; if (id == null) { sel.style.display = 'none'; box.classList.remove('open'); if (opts.onSelect) opts.onSelect(null); return; }
+      if (id !== selId) S.ptab = 'info'; selId = id; if (id != null) setH(geo().PEEK, true); if (id == null) { sel.style.display = 'none'; box.classList.remove('open'); if (opts.onSelect) opts.onSelect(null); return; }
       sel.setAttribute('d', paths[id].getAttribute('d')); sel.style.display = ''; showPanel(id); box.classList.add('open');
       if (mobile()) flyTo(id, true);
       if (opts.onSelect) opts.onSelect(byId[id]);
     }
     q('.kmap-panel .x').onclick = () => select(null);
-    q('.ptabs').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (!b || selId == null) return; S.ptab = b.dataset.pt; showPanel(selId); if (mobile()) q('.kmap-panel').classList.add('full'); });
-    (() => { const pan = q('.kmap-panel'); let y0 = null, st0 = 0;
-      pan.addEventListener('touchstart', e => { if (!mobile()) return; y0 = e.touches[0].clientY; st0 = pan.scrollTop; }, { passive: true });
-      pan.addEventListener('touchmove', e => { if (!mobile() || y0 == null) return; const dy = e.touches[0].clientY - y0, full = pan.classList.contains('full');
-        if (!full && dy < -28) { pan.classList.add('full'); y0 = e.touches[0].clientY; st0 = pan.scrollTop; }
-        else if (full && pan.scrollTop <= 0 && st0 <= 0 && dy > 60) { pan.classList.remove('full'); y0 = null; }
-        else if (!full && pan.scrollTop <= 0 && st0 <= 0 && dy > 70) { y0 = null; select(null); } }, { passive: true });
-      pan.addEventListener('touchend', () => { y0 = null; }, { passive: true }); })();
-    q('.kmap-panel').addEventListener('scroll', () => { const p = q('.kmap-panel'); if (mobile() && p.scrollTop > 6) p.classList.add('full'); }, { passive: true });
+    // ---- panel: kézzel húzható nyitás / teljes képernyő / bezárás (telefonon) ----
+    let curH = 0;
+    function geo() { const r = box.getBoundingClientRect(), hb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hb')) || 60; return { b0: Math.max(0, innerHeight - r.bottom), FULLH: innerHeight - hb, PEEK: Math.round(r.height * 0.5) }; }
+    function setH(h, snap) {
+      const pan = q('.kmap-panel'); if (!mobile()) { pan.style.removeProperty('--ph'); pan.style.removeProperty('--pb'); pan.classList.remove('full', 'snap'); return; }
+      const G = geo(); h = Math.max(0, Math.min(G.FULLH, h)); curH = h;
+      const t = h <= G.PEEK ? 0 : (h - G.PEEK) / (G.FULLH - G.PEEK);
+      pan.classList.toggle('snap', !!snap); pan.style.setProperty('--ph', h + 'px'); pan.style.setProperty('--pb', (G.b0 * (1 - t)) + 'px'); pan.classList.toggle('full', h >= G.FULLH - 2);
+      if (snap) setTimeout(() => pan.classList.remove('snap'), 280);
+    }
+    const expand = () => setH(geo().FULLH, true);
+    q('.ptabs').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (!b || selId == null) return; S.ptab = b.dataset.pt; showPanel(selId); if (mobile()) expand(); });
+    (() => { const pan = q('.kmap-panel'); let y0 = null, h0 = 0, drag = false, ly = 0, lt = 0, vel = 0;
+      pan.addEventListener('touchstart', e => { if (!mobile() || e.touches.length !== 1) { y0 = null; return; } y0 = ly = e.touches[0].clientY; lt = e.timeStamp; h0 = curH; drag = false; vel = 0; pan.classList.remove('snap'); }, { passive: true });
+      pan.addEventListener('touchmove', e => { if (!mobile() || y0 == null) return; const y = e.touches[0].clientY, G = geo(), atFull = curH >= G.FULLH - 2;
+        if (!drag) { if (!atFull) drag = true; else if (pan.scrollTop <= 0 && y - y0 > 8) { drag = true; y0 = y; h0 = curH; } else return; }
+        if (e.cancelable) e.preventDefault(); const dt = Math.max(1, e.timeStamp - lt); vel = (y - ly) / dt; ly = y; lt = e.timeStamp; setH(h0 - (y - y0), false); }, { passive: false });
+      const end = () => { if (!drag) { y0 = null; return; } drag = false; y0 = null; const G = geo(), h = curH;
+        if (h < G.PEEK * 0.55 || (vel > 0.7 && h < G.PEEK)) { select(null); return; }
+        if (vel < -0.5) return setH(G.FULLH, true); if (vel > 0.5) return setH(h > G.PEEK ? G.PEEK : G.PEEK, true);
+        setH(h > (G.PEEK + G.FULLH) / 2 ? G.FULLH : G.PEEK, true); };
+      pan.addEventListener('touchend', end, { passive: true }); pan.addEventListener('touchcancel', end, { passive: true }); })();
     // ---- kereső ----
     const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const si = q('.kmap-search input'), sr = q('.kmap-search .sr'); let sIdx = -1, sList = [];

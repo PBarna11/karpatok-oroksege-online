@@ -155,6 +155,9 @@
   .kmap-panel .urow,.kmap-panel .nt{background:#fff8e6;color:#2b2118;border-color:#c8b88e}
   .kmap-panel select,.kmap-panel input{color:#2b2118;background:#fff}
   .kmap-panel button{color:#fff}.kmap-panel button.ghost{color:#7a2e1d;background:transparent}
+  button.b-peace{background:#2f6fe0;border-color:#2f6fe0;color:#fff}button.b-ally{background:#16a34a;border-color:#16a34a;color:#fff}button.b-war{background:#d90429;border-color:#d90429;color:#fff}
+  .chat{display:flex;flex-direction:column;gap:6px;padding:4px 0 8px}.bub{max-width:82%;padding:7px 11px;border-radius:14px;background:var(--card);border:1px solid var(--line);align-self:flex-start;word-break:break-word}.bub.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.bub small{display:block;opacity:.7;font-size:.68rem;margin-top:2px}
+  .chatin{position:sticky;bottom:0;background:var(--bg);padding:8px 0;display:flex;gap:6px;border-top:1px solid var(--line)}.chatin input{flex:1;min-width:0}
   .msgb{display:flex;gap:6px}.msgb input{flex:1;min-width:0}
   .urow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0;cursor:pointer}.urow b{flex:1}.urow .go{color:var(--accent);font-size:1.3rem}
   .relpill{display:inline-block;color:#fff;font-weight:700;padding:3px 12px;border-radius:99px;font-size:.9rem}.rpl{font-size:.7rem;color:#fff;padding:1px 7px;border-radius:99px;margin-left:5px;vertical-align:middle}
@@ -165,7 +168,7 @@
   .bc{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:6px 0}
   .bi{width:46px;height:46px;flex:none;background:#fff8e6;border:2px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center}.bi svg{width:36px;height:36px;overflow:visible}
   .bm{flex:1;min-width:0;line-height:1.3}.bb{display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:42%}.bb button{padding:6px 10px;font-size:.88rem}.bb button small{display:block;font-size:.62rem;opacity:.85}.why{color:var(--bad);font-size:.68rem;text-align:right;line-height:1.15}
-  .cs{display:inline-flex;flex-wrap:wrap;gap:3px;margin-top:2px}.cc{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 6px;font-size:.78rem}.cc.lack{background:#e7b3ab55;border-color:var(--bad);color:var(--bad);font-weight:700}
+  .cs{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:3px}.cc{display:inline-flex;align-items:center;gap:3px;background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:1px 10px 1px 6px;font-size:1.05rem;font-weight:700}.cc i{font-style:normal;font-size:1.45rem;line-height:1}.cc.lack{background:#e7b3ab55;border-color:var(--bad);color:var(--bad);font-weight:700}
   .chain{display:flex;align-items:center;justify-content:center;gap:4px;margin:4px 0}.nd{display:flex;flex-direction:column;align-items:center;gap:1px}.nd i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;border:2px solid var(--line);background:var(--bg);color:var(--muted)}.nd small{font-size:.66rem;color:var(--muted)}.nd.done i{background:var(--ok);border-color:var(--ok);color:#fff}.nd.next i{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px #c4553a33}.arr{color:var(--muted);font-size:1.1rem;margin-bottom:12px}
   .rds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rd{padding:5px 10px;font-size:.82rem}.okc{background:var(--ok);color:#fff;border-radius:99px;padding:3px 10px;font-size:.82rem}
   .tgt{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.tgt button{padding:6px 10px;font-size:.85rem;flex:none}
@@ -187,8 +190,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="kezdo.js?v=20261212a" charset="utf-8"></script>
-<script src="terkep.js?v=20261212a" charset="utf-8"></script>
+<script src="kezdo.js?v=20261212b" charset="utf-8"></script>
+<script src="terkep.js?v=20261212b" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -420,7 +423,7 @@
       const btn = e.target.querySelector('button'); btn.disabled = true;
       try {
         const n = Number(document.getElementById('gm').value);
-        const d = await fetch('terkep3_data.json?v=20261212a').then(r => r.json());
+        const d = await fetch('terkep3_data.json?v=20261212b').then(r => r.json());
         const roles = window.KarpatKezdo.general(d.megyek, n);
         const { data, error } = await sb.rpc('create_game', { p_name: document.getElementById('gn').value, p_max: n, p_roles: roles, p_round_minutes: 1440, p_rounds: 35, p_settings: {} });
         if (error) return toast(error.message, true);
@@ -538,7 +541,7 @@
       <div class="sheet" id="sheet" hidden></div><div id="ov" hidden></div><div class="diceov" id="dice" hidden></div></div>`;
     const el = s => document.getElementById(s);
     const baseTitle = document.title;
-    let ov = null, ovAt = 0, noteFresh = new Set(), detail = null, moveSel = null, buildTarget = null, pickMode = null, upop = null, bpRes = '', mdraft = '', V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper', cat: 'b' }, draft = '';
+    let ov = null, ovAt = 0, noteFresh = new Set(), detail = null, moveSel = null, buildTarget = null, pickMode = null, upop = null, bpRes = '', mdraft = '', chatMsgs = {}, chatSig = {}, mergeSel = null, V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper', cat: 'b' }, draft = '';
     function flashAct(before) {
       const m = V && mr(); if (!m || before == null || m.actions_left >= before) return;
       toast(`⚡ −${before - m.actions_left} akció felhasználva (marad: ${m.actions_left})`);
@@ -602,7 +605,7 @@
       if (V.game.round_no === 0 && sel.city) mk.push({ megye: sel.city, tipus: 'varos', szin: T.colorOf(V.me), felirat: 'A városod helye' });
       if (V.game.round_no === 0 && sel.extra) mk.push({ megye: sel.extra, tipus: 'gyalogos', szin: T.colorOf(V.me), felirat: 'Az extra gyalogosod' });
       V.counties.forEach(c => { if (c.rebel) mk.push({ megye: c.id, tipus: 'csata', felirat: 'Lázadás' }); });
-      const rel = {}; V.diplo.forEach(d => { rel[d.other] = d.status; }); T.setRelations(rel); T.setRoutes((V.moves || []).map(x => ({ from: x.from, to: x.to })));
+      const rel = {}; V.roles.forEach(r => { if (r.role !== V.me) rel[r.role] = 'peace'; }); V.diplo.forEach(d => { rel[d.other] = d.status; }); T.setRelations(rel); T.setRoutes((V.moves || []).map(x => ({ from: x.from, to: x.to })));
       T.setMarkers(mk);
     }
 const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>${v}</b><small>${l}${tip ? ' ' + ii(tip) : ''}</small></div>`;
@@ -631,9 +634,9 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       if (mine && mine.u.gy + mine.u.ag > 0) {
         const { fg, fa, mg, ma, ar } = mine;
         h += `<h4>Egységeid ${ii('Koppints egy sorra a részletekért. A ➜ gomb a térképre ugrik, és felkínálja a szomszéd megyéket. Egy egység vagy sereg mozgatása 1 akció, a saját úttal ellátott szomszéd megyék között ingyenes. Egy egység körönként egyszer mozoghat. Szabad egységeket seregbe vonhatsz (1 akció), a sereg egy akcióval mozog, szétbontani ingyen lehet. Ellenséges megyébe belépni csak háborúval lehet majd.')}</h4>`;
-        if (fg) h += `<div class="urow" data-uinfo="gy:${c.id}">🪖 <b>Gyalogos ×${fg}</b><button class="mvb" data-mvu="gy:${c.id}" ${run && mg > 0 ? '' : 'disabled'} aria-label="Mozgat">➜</button></div>`;
-        if (fa) h += `<div class="urow" data-uinfo="ag:${c.id}">💣 <b>Ágyús ×${fa}</b><button class="mvb" data-mvu="ag:${c.id}" ${run && ma > 0 ? '' : 'disabled'} aria-label="Mozgat">➜</button></div>`;
-        ar.forEach(a => { h += `<div class="urow" data-uinfo="army:${a.id}">⚑ <b>Sereg: ${[a.gy ? a.gy + ' gyalogos' : '', a.ag ? a.ag + ' ágyús' : ''].filter(Boolean).join(' + ')}</b>${a.moved ? ' <span class="muted">(mozgott)</span>' : ''}<button class="ghost sbt" data-split="${a.id}">Szétbont</button><button class="mvb" data-mvu="army:${a.id}" ${run && !a.moved ? '' : 'disabled'} aria-label="Mozgat">➜</button></div>`; });
+        if (fg) h += `<div class="urow" data-uinfo="gy:${c.id}">🪖 <b>Gyalogos ×${fg}</b><button class="mvb" data-mvu="gy:${c.id}" ${run && mg > 0 ? '' : 'disabled'} aria-label="Mozgat">➜ Mozgat</button></div>`;
+        if (fa) h += `<div class="urow" data-uinfo="ag:${c.id}">💣 <b>Ágyús ×${fa}</b><button class="mvb" data-mvu="ag:${c.id}" ${run && ma > 0 ? '' : 'disabled'} aria-label="Mozgat">➜ Mozgat</button></div>`;
+        ar.forEach(a => { h += `<div class="urow" data-uinfo="army:${a.id}">⚑ <b>Sereg: ${[a.gy ? a.gy + ' gyalogos' : '', a.ag ? a.ag + ' ágyús' : ''].filter(Boolean).join(' + ')}</b>${a.moved ? ' <span class="muted">(mozgott)</span>' : ''}<button class="ghost sbt" data-split="${a.id}">Szétbont</button><button class="mvb" data-mvu="army:${a.id}" ${run && !a.moved ? '' : 'disabled'} aria-label="Mozgat">➜ Mozgat</button></div>`; });
         if (fg + fa >= 2) h += `<div class="row" style="margin-top:6px"><label>🪖 <input class="mg" id="mg_g" type="number" min="0" max="${fg}" value="${Math.min(fg, 2)}" style="width:56px;padding:5px"></label><label>💣 <input class="mg" id="mg_a" type="number" min="0" max="${fa}" value="${fg >= 2 ? 0 : Math.min(fa, 2 - fg)}" style="width:56px;padding:5px"></label><button data-merge="${c.id}" class="ghost" ${run ? '' : 'disabled'}>⚑ Egyesít seregbe · 1 akció</button></div>`;
       }
       V.roles.filter(r => r.role !== V.me && V.diplo.some(d => d.other === r.role && d.status === 'ally')).forEach(r => {
@@ -660,9 +663,9 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         h = head('⚑', 'Sereg – ' + cn) + `<div>${[a.gy ? '🪖 ' + a.gy + ' gyalogos' : '', a.ag ? '💣 ' + a.ag + ' ágyús' : ''].filter(Boolean).join(' · ')}</div>${hp}` + (own ? `<div class="ub"><button data-mvu="army:${a.id}" ${run && !a.moved ? '' : 'disabled'}>➜ Mozgat</button><button disabled title="Háborús résszel jön">⚔️ Támadás</button><button class="ghost" data-split="${a.id}">Szétbont</button><button class="ghost" data-uinfo="army:${a.id}">ℹ️</button></div>` : '<p class="muted" style="margin:6px 0 0">Nem a te egységed.</p>');
       } else {
         const ui = unitInfo(r.cid, r.owner), own = m && r.owner === m.role; if (!ui) { upop = null; return paintUpop(); }
-        const n = r.kind === 'gy' ? ui.fg : ui.fa, mv = r.kind === 'gy' ? ui.mg : ui.ma;
-        h = head(r.kind === 'gy' ? '🪖' : '💣', (r.kind === 'gy' ? 'Gyalogos' : 'Ágyús') + ' ×' + n + ' – ' + cn) + hp +
-          (own ? `<div class="ub"><label style="display:flex;align-items:center;gap:4px"><input id="upn" type="number" min="1" max="${Math.max(1, mv)}" value="1" style="width:54px;padding:5px"></label><button data-mvu="${r.kind}:${r.cid}" data-pn="1" ${run && mv > 0 ? '' : 'disabled'}>➜ Mozgat</button><button disabled title="Háborús résszel jön">⚔️ Támadás</button><button class="ghost" data-uinfo="${r.kind}:${r.cid}">ℹ️ Részletek</button></div>` : '<p class="muted" style="margin:6px 0 0">Nem a te egységed.</p>');
+        const n = r.kind === 'gy' ? ui.fg : ui.fa, mv = r.kind === 'gy' ? ui.mg : ui.ma, un = UN[r.kind];
+        h = head(un.em, un.name + ' – ' + cn) + `<div style="font-size:.9rem">${n} szabad db · fenntartás ${un.up} PB / db · sebesség 1 megye / kör · ${mv} mozdítható</div>` + hp +
+          (own ? `<div class="ub"><label style="display:flex;align-items:center;gap:4px"><input id="upn" type="number" min="1" max="${Math.max(1, mv)}" value="1" style="width:54px;padding:5px"></label><button data-mvu="${r.kind}:${r.cid}" data-pn="1" ${run && mv > 0 ? '' : 'disabled'}>➜ Mozgat</button>${ui.fg + ui.fa >= 2 ? `<button class="ghost" data-mrg="${r.kind}:${r.cid}" ${run ? '' : 'disabled'}>⚑ Egyesít</button>` : ''}<button disabled title="Háborús résszel jön">⚔️ Támadás</button><button class="ghost" data-uinfo="${r.kind}:${r.cid}">ℹ️</button></div>` : '<p class="muted" style="margin:6px 0 0">Nem a te egységed.</p>');
       }
       if (!p) { p = document.createElement('div'); p.className = 'upop'; box.appendChild(p); }
       p.innerHTML = h;
@@ -729,20 +732,20 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     function subtabs(key, list) { return `<div class="stabs">${list.map(s => `<button data-sub="${key}:${s[0]}" class="${sub[key] === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>`; }
     const costOf = (used, q) => { let c = 0; for (let i = used; i < used + q; i++) c += tierPrice(i); return c; };
     const REL = { war: ['Háború', '#d90429'], peace: ['Béke', '#2f6fe0'], ally: ['Társ', '#16a34a'], none: ['Semleges', '#8a8f98'] };
-    const relOf = role => (V.diplo.find(d => d.other === role) || {}).status || 'none';
+    const relOf = role => { const s = (V.diplo.find(d => d.other === role) || {}).status; return s && s !== 'none' ? s : 'peace'; };
     const humanR = r => r && r.role !== V.me && V.me && (r.user_id || r.is_bot);
     const pill = role => { const st = relOf(role); return role === V.me ? '' : `<span class="rpl" style="background:${REL[st][1]}">${REL[st][0]}</span>`; };
     function dipBox(role) {
       const st = relOf(role), out = V.proposals.filter(p => p.from === V.me && p.to === role), inc = V.proposals.filter(p => p.from === role && p.to === V.me), nm = K.ROLE_INFO[role].nev;
-      let h = `<h4 class="sec">Diplomácia ${ii('Béke és társ csak közös megegyezéssel jön létre: a másik félnek el kell fogadnia. Háborút egyoldalúan is üzenhetsz. Társak kölcsönösen látják egymás egységeit. A térképen a háborús ország vörös, a békés kék, a társ zöld keretet kap. Háború alatt nem köthető szövetség, előbb béke kell.')}</h4><p style="margin:0 0 6px">Állapot: <span class="relpill" style="background:${REL[st][1]}">${REL[st][0]}</span></p>`;
+      let h = `<h4 class="sec">Diplomácia ${ii('Alapból mindenki békében van. Társ csak közös megegyezéssel jön létre: a másik félnek el kell fogadnia. Háborút egyoldalúan is üzenhetsz. Társak kölcsönösen látják egymás egységeit. A térképen a háborús ország vörös, a békés kék, a társ zöld keretet kap. Háború alatt nem köthető szövetség, előbb béke kell.')}</h4><p style="margin:0 0 6px">Állapot: <span class="relpill" style="background:${REL[st][1]}">${REL[st][0]}</span></p>`;
       inc.forEach(p => { h += `<div class="nt fresh">${esc(nm)} ${p.kind === 'peace' ? 'békét javasol' : 'társi szövetséget javasol'}.<div class="dipb"><button data-ans="${p.id}:1">✓ Elfogad</button><button class="ghost" data-ans="${p.id}:0">Elutasít</button></div></div>`; });
       out.forEach(p => { h += `<div class="muted">⏳ Függő javaslatod: ${p.kind === 'peace' ? 'béke' : 'társ'} <button class="ghost" data-cancel="${p.id}" style="padding:2px 10px">Visszavon</button></div>`; });
       const run = V.game.status === 'running';
       h += '<div class="dipb">';
-      if ((st === 'none' || st === 'war') && !out.some(p => p.kind === 'peace')) h += `<button data-dip="peace:${role}" ${run ? '' : 'disabled'}>🕊️ Békét javasol</button>`;
-      if ((st === 'none' || st === 'peace') && !out.some(p => p.kind === 'ally')) h += `<button data-dip="ally:${role}" ${run ? '' : 'disabled'}>🤝 Társnak javasol</button>`;
+      if (st === 'war' && !out.some(p => p.kind === 'peace')) h += `<button class="b-peace" data-dip="peace:${role}" ${run ? '' : 'disabled'}>🕊️ Békét javasol</button>`;
+      if (st === 'peace' && !out.some(p => p.kind === 'ally')) h += `<button class="b-ally" data-dip="ally:${role}" ${run ? '' : 'disabled'}>🤝 Társnak javasol</button>`;
       if (st === 'ally') h += `<button class="ghost" data-dip="end:${role}">Szövetség felmondása</button>`;
-      if (st !== 'war') h += `<button class="danger" data-dip="war:${role}" ${run ? '' : 'disabled'}>⚔️ Háborút üzen</button>`;
+      if (st !== 'war') h += `<button class="danger b-war" data-dip="war:${role}" ${run ? '' : 'disabled'}>⚔️ Háborút üzen</button>`;
       return h + '</div>';
     }
     function tabNote() {
@@ -760,12 +763,21 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     const suppTxt = cid => { const u = V.units.filter(x => x.county === cid && x.owner === V.me).reduce((a, x) => a + x.gy + x.ag, 0); return (u === 0 ? '33' : String(Math.min(75, 50 + 12.5 * (u - 1))).replace('.', ',')) + '% (' + u + ' egység)'; };
     const STATN = [['rebel_out', '🔥', 'Kitört lázadások'], ['rebel_down', '🛡️', 'Leverett lázadások'], ['cities_built', '🏙️', 'Épített városok'], ['counties_conquered', '🚩', 'Meghódított megyék'], ['kills_gy', '🪖', 'Legyőzött puskások'], ['kills_ag', '💣', 'Legyőzött ágyúsok'], ['kills_lo', '🐎', 'Legyőzött lovasok'], ['lost_gy', '🪦', 'Elvesztett puskások'], ['lost_ag', '🪦', 'Elvesztett ágyúsok'], ['lost_lo', '🪦', 'Elvesztett lovasok']];
     function tabDetail(role) {
+      const r0 = V.roles.find(x => x.role === role), chatable = !!(r0 && r0.user_id && r0.role !== V.me);
+      if (!chatable) sub.pd = 'info';
+      const inner = tabDetail0(role); if (!chatable) return inner;
+      const tabs = subtabs('pd', [['info', '👤 Adatok'], ['chat', '💬 Üzenetek']]);
+      if (sub.pd !== 'chat') return inner.replace(/(<div class="dscore">.*?<\/div>\s*<\/div>)/s, m => m + tabs);
+      const msgs = chatMsgs[role] || [];
+      return inner.slice(0, inner.indexOf('<h4 class="sec">Diplomácia')).replace(/(<div class="dscore">.*?<\/div>\s*<\/div>)/s, m => m + tabs) + `<div class="chat">${msgs.map(x => `<div class="bub ${x.mine ? 'me' : ''}">${esc(x.body)}<small>${x.round}. kör · ${new Date(x.at).toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' })}</small></div>`).join('') || '<p class="muted">Még nincs üzenet. Írj elsőként!</p>'}</div><div class="chatin"><input id="msgt" maxlength="300" placeholder="Üzenet…" value="${esc(mdraft)}" autocomplete="off"><button data-sendmsg="${role}">Küld</button></div>`;
+    }
+    function tabDetail0(role) {
       const r = V.roles.find(x => x.role === role); if (!r) return '';
       const p = r.parts || {}, st = r.stats || {}, col = T ? T.colorOf(role) : '#888';
       const tile = (ic, v, lab, tip) => `<div class="stile"><span>${ic}</span><b>${v}</b><small>${lab}${tip ? ' ' + ii(tip) : ''}</small></div>`;
       return `<div class="dhead" style="border-left:8px solid ${col}"><b>${esc(K.ROLE_INFO[role].nev)}</b>${pill(role)} <span class="muted">${esc(r.username || (r.is_bot ? 'bot' : ''))}</span><div class="dscore">${r.score} pont ${ii('A pontok forrásai lent láthatók: megyék, épületek és munkaerő.')}</div></div>
         ${humanR(r) ? dipBox(role) : ''}
-        ${humanR(r) ? `<h4 class="sec">Kapcsolat</h4><div class="msgb"><input id="msgt" maxlength="300" placeholder="Személyes üzenet…" value="${esc(mdraft)}"><button data-sendmsg="${role}">✉️ Küld</button></div><div class="dipb"><button class="ghost" disabled>🤝 Kereskedelmi ajánlat · hamarosan</button></div>` : ''}
+        ${r.user_id && r.role !== V.me ? `<div class="dipb"><button class="ghost" disabled>🤝 Kereskedelmi ajánlat · hamarosan</button></div>` : ''}
         <h4 class="sec">Honnan van a pontja</h4>
         <div class="sgrid">${tile('🗺️', p.counties || 0, 'Megyék (' + (p.counties_n || 0) + ' db)', 'Megyénként 2 + népesség pont.')}${tile('🏛️', p.buildings || 0, 'Épületek (' + (p.buildings_n || 0) + ' db)', 'Város 3, vár 5, kaszárnya 2, bank 2–4, apátság 3–5 pont.')}${tile('👷', p.workers || 0, 'Munkaerő', '20 munkás = 1 pont.')}</div>
         <h4 class="sec">Eddigi teljesítmény ${ii('A játék során gyűjtött számok. Ami még nincs a játékban (hadviselés, építés), az később kezd el számolódni.')}</h4>
@@ -811,7 +823,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     const slotsOf = cid => ({ used: V.buildings.filter(b => b.county === cid).length, cap: (T && T.byId[cid] ? Number(T.byId[cid].nepesseg) : 0) + lvlOf(cid, 'apatsag') });
     const ctxOf = cid => { const m = mr(), gc = V.counties.find(x => x.id === cid); return { m, gc, own: !!(m && gc && gc.owner === m.role), run: V.game.status === 'running' && V.game.round_no > 0 }; };
     const have = k => { const m = mr(); return k === 'w' ? m.workers : k === 'pb' ? Math.floor(Number(m.money)) : m.res[k]; };
-    const costChips = c => '<span class="cs">' + Object.entries(c).map(([k, v]) => `<span class="cc ${have(k) < v ? 'lack' : ''}" title="${RKN[k]}">${RK[k]}${v}</span>`).join('') + '</span>';
+    const costChips = c => '<span class="cs">' + Object.entries(c).map(([k, v]) => `<span class="cc ${have(k) < v ? 'lack' : ''}" title="${RKN[k]}"><i>${RK[k]}</i>${v}</span>`).join('') + '</span>';
     const lackTxt = c => Object.entries(c).filter(([k, v]) => have(k) < v).map(([k]) => RKN[k]).join(', ');
     function whyNot(cid, type, tgt) {
       const x = ctxOf(cid), m = x.m, cost = V.costs[type][tgt - 1];
@@ -922,14 +934,21 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       } else h += `<p style="margin:0 0 6px"><b>Saját napló</b> ${ii('Csak te látod: a saját termeléseid, vásárlásaid és a megyéidet érintő események.')}</p><ul class="log">${V.mylog.map(l => `<li><span class="muted">${l.round}. kör</span> · ${esc(l.msg)}</li>`).join('') || '<li class="muted">Még nincs bejegyzés.</li>'}</ul>`;
       return h;
     }
+    async function fetchChat(role, force) {
+      const { data } = await sb.rpc('get_messages', { p_game: id, p_other: role }); if (!data) return;
+      const sg = JSON.stringify(data.map(x => x.id)); if (!force && sg === chatSig[role]) return; chatSig[role] = sg; chatMsgs[role] = data;
+      if (tab && detail === role && sub.pd === 'chat') paintSheet();
+    }
     function paintSheet() {
+      if (document.activeElement && document.activeElement.id === 'msgt') return;
       const sh = el('sheet'); if (!tab) { sh.hidden = true; document.body.classList.remove('noscroll'); return; }
       const old = sh.querySelector('.sh-b'), st = old ? old.scrollTop : 0;
       const body = detail ? tabDetail(detail) : { adm: tabAdmin, rank: tabRank, prod: tabProd, trade: tabTrade, build: tabBuild, news: tabNews, note: tabNote }[tab]();
       sh.hidden = false; document.body.classList.add('noscroll'); sh.style.top = Math.max(0, el('hdr').getBoundingClientRect().bottom) + 'px'; document.documentElement.style.setProperty('--hb', Math.max(0, el('hdr').getBoundingClientRect().bottom) + 'px');
       const mm = mr(); sh.innerHTML = `<div class="sh-in"><div class="sh-h">${detail ? '<button class="back" id="sh_b">←</button>' : ''}<b>${detail ? esc(K.ROLE_INFO[detail].nev) : TABN[tab]}</b>${mm && V.game.status === 'running' && V.game.round_no > 0 ? `<span class="sh-act">⚡ Akció: <b>${mm.actions_left}/${V.game.settings.actions}</b></span>` : ''}<button class="x" id="sh_x" aria-label="Bezár">✕</button></div><div class="sh-b">${body}</div></div>`;
       const nb = sh.querySelector('.sh-b'); nb.scrollTop = st;
-      const ta = el('art'); if (ta) ta.oninput = () => { draft = ta.value; }; const mt = el('msgt'); if (mt) mt.oninput = () => { mdraft = mt.value; };
+      const ta = el('art'); if (ta) ta.oninput = () => { draft = ta.value; }; const mt = el('msgt'); if (mt) { mt.oninput = () => { mdraft = mt.value; }; mt.onkeydown = ev => { if (ev.key === 'Enter') { mt.blur(); const bt = sh.querySelector('[data-sendmsg]'); bt && bt.click(); } }; }
+      if (detail && sub.pd === 'chat') { nb.scrollTop = nb.scrollHeight; if (!chatSig[detail]) fetchChat(detail, true); }
     }
     function paintBell() {
       const b = el('bell'); if (!b) return;
@@ -948,6 +967,11 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         if (m && gm.round_no > 0) { const rate = (Number(m.income) - Number(m.upkeep)) / (gm.round_minutes * 60000), cap = 3 * Number(m.income);
           let v = Number(m.money) + rate * el_; if (v > cap) v = Math.max(cap, Number(m.money)); const mn = el('money'); if (mn) mn.textContent = fmt(Math.max(0, v)); }
       }
+    }
+    function tickMoney() {
+      if (!V || !mr() || V.game.status !== 'running' || V.game.round_no < 1) return; const m = mr(), el_ = Date.now() - V._t;
+      const rate = (Number(m.income) - Number(m.upkeep)) / (V.game.round_minutes * 60000), cap = 3 * Number(m.income);
+      let v = Number(m.money) + rate * el_; if (v > cap) v = Math.max(cap, Number(m.money)); const mn = el('money'); if (mn) mn.textContent = fmt(Math.max(0, v));
     }
     function startMove(ms) {
       moveSel = ms; upop = null; paintUpop(); T.select && T.select(null); const nbs = (T.byId[ms.from].szomszedok || []).map(n => T.byName[n]).filter(Boolean).map(n => n.id); T.pulse(nbs);
@@ -985,8 +1009,10 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         if (kd === 'army') { const a = V.armies.find(x => x.id === Number(ref)); if (!a) return; ms = { army: a.id, from: a.county }; }
         else { const ui = unitInfo(Number(ref), V.me); if (!ui) return; const mvx = kd === 'gy' ? ui.mg : ui.ma, n = mu.dataset.pn ? Math.min(mvx, Math.max(1, Number(nI && nI.value) || 1)) : mvx; if (n < 1) return toast('Nincs mozdítható egység.', true); ms = { from: Number(ref), gy: kd === 'gy' ? n : 0, ag: kd === 'ag' ? n : 0 }; }
         startMove(ms); return; }
+      const mg_ = t.closest('[data-mrg]'); if (mg_) { const [kd, cc] = mg_.dataset.mrg.split(':'); mergeSel = { kind: kd, cid: Number(cc) }; upop = null; paintUpop();
+        el('pickbar').innerHTML = '<div class="card newround">⚑ Koppints arra az egységre (ugyanebben a megyében), amellyel egyesíted. <button id="mg_x" class="ghost" style="margin-left:8px">Mégse</button></div>'; el('mg_x').onclick = () => { mergeSel = null; el('pickbar').innerHTML = ''; }; return; }
       const sp = t.closest('[data-split]'); if (sp) { call('split_army', { p_game: id, p_army: Number(sp.dataset.split) }, () => { upop = null; }); return; }
-      const sm = t.closest('[data-sendmsg]'); if (sm) { const v = (el('msgt') || {}).value || ''; if (!v.trim()) return; call('send_message', { p_game: id, p_target: sm.dataset.sendmsg, p_text: v.trim() }, () => { mdraft = ''; toast('Üzenet elküldve.'); paintSheet(); }); return; }
+      const sm = t.closest('[data-sendmsg]'); if (sm) { const v = (el('msgt') || {}).value || ''; if (!v.trim()) return; const rl = sm.dataset.sendmsg; call('send_message', { p_game: id, p_target: rl, p_text: v.trim() }, () => { mdraft = ''; fetchChat(rl, true); }); return; }
       const pf = t.closest('[data-pickfor]'); if (pf) { startPick(pf.dataset.pickfor); return; }
       const u2 = t.closest('[data-uinfo2]'); if (u2) { const p = u2.dataset.uinfo2.split(':'); openOv({ t: 'item', cid: Number(p[1]), key: p[2] }); return; }
       const omg = t.closest('[data-ovmerge]'); if (omg) { const [kd, cc] = omg.dataset.ovmerge.split(':'), n = Math.max(2, Number((document.getElementById('ovm') || {}).value) || 2); call('merge_units', { p_game: id, p_county: Number(cc), p_gy: kd === 'gy' ? n : 0, p_ag: kd === 'ag' ? n : 0 }, () => history.back()); return; }
@@ -1004,10 +1030,10 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const cn = t.closest('[data-cancel]'); if (cn) { call('cancel_proposal', { p_game: id, p_id: Number(cn.dataset.cancel) }); return; }
       if (t.closest('[data-tab]')) { const k = t.closest('[data-tab]').dataset.tab;
         if (k === 'note' && tab !== 'note') { noteFresh = new Set(V.notes.filter(n => !n.read).map(n => n.id)); sb.rpc('mark_notes_read', { p_game: id }).then(() => load()); }
-        tab = tab === k ? null : k; if (tab) { pop = null; scrollTo(0, 0); history.pushState({ t: 1 }, ''); } else if (hist > 0) { history.go(-hist); return; } paintBars(); paintSheet(); return; }
+        tab = tab === k ? null : k; if (tab) { pop = null; upop = null; paintUpop(); T && T.select && T.select(null); scrollTo(0, 0); history.pushState({ t: 1 }, ''); } else if (hist > 0) { history.go(-hist); return; } paintBars(); paintSheet(); return; }
       if (t.closest('#sh_x')) { closeAll(); return; }
       if (t.closest('#sh_b')) { history.back(); return; }
-      const dt = t.closest('[data-detail]'); if (dt) { detail = dt.dataset.detail; history.pushState({ d: 1 }, ''); paintSheet(); return; }
+      const dt = t.closest('[data-detail]'); if (dt) { detail = dt.dataset.detail; sub.pd = 'info'; history.pushState({ d: 1 }, ''); paintSheet(); return; }
       const sbt = t.closest('[data-sub]'); if (sbt) { const [a, b] = sbt.dataset.sub.split(':'); sub[a] = b; paintSheet(); return; }
       const f = t.closest('[data-focus]'); if (f && T) { const ids = V.counties.filter(c => c.owner === f.dataset.focus).map(c => c.id); closeAll(); if (ids.length) { T.focus(ids); T.pulse(ids); } el('gamemap').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const mv = t.closest('[data-move]');
@@ -1037,8 +1063,8 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     document.addEventListener('visibilitychange', visHandler);
     function visHandler() { if (!document.hidden) { document.title = baseTitle; load(); } }
     await load();
-    timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) load(); }, 20000), { _c: () => { window.removeEventListener('popstate', onPop); history.pushState = origPush; document.removeEventListener('visibilitychange', visHandler); document.body.classList.remove('noscroll'); } });
-    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, hasTabs: panelTabs, extraPage: extraPage, onMarker: r => { if (moveSel || pickMode || !r) return false; T.select(null); upop = r; paintUpop(); return true; }, onSelect: c => {
+    timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) { load(); if (tab && detail && sub.pd === 'chat') fetchChat(detail); } }, 15000), setInterval(tickMoney, 250), { _c: () => { window.removeEventListener('popstate', onPop); history.pushState = origPush; document.removeEventListener('visibilitychange', visHandler); document.body.classList.remove('noscroll'); } });
+    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, hasTabs: panelTabs, extraPage: extraPage, onMarker: r => { if (mergeSel && r) { const ms = mergeSel; if (r.owner !== V.me || r.cid !== ms.cid) { toast('Ugyanebben a megyében lévő saját egységet válassz.', true); return true; } if (r.kind === 'army') { toast('Seregbe belépni később lehet majd.', true); return true; } const ui = unitInfo(ms.cid, V.me), a = (ms.kind === 'gy' ? 1 : 0) + (r.kind === 'gy' ? 1 : 0), b = (ms.kind === 'ag' ? 1 : 0) + (r.kind === 'ag' ? 1 : 0); if ((a > 1 && ui.fg < 2) || (b > 1 && ui.fa < 2)) { toast('Ebből nincs elég szabad egység.', true); return true; } mergeSel = null; el('pickbar').innerHTML = ''; call('merge_units', { p_game: id, p_county: ms.cid, p_gy: a, p_ag: b }, () => toast('Sereg egyesítve.')); return true; } if (moveSel || pickMode || !r) return false; T.select(null); upop = r; paintUpop(); return true; }, onSelect: c => {
       if (moveSel && c) { const ms = moveSel, nb = (T.byId[ms.from].szomszedok || []).map(n => T.byName[n]).filter(Boolean).map(n => n.id); moveSel = null; el('pickbar').innerHTML = ''; T.pulse([]);
         if (!nb.includes(c.id)) { toast('Csak szomszédos megyébe lehet lépni.', true); return; }
         if (ms.army) call('move_army', { p_game: id, p_army: ms.army, p_to: c.id }, () => toast('Sereg mozgatva.')); else call('move_units', { p_game: id, p_from: ms.from, p_to: c.id, p_gy: ms.gy, p_ag: ms.ag }, () => toast('Egységek mozgatva.')); return; }
