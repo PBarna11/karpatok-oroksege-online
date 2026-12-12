@@ -18,7 +18,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261211a';
+  const VER = '20261212a';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -137,7 +137,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     const g = id => svg.querySelector('#' + id);
     const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
     const img = (n, id) => mk('image', { id, href: n + '.webp?v=' + VER, x: vb0[0], y: vb0[1], width: vb0[2], height: vb0[3], preserveAspectRatio: 'none', decoding: 'async' });
-    const imB = img('bottom', 'alap'), imTe = img('terrain', 'domborzat'), imW = img('water', 'vizek'), imT = img('top', 'felso'), imN = img('ny', 'nyersanyag');
+    const imB = img('alap', 'alap'), imTe = img('domborzat', 'domborzat'), imW = img('vizek', 'vizek'), imT = img('felso', 'felso'), imN = img('nyersanyag', 'nyersanyag');
     const ownG = mk('g', { id: 'tulajdonos' }); svg.prepend(imN); svg.prepend(imT); svg.prepend(imW); svg.prepend(imTe); svg.prepend(ownG); svg.prepend(imB);
     const ownB = mk('g', { id: 'tulajdonos_keret' }); const roadG = mk('g', { id: 'utak' });
     const routeG = mk('g', { id: 'utvonal' }); const meG = mk('g', {}); const rebG = mk('g', { id: 'lazadas' }); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});

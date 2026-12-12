@@ -9,7 +9,14 @@
     --bg:#f3ead7; --card:#fbf6ea; --ink:#2b2118; --muted:#6f6254; --line:#d8c9a8;
     --accent:#7a2e1d; --accent-ink:#fff; --gold:#b08a3e; --ok:#3d6b35; --bad:#a3281c;
   }
-  :root{color-scheme:light}
+  :root{color-scheme:light dark}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#1d1812; --card:#28211a; --ink:#efe5d0; --muted:#a99b85; --line:#4a3f31;
+           --accent:#c4553a; --accent-ink:#fff; --gold:#d3ad5c; --ok:#7fb26f; --bad:#e07a6d; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --bg:#1d1812; --card:#28211a; --ink:#efe5d0; --muted:#a99b85; --line:#4a3f31;
+           --accent:#c4553a; --accent-ink:#fff; --gold:#d3ad5c; --ok:#7fb26f; --bad:#e07a6d; }
+  :root[data-theme="light"]{ color-scheme:light }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
        font:16px/1.5 Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
@@ -180,12 +187,15 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="kezdo.js?v=20261211a" charset="utf-8"></script>
-<script src="terkep.js?v=20261211a" charset="utf-8"></script>
+<script src="kezdo.js?v=20261212a" charset="utf-8"></script>
+<script src="terkep.js?v=20261212a" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
   const C = window.CONFIG;
+  const getTheme = () => { try { return localStorage.getItem('karpat_theme') || 'auto'; } catch (e) { return 'auto'; } };
+  const setTheme = v => { try { localStorage.setItem('karpat_theme', v); } catch (e) {} if (v === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', v); };
+  setTheme(getTheme());
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
   const $app = document.getElementById('app');
   const GAME_SEL = 'id,name,status,max_players,created_by,created_at,game_players(user_id,profiles(username))';
@@ -375,6 +385,7 @@
           <a class="tile" href="#/m/jatekaim"><span>🎮</span><b>Játékaim</b><small>${count('running')} futó · ${count('lobby')} gyülekező</small></a>
           <a class="tile" href="#/m/nyitott"><span>🚪</span><b>Csatlakozás</b><small>${open.length} nyitott játék</small></a>
           <a class="tile" href="#/m/profil"><span>📊</span><b>Profilom</b><small>${count('finished')} lejátszott</small></a>
+          <a class="tile" href="#/m/beall"><span>⚙️</span><b>Beállítások</b><small>megjelenés</small></a>
           ${me.is_admin ? '<a class="tile" href="#/m/uj"><span>➕</span><b>Új játék</b><small>admin</small></a>' : ''}
         </div>`;
     } else if (screen === 'jatekaim') {
@@ -386,6 +397,10 @@
       const fin = mine.filter(g => g.status === 'finished');
       $app.innerHTML = head('Profilom') + `<div class="stats"><div class="stat"><b>${count('running')}</b>futó ${ii('A jelenleg futó játékaid száma.')}</div><div class="stat"><b>${count('lobby')}</b>gyülekező</div><div class="stat"><b>${fin.length}</b>lejátszott</div></div>
         <h4 class="sec">Befejezett játékok</h4>${fin.length ? fin.map(gameCard).join('') : '<p class="muted">Még nincs befejezett játékod.</p>'}`;
+    } else if (screen === 'beall') {
+      const th = getTheme();
+      $app.innerHTML = head('Beállítások') + `<div class="card"><b>Megjelenés</b> ${ii('Automatikus: a telefon beállítását követi. Csak ezen az eszközön érvényes.')}<div class="seg" style="margin-top:8px">${[['auto', '🌓 Automatikus'], ['light', '☀️ Világos'], ['dark', '🌙 Sötét']].map(o => `<button data-theme="${o[0]}" class="${th === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div></div>`;
+      $app.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { setTheme(b.dataset.theme); viewHome('beall'); });
     } else if (screen === 'uj' && me.is_admin) {
       $app.innerHTML = head('Új játék') + `<form id="newgame" class="card">
         <label for="gn">A játék neve</label>
@@ -405,7 +420,7 @@
       const btn = e.target.querySelector('button'); btn.disabled = true;
       try {
         const n = Number(document.getElementById('gm').value);
-        const d = await fetch('terkep3_data.json?v=20261211a').then(r => r.json());
+        const d = await fetch('terkep3_data.json?v=20261212a').then(r => r.json());
         const roles = window.KarpatKezdo.general(d.megyek, n);
         const { data, error } = await sb.rpc('create_game', { p_name: document.getElementById('gn').value, p_max: n, p_roles: roles, p_round_minutes: 1440, p_rounds: 35, p_settings: {} });
         if (error) return toast(error.message, true);
