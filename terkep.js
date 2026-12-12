@@ -18,7 +18,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261212b';
+  const VER = '20261212c';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -157,7 +157,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 
     // ---- játékállapot ----
     const S = { players: [], me: null, colors: {}, owners: {}, markers: [], rel: {} };
-    const RELC = { war: '#d90429', peace: '#2f6fe0', ally: '#22c55e' };
+    const RELC = { war: '#d90429', ally: '#22c55e' };
     const colorOf = pid => S.colors[pid] || '#888';
     function setPlayers(list, me) {
       const sig = JSON.stringify([list, me]); if (sig === S.sigP) return; S.sigP = sig;

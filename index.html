@@ -190,8 +190,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="kezdo.js?v=20261212b" charset="utf-8"></script>
-<script src="terkep.js?v=20261212b" charset="utf-8"></script>
+<script src="kezdo.js?v=20261212c" charset="utf-8"></script>
+<script src="terkep.js?v=20261212c" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -423,7 +423,7 @@
       const btn = e.target.querySelector('button'); btn.disabled = true;
       try {
         const n = Number(document.getElementById('gm').value);
-        const d = await fetch('terkep3_data.json?v=20261212b').then(r => r.json());
+        const d = await fetch('terkep3_data.json?v=20261212c').then(r => r.json());
         const roles = window.KarpatKezdo.general(d.megyek, n);
         const { data, error } = await sb.rpc('create_game', { p_name: document.getElementById('gn').value, p_max: n, p_roles: roles, p_round_minutes: 1440, p_rounds: 35, p_settings: {} });
         if (error) return toast(error.message, true);
@@ -620,6 +620,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const pop = Number(c.nepesseg) || 0, gc = V.counties.find(x => x.id === c.id), nb = V.buildings.filter(b => b.county === c.id).length, base = pop * 55 + nb * 25, m = mr();
       let h = '';
       if (gc && m && gc.owner === m.role) h += gc.rebel ? tlI('🔥', 'lázad', 'Adószint', 'A lázadó megye nem termel és nem ad adót. Leverés esélye a kör végén: ' + suppTxt(c.id) + '.') : tlI('💰', Math.round(base * taxMult(m.tax)) + ' PB', 'Adó / kör · ' + (['low', 'normal', 'high'].indexOf(m.tax) + 1) + '. szint', TAXN[m.tax][0] + ' adó. Alap adó: ' + base + ' PB / kör (népesség × 55' + (nb ? ' + ' + nb + ' épület × 25' : '') + '), a jelenlegi adóval: ' + Math.round(base * taxMult(m.tax)) + ' PB / kör. Az adószintet a 🎲 Termelés fülön állíthatod.');
+      else h += tlI('💰', base + ' PB', 'Adó / kör (normál adónál)', 'A megye alap adója: népesség × 55' + (nb ? ' + ' + nb + ' épület × 25' : '') + '. A tulajdonos adószintje ezt módosítja (×0,7 / ×1 / ×1,35), azt csak ő látja.');
       return h + tlI('⭐', 2 + pop, 'Pontérték', '2 + népesség pont jár a megyéért.');
     }
     const resSel = () => `<select id="bpres" aria-label="Budapest nyersanyaga">${[['', '🎁 automatikus (legkisebb készlet)'], ...RESL.map(r => [r, RESI[r] + ' ' + RESN[r]])].map(o => `<option value="${o[0]}" ${bpRes === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>`;
