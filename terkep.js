@@ -20,7 +20,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261213a';
+  const VER = '20261213b';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -142,9 +142,9 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
     const imB = img('alap', 'alap'), imTe = img('domborzat', 'domborzat'), imW = img('vizek', 'vizek'), imT = img('felso', 'felso'), imN = img('nyersanyag', 'nyersanyag');
     const ownG = mk('g', { id: 'tulajdonos' }); svg.prepend(imN); svg.prepend(imT); svg.prepend(imW); svg.prepend(imTe); svg.prepend(ownG); svg.prepend(imB);
     const ownB = mk('g', { id: 'tulajdonos_keret' }); const roadG = mk('g', { id: 'utak' });
-    const routeG = mk('g', { id: 'utvonal' }); const meG = mk('g', {}); const rebG = mk('g', { id: 'lazadas' }); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
+    const routeG = mk('g', { id: 'utvonal' }); const meG = mk('g', {}); const rebG = mk('g', { id: 'lazadas' }); const hotG = mk('g', { id: 'csatamegye' }); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
     const defs = mk('defs', {}); defs.innerHTML = '<pattern id="rebHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#8b4a3a" fill-opacity=".10"/><rect width="3" height="16" fill="#a8483a" fill-opacity=".30"/></pattern>'; svg.append(defs);
-    svg.append(ownB, roadG, routeG, meG, rebG, mkG, hlG);
+    svg.append(ownB, roadG, routeG, meG, rebG, hotG, mkG, hlG);
     const hl = mk('path', { fill: '#fff', 'fill-opacity': '.1', stroke: '#c9961a', 'stroke-width': 3, 'stroke-linejoin': 'round' });
     const sel = mk('path', { fill: '#f2c94c', 'fill-opacity': '.16', stroke: '#c9961a', 'stroke-width': 5, 'stroke-linejoin': 'round' });
     hl.style.display = sel.style.display = 'none'; hlG.append(sel, hl);
@@ -194,6 +194,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
         routeG.append(mk('path', { d: cv ? cv.d : `M${a.cx},${a.cy} L${ex},${ey}`, fill: 'none', stroke: rc, 'stroke-width': 5, 'stroke-dasharray': '12 8', 'stroke-linecap': 'round', 'stroke-opacity': .9 }));
         routeG.append(mk('path', { d: `M${b.cx},${b.cy} L${b.cx - ux * 24 - uy * 11},${b.cy - uy * 24 + ux * 11} L${b.cx - ux * 24 + uy * 11},${b.cy - uy * 24 - ux * 11} Z`, fill: rc, stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round' })); });
     }
+    function setHot(ids) { const sig = JSON.stringify(ids); if (sig === S.sigH) return; S.sigH = sig; hotG.innerHTML = ''; (ids || []).forEach(id => { if (!paths[id]) return; const d = paths[id].getAttribute('d'); hotG.append(mk('path', { d, fill: '#d90429', 'fill-opacity': .5, stroke: '#d90429', 'stroke-width': 10, 'stroke-opacity': .95, 'stroke-linejoin': 'round' })); }); }
     function setOwners(o) { const sig = JSON.stringify(o); if (sig === S.sigO) return; S.sigO = sig; S.owners = o; renderOwners(); if (selId) showPanel(selId); }
     // a két megye közti út görbéje (mindig ugyanaz, a kisebb azonosítótól számítva)
     function ctrlOf(p, q2) { const dx = q2.cx - p.cx, dy = q2.cy - p.cy; return [(p.cx + q2.cx) / 2 - dy * .1, (p.cy + q2.cy) / 2 + dx * .1]; }
@@ -373,7 +374,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       (function st(t) { if (my !== animId) return; const u = Math.min(1, (t - t0) / 420), e = u * u * (3 - 2 * u); vb = from.map((v, i) => v + (to[i] - v) * e); apply(); if (u < 1) requestAnimationFrame(st); })(t0);
     }
     function pulse(ids, col) { col = col || '#c9961a'; sel.setAttribute('stroke', col); sel.setAttribute('fill', col); sel.setAttribute('d', ids.filter(i => paths[i]).map(i => paths[i].getAttribute('d')).join(' ')); sel.style.display = ids.length ? '' : 'none'; }
-    const api = { refresh() { if (S.cust) paintCustom(); else if (selId) showPanel(selId); }, openPanel, setH: h => setH(h, true), full: () => expand(), curH: () => curH, colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, setRelations, setRoutes, megyek: DATA, byName, byId };
+    const api = { setHot, refresh() { if (S.cust) paintCustom(); else if (selId) showPanel(selId); }, openPanel, setH: h => setH(h, true), full: () => expand(), curH: () => curH, colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, setRelations, setRoutes, megyek: DATA, byName, byId };
     if (opts.demo) {
       const id = n => byName[n].id;
       setPlayers([{ id: 'a', nev: 'Nagyúr' }, { id: 'b', nev: 'Pénzügyminiszter' }, { id: 'c', nev: 'Hadügyminiszter' }, { id: 'd', nev: 'Belügyminiszter' }, { id: 'e', nev: 'Igazságügy-miniszter' }, { id: 'f', nev: 'Gazdasági biztos' }], 'a');

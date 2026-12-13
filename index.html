@@ -206,7 +206,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="kezdo.js?v=20261213a" charset="utf-8"></script>
-<script src="terkep.js?v=20261213a" charset="utf-8"></script>
+<script src="terkep.js?v=20261213b" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -623,15 +623,16 @@
       if (V.game.round_no === 0 && sel.city) mk.push({ megye: sel.city, tipus: 'varos', szin: T.colorOf(V.me), felirat: 'A városod helye' });
       if (V.game.round_no === 0 && sel.extra) mk.push({ megye: sel.extra, tipus: 'gyalogos', szin: T.colorOf(V.me), felirat: 'Az extra gyalogosod' });
       V.counties.forEach(c => { if (c.rebel) mk.push({ megye: c.id, tipus: 'csata', felirat: 'Lázadás' }); });
+      T.setHot && T.setHot((V.battles || []).map(b => b.county));
       const rel = {}; V.roles.forEach(r => { if (r.role !== V.me) rel[r.role] = 'peace'; }); V.diplo.forEach(d => { rel[d.other] = d.status; }); T.setRelations(rel); T.setRoutes((V.transit || []).map(x => ({ from: x.from, to: x.to, atk: !!x.atk })));
       T.setMarkers(mk);
     }
 const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>${v}</b><small>${l}${tip ? ' ' + ii(tip) : ''}</small></div>`;
     const TY = ['gy', 'ag', 'lo'];
     const UN = {
-      gy: { name: 'Puskás', ic: 'gyalogos', em: '🪖', up: 15, att: 10, def: 20, mov: 2, slogan: '„Ahol ő áll, ott a határ.”', desc: 'A hadsereg gerince: kitűnően védekezik, támadni kevésbé erős. Ő segít leverni a lázadásokat a megyédben. Lovas ellen erős, ágyús ellen gyenge.', fx: ['Támadás 10 · védekezés 20 · mozgás 2', 'Fenntartása 15 PB / kör', 'Erős a lovas ellen, gyenge az ágyús ellen', 'Segít a lázadás leverésében', 'Nem ér pontot'] },
-      ag: { name: 'Ágyús', ic: 'agyus', em: '💣', up: 30, att: 30, def: 20, mov: 1, slogan: '„A király utolsó érve.”', desc: 'Lassú, de a legnagyobb tűzerejű egység. Hegyen és dombon sokáig tart az út vele. Puskás ellen erős, lovas ellen gyenge.', fx: ['Támadás 30 · védekezés 20 · mozgás 1', 'Fenntartása 30 PB / kör', 'Erős a puskás ellen, gyenge a lovas ellen', 'Segít a lázadás leverésében', 'Nem ér pontot'] },
-      lo: { name: 'Lovas', ic: 'lovas', em: '🐎', up: 20, att: 20, def: 10, mov: 3, slogan: '„Ahol megjelenik, ott már nincs idő.”', desc: 'Gyors, de törékeny: a hegyeket is hamar átszeli. Ágyús ellen erős, puskás ellen gyenge. Gazdátlan megyét is nagyobb eséllyel foglal el.', fx: ['Támadás 20 · védekezés 10 · mozgás 3', 'Fenntartása 20 PB / kör', 'Erős az ágyús ellen, gyenge a puskás ellen', 'Nem ér pontot'] }
+      gy: { name: 'Puskás', ic: 'gyalogos', em: '🪖', up: 15, att: 10, def: 20, mov: 0.8, slogan: '„Ahol ő áll, ott a határ.”', desc: 'A hadsereg gerince: kitűnően védekezik, támadni kevésbé erős. Ő segít leverni a lázadásokat a megyédben. Lovas ellen erős, ágyús ellen gyenge.', fx: ['Támadás 10 · védekezés 20 · mozgás 0,8', 'Fenntartása 15 PB / kör', 'Erős a lovas ellen, gyenge az ágyús ellen', 'Segít a lázadás leverésében', 'Nem ér pontot'] },
+      ag: { name: 'Ágyús', ic: 'agyus', em: '💣', up: 30, att: 30, def: 20, mov: 0.5, slogan: '„A király utolsó érve.”', desc: 'Lassú, de a legnagyobb tűzerejű egység. Hegyen és dombon sokáig tart az út vele. Puskás ellen erős, lovas ellen gyenge.', fx: ['Támadás 30 · védekezés 20 · mozgás 0,5', 'Fenntartása 30 PB / kör', 'Erős a puskás ellen, gyenge a lovas ellen', 'Segít a lázadás leverésében', 'Nem ér pontot'] },
+      lo: { name: 'Lovas', ic: 'lovas', em: '🐎', up: 20, att: 20, def: 10, mov: 1.6, slogan: '„Ahol megjelenik, ott már nincs idő.”', desc: 'Gyors, de törékeny: a hegyeket is hamar átszeli. Ágyús ellen erős, puskás ellen gyenge. Gazdátlan megyét is nagyobb eséllyel foglal el.', fx: ['Támadás 20 · védekezés 10 · mozgás 1,6', 'Fenntartása 20 PB / kör', 'Erős az ágyús ellen, gyenge a puskás ellen', 'Nem ér pontot'] }
     };
     const armyTxt = a => TY.filter(k => a[k]).map(k => a[k] + ' ' + UN[k].name.toLowerCase()).join(' + ');
     const sumTxt = u => TY.filter(k => u[k]).map(k => u[k] + ' ' + UN[k].name.toLowerCase()).join(' + ');
@@ -704,16 +705,19 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     }
     function subOf(u, a) { const o = {}; TY.forEach(k => { o[k] = a[k]; o['dmg_' + k] = u[k] ? (u['dmg_' + k] || 0) * a[k] / u[k] : 0; }); return o; }
     // ================= EGYSÉG-PANEL (alulról húzható, mint a megyepanel) =================
-    const SPD = { gy: 2, ag: 1, lo: 3 };
+    const SPD = { gy: 0.8, ag: 0.5, lo: 1.6 };
+    const fN = x => String(Math.round(x * 100) / 100).replace('.', ',');
     const icoSvg = (k, col, sz) => `<svg viewBox="-3 -5 38 38" width="${sz}" height="${sz}" style="overflow:visible;flex:none">${window.KARPAT_IKONOK[UN[k].ic].replace(/__C__/g, col)}</svg>`;
     const UKEY = r => r.kind === 'army' ? 'army:' + r.id : TY.includes(r.kind) ? r.kind + ':' + r.cid + ':' + (r.idx || 0) + ':' + r.owner : r.kind + ':' + (r.id || r.cid) + ':' + (r.owner || '');
+    function myBattleAt(cid) { return (V.battles || []).find(b => b.kind === 'battle' && b.county === cid && (b.attacker === V.me || b.defender === V.me)); }
+    function retreatInfo(cid) { const b = myBattleAt(cid); if (!b) return null; const u = V.units.find(x => x.county === cid && x.owner === V.me), left = u ? u.gy + u.ag + u.lo : 0, lost = b.attacker === V.me ? b.lost_a : b.lost_d; return { b, left, lost, can: lost > left }; }
     function terrStatus(cid) {
       const gc = V.counties.find(x => x.id === cid), o = gc && gc.owner; if (!o) return { k: 'free', t: 'gazdátlan terület' };
       if (o === V.me) return { k: 'own', t: 'saját terület' };
       const nm = K.ROLE_INFO[o].nev, r = relOf(o);
       return r === 'war' ? { k: 'war', t: 'háborús terület – ' + nm } : r === 'ally' ? { k: 'ally', t: 'társ területe – ' + nm } : { k: 'peace', t: 'békés terület – ' + nm };
     }
-    const spdOf = o => Math.min(...TY.filter(k => o[k] > 0).map(k => SPD[k]));
+    const spdOf = o => { const n = Math.max(1, o.gy + o.ag + o.lo); return Math.round((o.gy * SPD.gy + o.ag * SPD.ag + o.lo * SPD.lo) / n * 1000) / 1000; };
     const periodTxt = p => p + ' periódus (≈ ' + (p / 5).toFixed(1).replace('.', ',') + ' kör)';
     function grpObj(r) {
       if (r.kind === 'army') { const a = V.armies.find(x => x.id === r.id); if (!a) return null; const u = V.units.find(x => x.county === a.county && x.owner === a.owner); return { o: u ? subOf(u, a) : { gy: a.gy, ag: a.ag, lo: a.lo }, owner: a.owner, cid: a.county, army: a }; }
@@ -752,8 +756,11 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       let h = '';
       if (own) {
         const ui = unitInfo(G.cid, G.owner), items = ui ? TY.reduce((q, k) => q + ui.fr[k], 0) + ui.ar.length : 0;
-        h += `<div class="ubtns"><button data-ua="move" ${run ? '' : 'disabled'}><span>➜</span>Mozgatás</button><button class="atk" data-ua="atk" ${run ? '' : 'disabled'}><span>⚔️</span>Támadás</button><button data-ua="merge" ${run && items >= 2 ? '' : 'disabled'}><span>⚑</span>Egyesítés</button><button data-ua="split" ${run && G.army ? '' : 'disabled'}><span>✂️</span>Szétválasztás</button></div>`;
+        const ri = retreatInfo(G.cid), lockMv = ri && !ri.can, lockAt = !!ri;
+        h += `<div class="ubtns"><button data-ua="move" ${run && !lockMv ? '' : 'disabled'}><span>➜</span>${ri ? 'Visszavonulás' : 'Mozgatás'}</button><button class="atk" data-ua="atk" ${run && !lockAt ? '' : 'disabled'}><span>⚔️</span>Támadás</button><button data-ua="merge" ${run && items >= 2 ? '' : 'disabled'}><span>⚑</span>Egyesítés</button><button data-ua="split" ${run && G.army ? '' : 'disabled'}><span>✂️</span>Szétválasztás</button></div>`;
       }
+      if (own) { const ri = retreatInfo(G.cid); if (ri) h += `<div class="muted" style="font-size:.85rem;margin:2px 0 6px">⚔️ Csatában vagy: visszavonulni (csak saját megyébe) akkor tudsz, ha az egységeid több mint fele elesett. Eddig <b>${ri.lost}</b> esett el, <b>${ri.left}</b> maradt${ri.can ? ' – <b>most már visszavonulhatsz</b>.' : '.'}</div>`;
+        if (ts.k === 'free' && !bt) h += `<button class="redb" data-ua="occupy" style="width:100%;margin:2px 0 6px" ${run ? '' : 'disabled'}>🏴 Elfoglalás megkezdése</button>`; }
       if (G.transit) h += `<div class="ucomp ${G.transit.atk ? 'red' : ''}" style="background:${G.transit.atk ? '#b3261e' : '#1d4ed8'}"><span>${G.transit.atk ? '⚔️ Támadó menet' : '➜ Úton lévő egység'}</span></div>`;
       h += `<div class="ucomp ${G.enemy ? 'red' : ''}">${TY.filter(k => o[k] > 0).map(k => `<span>${icoSvg(k, col, 30)}<b>${UN[k].name} ×${o[k]}</b></span>`).join('')}</div>`;
       h += `<div class="hpw">${hpBar(v.h.pct)}<small>❤️ Életerő: <b>${v.h.hp}</b> / ${v.h.n * 100} (${v.h.pct}%)</small></div>`;
@@ -763,7 +770,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       if (G.transit) { const t = G.transit, left = Math.max(1, Math.ceil((t.cost - t.progress) / t.speed));
         h += tlI('🧭', Math.round(t.progress) + ' / ' + t.cost, 'Haladás (mozgáspont)', 'A cél megye áthaladási ára: népesség × terepszorzó. Minden periódus végén a sebességednek megfelelő pont gyűlik össze, a végén az egység megérkezik.') + tlI('⏳', periodTxt(left), 'Még hátra van', 'Egy kör 5 periódus. A következő lépésig: ' + 'a számláló a lenti mezőben.') + tlI('⏱️', opSpan(), 'Következő lépés');
       }
-      h += tlI('🪙', up + ' PB', 'Fenntartás / kör', 'Egységenként: puskás 15, ágyús 30, lovas 20 PB körönként.') + tlI('🏃', sp + ' / periódus', 'Mozgás', 'Mozgáspont periódusonként (körönként 5 periódus, vagyis ' + sp * 5 + ' pont). Puskás 2, ágyús 1, lovas 3; a csoport a leglassabb tagjával halad. Egy megye áthaladási ára: népesség × terepszorzó (sík ×1, domb ×1,25, hegy ×1,5), ennyi pont kell, hogy átérj rajta.') + tlI('📍', esc(cname(G.cid)), 'Helyszín', 'Terület: ' + ts.t) + tlI(ts.k === 'war' ? '🔥' : ts.k === 'own' ? '🏠' : ts.k === 'free' ? '🏴' : '🕊️', ts.t, 'Terület állapota') + tlI('🚧', cc != null ? cc + ' pont' : '–', 'Áthaladási ár itt', 'A megye népessége és terepe szerint: ennyi mozgáspont kell az átkeléshez.') + tlI('🎖️', st, 'Állapot');
+      h += tlI('🪙', up + ' PB', 'Fenntartás / kör', 'Egységenként: puskás 15, ágyús 30, lovas 20 PB körönként.') + tlI('🏃', fN(sp) + ' / periódus', 'Mozgás', 'Mozgáspont periódusonként (körönként 5 periódus, vagyis ' + fN(sp * 5) + ' pont). Puskás 0,8, ágyús 0,5, lovas 1,6; a vegyes csoport sebessége az egységek számával súlyozott átlag. Egy megye áthaladási ára: népesség × terepszorzó (sík ×1, domb ×1,25, hegy ×1,5), ennyi pont kell, hogy átérj rajta.') + tlI('📍', esc(cname(G.cid)), 'Helyszín', 'Terület: ' + ts.t) + tlI(ts.k === 'war' ? '🔥' : ts.k === 'own' ? '🏠' : ts.k === 'free' ? '🏴' : '🕊️', ts.t, 'Terület állapota') + tlI('🚧', cc != null ? cc + ' pont' : '–', 'Áthaladási ár itt', 'A megye népessége és terepe szerint: ennyi mozgáspont kell az átkeléshez.') + tlI('🎖️', st, 'Állapot');
       h += '</div>';
       h += `<button class="ustat" data-ustat="1"><span>⚔️ Támadás <b>${v.att}</b></span><span>🛡️ Védekezés <b>${v.def}</b></span><span class="go">›</span><small>${opp ? 'a jelenlegi ellenféllel szemben · ' : ''}részletek fajtánként</small></button>`;
       if (bt && !G.transit) h += `<h4 class="sec">${bt.kind === 'occ' ? 'Elfoglalás folyik' : 'Csata folyik'}</h4>` + (bt.kind === 'occ' ? battleHtml(bt) : `<div class="urow" data-bt="${bt.id}">⚔️ <b>Csata állása</b><span class="go">›</span></div>`);
@@ -790,7 +797,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const pw = (k, att) => { const x = { gy: 0, ag: 0, lo: 0 }; x[k] = e[k]; return Math.round(powOf(x, ref, att)); };
       const maxP = Math.max(1, ...TY.map(k => Math.max(pw(k, true), pw(k, false))));
       const rows = TY.filter(k => u[k] > 0).map(k => { const hp = hpOf(u, [k]);
-        return `<tr><td>${UN[k].em} <b>${UN[k].name}</b></td><td>${u[k]}</td><td>${hp.pct}%</td><td>${UN[k].att}</td><td>${UN[k].def}</td><td>${UN[k].mov}</td><td><b>${pw(k, true)}</b></td><td><b>${pw(k, false)}</b></td></tr>`; }).join('');
+        return `<tr><td>${UN[k].em} <b>${UN[k].name}</b></td><td>${u[k]}</td><td>${hp.pct}%</td><td>${UN[k].att}</td><td>${UN[k].def}</td><td>${fN(UN[k].mov)}</td><td><b>${pw(k, true)}</b></td><td><b>${pw(k, false)}</b></td></tr>`; }).join('');
       const bars = TY.filter(k => u[k] > 0).map(k => `<div class="sbar"><span>${UN[k].em} ${UN[k].name}</span><div><i class="a" style="width:${pw(k, true) / maxP * 68}%"></i><b>⚔️ ${pw(k, true)}</b></div><div><i class="d" style="width:${pw(k, false) / maxP * 68}%"></i><b>🛡️ ${pw(k, false)}</b></div></div>`).join('');
       const v = vitals(u, opp);
       return ['Háborús statisztika', `<div class="ucomp ${G.enemy ? 'red' : ''}">${TY.filter(k => u[k] > 0).map(k => `<span>${icoSvg(k, G.enemy ? '#d90429' : T.colorOf(G.owner), 28)}<b>×${u[k]}</b></span>`).join('')}</div>
@@ -1078,8 +1085,8 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     function closeMove() { moveSel = null; el('pickbar').innerHTML = ''; T.pulse([]); paintMap(); }
     function startMove(ms, atk) {
       ms.atk = !!atk; ms.to = null; moveSel = ms; upop = null; paintUpop(); T.select && T.select(null);
-      ms.nbs = nbrIds(ms.from).filter(c => allowedTarget(ms, c));
-      if (!ms.nbs.length) { moveSel = null; return toast(atk ? 'Nincs támadható szomszéd megye.' : 'Nincs ide mozgatható szomszéd megye (háborús területre csak támadni lehet).', true); }
+      ms.nbs = nbrIds(ms.from).filter(c => allowedTarget(ms, c) && (!retreatInfo(ms.from) || terrStatus(c).k === 'own'));
+      if (!ms.nbs.length) { moveSel = null; return toast(atk ? 'Nincs támadható szomszéd megye.' : retreatInfo(ms.from) ? 'Nincs saját szomszéd megye, ahova visszavonulhatnál.' : 'Nincs ide mozgatható szomszéd megye (háborús területre csak támadni lehet).', true); }
       T.focus([ms.from, ...ms.nbs]); T.pulse(ms.nbs, atk ? '#d90429' : '#1d4ed8'); paintMap();
       el('pickbar').innerHTML = `<div class="card newround ${atk ? 'atkc' : ''}">${atk ? '⚔️ <b>Támadás</b>: koppints a célmegyére (a kiemeltek közül).' : '➜ <b>Mozgatás</b>: koppints a célmegyére (a kiemeltek közül).'} <button id="mv_x" class="ghost" style="margin-left:8px">Mégse</button></div>`; el('mv_x').onclick = closeMove;
     }
@@ -1088,8 +1095,8 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const roads = new Set((V.roads || []).filter(r => r.owner === V.me).map(r => r.county)), inst = !ms.atk && ts.k === 'own' && roads.has(ms.from) && roads.has(to), acts = roads.has(ms.from) && roads.has(to) ? 0 : 1;
       let note;
       if (ms.atk) note = ts.k === 'free' ? `Gazdátlan terület: elfoglalás indul, az esély körönként ≈ ${Math.round(occP(effAll({ gy: ms.gy, ag: ms.ag, lo: ms.lo })) * 100)}%.` : ts.k === 'peace' ? `⚠️ Békés terület: a megérkezéskor automatikusan hadat üzensz neki (${esc(K.ROLE_INFO[owner].nev)}), és a harc azonnal kezdődik.` : 'Ellenséges terület: megérkezéskor csata kezdődik az ott lévő egységekkel.';
-      else note = ts.k === 'own' ? 'Saját terület.' : ts.k === 'free' ? 'Gazdátlan terület: az egység ott állomásozik, nem foglalja el (elfoglalni a ⚔️ Támadás gombbal lehet).' : ts.k === 'ally' ? 'Társ területe: ott állomásoztok.' : 'Békés terület: az egység ott állomásozik, nem foglalja el.';
-      el('pickbar').innerHTML = `<div class="card newround mvc ${ms.atk ? 'atkc' : ''}"><b>${ms.atk ? '⚔️ Támadás' : '➜ Mozgás'}: ${esc(sumTxt(ms))}</b> ➜ <b>${esc(cname(to))}</b><small>📍 ${esc(ts.t)} · 🚧 ${cost} mozgáspont · 🏃 ${sp} / periódus ⇒ ${inst ? '<b>azonnal</b>' : '<b>' + periodTxt(per) + '</b>'} · ${acts ? '1 akció' : 'ingyenes (saját út)'}</small><small>${note}</small><div class="ub2"><button id="mv_ok" class="${ms.atk ? 'redb' : ''}">OK</button><button id="mv_x" class="ghost">Mégse</button></div></div>`;
+      else note = ts.k === 'own' ? 'Saját terület.' : ts.k === 'free' ? 'Gazdátlan terület: szabadon áthaladhatsz, az egység nem foglalja el. Az elfoglalást ott, az egység panelén indíthatod (🏴).' : ts.k === 'ally' ? 'Társ területe: ott állomásoztok.' : 'Békés terület: az egység ott állomásozik, nem foglalja el.';
+      el('pickbar').innerHTML = `<div class="card newround mvc ${ms.atk ? 'atkc' : ''}"><b>${ms.atk ? '⚔️ Támadás' : '➜ Mozgás'}: ${esc(sumTxt(ms))}</b> ➜ <b>${esc(cname(to))}</b><small>📍 ${esc(ts.t)} · 🚧 ${cost} mozgáspont · 🏃 ${fN(sp)} / periódus ⇒ ${inst ? '<b>azonnal</b>' : '<b>' + periodTxt(per) + '</b>'} · ${acts ? '1 akció' : 'ingyenes (saját út)'}</small><small>${note}</small><div class="ub2"><button id="mv_ok" class="${ms.atk ? 'redb' : ''}">OK</button><button id="mv_x" class="ghost">Mégse</button></div></div>`;
       el('mv_x').onclick = closeMove;
       el('mv_ok').onclick = () => { const m0 = moveSel; if (!m0 || m0.to == null) return; closeMove();
         const after = d => toast(d && d.instant ? 'Az egység megérkezett.' : (m0.atk ? 'A támadás elindult' : 'Az egység elindult') + ' – ' + periodTxt(d && d.periods || 1) + ' múlva ér oda. Megérkezéskor értesítést kapsz.');
@@ -1119,6 +1126,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     function unitAction(a) {
       const G = upop && grpObj(upop); if (!G) return; const o = G.o;
       if (a === 'move' || a === 'atk') { startMove({ from: G.cid, gy: o.gy, ag: o.ag, lo: o.lo, army: G.army ? G.army.id : null, key: UKEY(upop) }, a === 'atk'); return; }
+      if (a === 'occupy') { call('occupy', { p_game: id, p_county: G.cid }, () => toast('Megkezdődött az elfoglalás. Az esélyt a panelen látod.')); return; }
       if (a === 'merge') { startMerge(G.cid, UKEY(upop)); return; }
       if (a === 'split' && G.army) { usplit = usplit && usplit.army === G.army.id ? null : { army: G.army.id, gy: 0, ag: 0, lo: 0 }; T.refresh(); if (usplit && T.full) setTimeout(() => T.full(), 30); }
     }
