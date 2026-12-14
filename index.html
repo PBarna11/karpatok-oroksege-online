@@ -83,7 +83,7 @@
   .kmap-tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
   .kmap-tools button{width:40px;height:40px;padding:0;font-size:1.25rem;line-height:1;background:rgba(251,246,234,.92);
                      color:#2b2118;border-color:#b9a77e}
-  .newround{background:#fff7d6;border:2px solid #f0b400;margin-bottom:10px}
+  .newround{background:#fff7d6;border:2px solid #f0b400;margin-bottom:10px;color:#2b2118}.newround small,.newround .muted{color:#4a3d2e}.newround button.ghost{color:#2b2118;border-color:#2b2118;background:transparent}
   /* játék: felső sáv, akciók, fülek, lapok */
   main.wide{padding:8px 10px}
   .resbar{border-left:8px solid #16a34a;padding:5px 6px;margin:0}
@@ -154,6 +154,7 @@
   .kmap-panel .ub2{display:flex;gap:8px;margin:8px 0}.kmap-panel .ub2 button{flex:1;padding:10px}.kmap-panel .urow{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #c8b88e;cursor:pointer}.kmap-panel .urow .go{margin-left:auto;font-size:22px;color:#7a2e1d}
   .kmap-panel .slogan{font-style:italic;color:#7a2e1d;text-align:center}.kmap-panel h4.sec{margin:14px 0 5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #c8b88e;padding-bottom:3px;color:#6b5430}
   #pickbar .atkc{border-left:4px solid #d90429}#pickbar .mvc small{display:block;margin:2px 0}#pickbar .ub2{display:flex;gap:8px;margin-top:6px}#pickbar .ub2 button{flex:1;padding:8px}button.redb{background:#b3261e;color:#fff}
+  .sc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.sch{display:flex;align-items:center;gap:10px;margin-bottom:4px}.sch small{display:block;color:var(--muted)}.scg{margin:6px 0;font-size:.92rem}.scg small{display:block;color:var(--muted);font-size:.72rem}.scb{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:6px 0 0}.scb span{grid-column:1/3;font-size:.85rem}.scb div{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.scb i{display:block;height:100%}.scb i.a{background:#c4553a}.scb i.d{background:#3d6b9a}.scb b{min-width:2.4em;text-align:right}.scsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.scsum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}.scsum small{display:block;font-size:.7rem;color:var(--muted)}.scsum b{font-size:1.4rem;color:var(--accent)}.spprev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.spbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.spbox small{display:block;color:var(--muted);font-size:.72rem}.spbox b{font-size:.95rem}
   .ustab{width:100%;font-size:.82rem}.ustab th{font-size:.7rem;text-align:left;color:var(--muted)}.ustab td{padding:4px 3px}.ustab .tot td{border-top:2px solid var(--line)}.sbar{margin:6px 0}.sbar>div{display:flex;align-items:center;gap:6px;margin:2px 0}.sbar i{display:block;height:10px;border-radius:5px;min-width:3px}.sbar i.a{background:#b3261e}.sbar i.d{background:#1d4ed8}.sbar b{font-size:.78rem}
   details.lvp{margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}details.lvp summary{cursor:pointer;font-weight:600}
   .rpager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}.rpager button{padding:6px 18px;font-size:1.1rem}.rpager b{font-size:1.05rem}
@@ -658,7 +659,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     // az adott egységcsoport (u: darabszámok + sérülés) vitális adatai
     function vitals(u, opp) { const e = effAll(u), o = opp ? effAll(opp) : { gy: 0, ag: 0, lo: 1e-9 }, h = hpOf(u);
       return { h, att: Math.round(powOf(e, o.gy + o.ag + o.lo > 0.001 ? o : { gy: 1, ag: 1, lo: 1 }, true)), def: Math.round(powOf(e, o.gy + o.ag + o.lo > 0.001 ? o : { gy: 1, ag: 1, lo: 1 }, false)) }; }
-    const vitHtml = (u, opp) => { const v = vitals(u, opp); return `${hpBar(v.h.pct)}<small>❤️ Életerő: <b>${v.h.hp}</b> / ${v.h.n * 100} (${v.h.pct}%) · ⚔️ támadás <b>${v.att}</b> · 🛡️ védekezés <b>${v.def}</b> ${ii('A jelenlegi képesség a veszteségekkel arányosan csökken. Minden elvesztett 100 életpont egy egységgel kevesebb. Az ellenfél összetétele is számít: lovas > ágyús > puskás > lovas. A terep a csatát nem befolyásolja.')}</small>`; };
+    const vitHtml = (u, opp) => { const v = vitals(u, opp); return `${hpBar(v.h.pct)}<small>❤️ Életerő: <b>${v.h.hp}</b> / ${v.h.n * 100} (${v.h.pct}%) · ⚔️ támadás <b>${v.att}</b> · 🛡️ védekezés <b>${v.def}</b> ${ii('Minden egységnek 100 életpontja van. A sebesült egység gyengébben harcol. Az érték az ellenfél összetételétől is függ: a lovas az ágyúst, az ágyús a puskást, a puskás a lovast veri. A terep a csatát nem befolyásolja.')}</small>`; };
     function extraTop(c) {
       if (!V) return '';
       const pop = Number(c.nepesseg) || 0, gc = V.counties.find(x => x.id === c.id), nb = V.buildings.filter(b => b.county === c.id).length, base = pop * 55 + nb * 25, m = mr();
@@ -678,7 +679,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       if (gc && m && gc.owner === m.role && cresKey(c.id) === 'barmi') h += `<h4>Mit termel? ${ii('Budapest bármilyen nyersanyagot adhat. Itt választod ki, melyiket kapod a termeléskor. Automatikus: a legkisebb készletedet növeli.')}</h4>${resSel()}`;
       if (mine && mine.u.gy + mine.u.ag + mine.u.lo > 0) {
         const { fr, mv, ar } = mine;
-        h += `<h4>Egységeid ${ii('Koppints egy sorra: megnyílik az egység panelje (életerő, támadó- és védekezőképesség, mozgatás, támadás, egyesítés, szétválasztás). Minden indulás 1 akció, a saját úttal összekötött megyék között ingyenes. A mozgás folyamatos: körönként 5 periódus van, és minden periódus végén az egység a nyíl mentén előrébb jut. Egy megye áthaladási ára a népességéből és a terepből adódik, a sereg a leglassabb tagjával halad.')}</h4>`;
+        h += `<h4>Egységeid ${ii('Koppints egy sorra: megnyílik az egység panelje (életerő, támadó- és védekezőképesség, mozgatás, támadás, egyesítés, szétválasztás). Minden indulás 1 akció, a saját úttal összekötött megyék között ingyenes. A mozgás folyamatos: körönként 5 szakasz van, és minden szakasz végén az egység a nyíl mentén előrébb jut. Egy megye áthaladási ára a népességéből és a terepből adódik, a sereg a leglassabb tagjával halad.')}</h4>`;
         TY.forEach(k => { if (fr[k]) h += `<div class="urow" data-uopen="${k}:${c.id}">${UN[k].em} <b>${UN[k].name} ×${fr[k]}</b><span class="go">›</span></div>`; });
         ar.forEach(a => { h += `<div class="urow" data-uopen="army:${a.id}">⚑ <b>Sereg: ${armyTxt(a)}</b><span class="go">›</span></div>`; });
       }
@@ -718,7 +719,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       return r === 'war' ? { k: 'war', t: 'háborús terület – ' + nm } : r === 'ally' ? { k: 'ally', t: 'társ területe – ' + nm } : { k: 'peace', t: 'békés terület – ' + nm };
     }
     const spdOf = o => { const n = Math.max(1, o.gy + o.ag + o.lo); return Math.round((o.gy * SPD.gy + o.ag * SPD.ag + o.lo * SPD.lo) / n * 1000) / 1000; };
-    const periodTxt = p => p + ' periódus (≈ ' + (p / 5).toFixed(1).replace('.', ',') + ' kör)';
+    const periodTxt = p => p + ' szakasz (≈ ' + (p / 5).toFixed(1).replace('.', ',') + ' kör)';
     function grpObj(r) {
       if (r.kind === 'army') { const a = V.armies.find(x => x.id === r.id); if (!a) return null; const u = V.units.find(x => x.county === a.county && x.owner === a.owner); return { o: u ? subOf(u, a) : { gy: a.gy, ag: a.ag, lo: a.lo }, owner: a.owner, cid: a.county, army: a }; }
       if (TY.includes(r.kind)) { const ui = unitInfo(r.cid, r.owner); if (!ui || ui.fr[r.kind] < 1) return null; return { o: subOf(ui.u, { gy: r.kind === 'gy' ? 1 : 0, ag: r.kind === 'ag' ? 1 : 0, lo: r.kind === 'lo' ? 1 : 0 }), owner: r.owner, cid: r.cid, free: r.kind }; }
@@ -756,10 +757,10 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       let h = '';
       if (own) {
         const ui = unitInfo(G.cid, G.owner), items = ui ? TY.reduce((q, k) => q + ui.fr[k], 0) + ui.ar.length : 0;
-        const ri = retreatInfo(G.cid), lockMv = ri && !ri.can, lockAt = !!ri;
+        const ri = retreatInfo(G.cid), lockMv = false, lockAt = !!ri;
         h += `<div class="ubtns"><button data-ua="move" ${run && !lockMv ? '' : 'disabled'}><span>➜</span>${ri ? 'Visszavonulás' : 'Mozgatás'}</button><button class="atk" data-ua="atk" ${run && !lockAt ? '' : 'disabled'}><span>⚔️</span>Támadás</button><button data-ua="merge" ${run && items >= 2 ? '' : 'disabled'}><span>⚑</span>Egyesítés</button><button data-ua="split" ${run && G.army ? '' : 'disabled'}><span>✂️</span>Szétválasztás</button></div>`;
       }
-      if (own) { const ri = retreatInfo(G.cid); if (ri) h += `<div class="muted" style="font-size:.85rem;margin:2px 0 6px">⚔️ Csatában vagy: visszavonulni (csak saját megyébe) akkor tudsz, ha az egységeid több mint fele elesett. Eddig <b>${ri.lost}</b> esett el, <b>${ri.left}</b> maradt${ri.can ? ' – <b>most már visszavonulhatsz</b>.' : '.'}</div>`;
+      if (own) { const ri = retreatInfo(G.cid); if (ri) h += `<div class="muted" style="font-size:.85rem;margin:2px 0 6px">⚔️ <b>Csatában vagy.</b> Visszavonulhatsz egy saját szomszéd megyébe (➜ Visszavonulás), de menekülés közben az elvonuló egységeid kb. negyede elvész. Eddig ${ri.lost} egységed esett el, ${ri.left} maradt.</div>`;
         if (ts.k === 'free' && !bt) h += `<button class="redb" data-ua="occupy" style="width:100%;margin:2px 0 6px" ${run ? '' : 'disabled'}>🏴 Elfoglalás megkezdése</button>`; }
       if (G.transit) h += `<div class="ucomp ${G.transit.atk ? 'red' : ''}" style="background:${G.transit.atk ? '#b3261e' : '#1d4ed8'}"><span>${G.transit.atk ? '⚔️ Támadó menet' : '➜ Úton lévő egység'}</span></div>`;
       h += `<div class="ucomp ${G.enemy ? 'red' : ''}">${TY.filter(k => o[k] > 0).map(k => `<span>${icoSvg(k, col, 30)}<b>${UN[k].name} ×${o[k]}</b></span>`).join('')}</div>`;
@@ -768,18 +769,13 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       let st = G.transit ? 'úton' : bt ? 'csatában' : G.army ? 'sereg' : G.enemy ? 'ellenséges' : G.ally ? 'társ' : 'szabad egység';
       h += `<div class="pgrid2">`;
       if (G.transit) { const t = G.transit, left = Math.max(1, Math.ceil((t.cost - t.progress) / t.speed));
-        h += tlI('🧭', Math.round(t.progress) + ' / ' + t.cost, 'Haladás (mozgáspont)', 'A cél megye áthaladási ára: népesség × terepszorzó. Minden periódus végén a sebességednek megfelelő pont gyűlik össze, a végén az egység megérkezik.') + tlI('⏳', periodTxt(left), 'Még hátra van', 'Egy kör 5 periódus. A következő lépésig: ' + 'a számláló a lenti mezőben.') + tlI('⏱️', opSpan(), 'Következő lépés');
+        h += tlI('🧭', fN(t.progress) + ' / ' + t.cost, 'Megtett út (pont)', 'A célmegye átkelési ára ' + t.cost + ' pont (népesség × terep). Szakaszonként ' + fN(t.speed) + ' pontot halad az egység; ha eléri a ' + t.cost + '-et, megérkezik.') + tlI('⏳', periodTxt(left), 'Még hátra', 'Egy kör 5 szakaszból áll.') + tlI('⏱️', opSpan(), 'Következő lépés', 'Ennyi idő múlva ugrik előbbre az egység a nyíl mentén.');
       }
-      h += tlI('🪙', up + ' PB', 'Fenntartás / kör', 'Egységenként: puskás 15, ágyús 30, lovas 20 PB körönként.') + tlI('🏃', fN(sp) + ' / periódus', 'Mozgás', 'Mozgáspont periódusonként (körönként 5 periódus, vagyis ' + fN(sp * 5) + ' pont). Puskás 0,8, ágyús 0,5, lovas 1,6; a vegyes csoport sebessége az egységek számával súlyozott átlag. Egy megye áthaladási ára: népesség × terepszorzó (sík ×1, domb ×1,25, hegy ×1,5), ennyi pont kell, hogy átérj rajta.') + tlI('📍', esc(cname(G.cid)), 'Helyszín', 'Terület: ' + ts.t) + tlI(ts.k === 'war' ? '🔥' : ts.k === 'own' ? '🏠' : ts.k === 'free' ? '🏴' : '🕊️', ts.t, 'Terület állapota') + tlI('🚧', cc != null ? cc + ' pont' : '–', 'Áthaladási ár itt', 'A megye népessége és terepe szerint: ennyi mozgáspont kell az átkeléshez.') + tlI('🎖️', st, 'Állapot');
+      const avgPer = Math.ceil(4 / sp);
+      h += tlI('🏃', fN(sp), 'Sebesség (pont / szakasz)', 'A kör 5 szakaszra oszlik. Egy szakasz alatt ennyi mozgáspontot halad ez az egység. Vegyes seregnél az egységek átlaga számít: a puskás 0,8, az ágyús 0,5, a lovas 1,6 pontot tesz meg.') + tlI('🗺️', periodTxt(avgPer), 'Egy átlagos megyén át', 'Egy átlagos megye átkelési ára 4 pont. A valódi ár megyénként más: népesség × terep (sík ×1, domb ×1,25, hegy ×1,5). Mozgatáskor a célnál látod a pontos időt.') + tlI('🪙', up + ' PB', 'Fenntartás / kör', 'Ennyi pénzt (PB) költ rád ez az egység minden kör végén. Egyenként: puskás 15, ágyús 30, lovas 20.') + tlI('📍', esc(cname(G.cid)), 'Itt áll', 'Terület: ' + ts.t) + tlI(ts.k === 'war' ? '🔥' : ts.k === 'own' ? '🏠' : ts.k === 'free' ? '🏴' : '🕊️', ts.t, 'A terület állapota') + tlI('🎖️', st, 'Állapot');
       h += '</div>';
-      h += `<button class="ustat" data-ustat="1"><span>⚔️ Támadás <b>${v.att}</b></span><span>🛡️ Védekezés <b>${v.def}</b></span><span class="go">›</span><small>${opp ? 'a jelenlegi ellenféllel szemben · ' : ''}részletek fajtánként</small></button>`;
+      h += `<button class="ustat" data-ustat="1"><span>⚔️ Támadás <b>${v.att}</b></span><span>🛡️ Védekezés <b>${v.def}</b></span><span class="go">›</span><small>${opp ? 'a jelenlegi ellenféllel szemben · ' : ''}koppints a részletes számokért</small></button>`;
       if (bt && !G.transit) h += `<h4 class="sec">${bt.kind === 'occ' ? 'Elfoglalás folyik' : 'Csata folyik'}</h4>` + (bt.kind === 'occ' ? battleHtml(bt) : `<div class="urow" data-bt="${bt.id}">⚔️ <b>Csata állása</b><span class="go">›</span></div>`);
-      if (own && usplit && G.army && usplit.army === G.army.id) {
-        const a = G.army, tot = a.gy + a.ag + a.lo, picked = usplit.gy + usplit.ag + usplit.lo;
-        h += `<h4 class="sec">Szétválasztás</h4>` + TY.filter(k => a[k]).map(k => { const hp = hpOf(o, [k]);
-          return `<div class="spr"><div class="sph">${icoSvg(k, col, 26)}<b>${UN[k].name} ×${a[k]}</b><small>❤️ ${hp.pct}%</small></div>${hpBar(hp.pct)}<div class="spsl"><input type="range" min="0" max="${a[k]}" step="1" value="${usplit[k]}" data-spk="${k}" aria-label="Leválasztandó ${UN[k].name}"><span>leválaszt: <b id="spo_${k}">${usplit[k]}</b> db</span></div></div>`; }).join('') +
-          `<div class="ub2"><button data-spgo="1" ${picked > 0 ? '' : 'disabled'}>✔ OK – leválasztás</button><button class="ghost" data-spx="1">Mégse</button></div><small class="muted">Legalább egy egység a seregben marad. Az új egység ugyanitt jön létre, külön mozgatható.</small>`;
-      }
       if (G.enemy) h += '<p class="muted" style="margin:8px 0 0">Ellenséges egység: a csatában mindkét fél látja a másikét.</p>';
       return { title, html: h };
     }
@@ -790,21 +786,32 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const key = UKEY(upop); if (uPanelKey === key) return; uPanelKey = key;
       T.openPanel({ render: () => (V && upop ? unitPanel(upop) : null), onClose: () => { uPanelKey = null; upop = null; usplit = null; } });
     }
+    // ---- szétválasztás: külön ablak ----
+    function spPrev(a) { const mk = f => TY.filter(k => f(k) > 0).map(k => UN[k].em + ' ' + f(k) + ' ' + UN[k].name.toLowerCase()).join(' · ') || '–';
+      return `<div class="spbox"><small>Leválik (új egység)</small><b>${mk(k => usplit[k])}</b></div><div class="spbox"><small>Itt marad</small><b>${mk(k => a[k] - usplit[k])}</b></div>`; }
+    function ovSplit(o) {
+      const a = V.armies.find(x => x.id === o.army); if (!a || !usplit || usplit.army !== a.id) return ['', ''];
+      const u = V.units.find(x => x.county === a.county && x.owner === a.owner), col = myColor(), one = u ? subOf(u, a) : a, picked = TY.reduce((q, k) => q + usplit[k], 0);
+      return ['Sereg szétválasztása – ' + cname(a.county), `<p class="muted" style="margin:8px 0">Húzd a csúszkát: mennyit választasz le a seregből. A leválasztott egységek új, külön mozgatható egységet alkotnak ugyanebben a megyében. A seregben legalább 1 egység marad. Nem kerül akcióba.</p>
+        ${TY.filter(k => a[k] > 0).map(k => { const hp = hpOf(one, [k]);
+          return `<div class="spr"><div class="sph">${icoSvg(k, col, 30)}<b>${UN[k].name} ×${a[k]}</b><small>❤️ ${hp.pct}%</small></div>${hpBar(hp.pct)}<div class="spsl"><input type="range" min="0" max="${a[k]}" step="1" value="${usplit[k]}" data-spk="${k}" aria-label="Leválasztandó ${UN[k].name}"><span>leválaszt: <b id="spo_${k}">${usplit[k]}</b> db</span></div></div>`; }).join('')}
+        <div id="sp_prev" class="spprev">${spPrev(a)}</div>
+        <div class="ov-go"><div class="ub2" style="display:flex;gap:8px"><button data-spgo="1" style="flex:2" ${picked > 0 ? '' : 'disabled'}>✔ OK – leválasztás</button><button class="ghost" data-spx="1" style="flex:1">Mégse</button></div></div>`];
+    }
     // ---- részletes háborús statisztika (felugró ablak) ----
     function ovUStat(o) {
       const G = grpObj(o.r); if (!G) return ['', ''];
       const u = G.o, opp = oppOf(G), e = effAll(u), oe = opp ? effAll(opp) : null, ref = oe && oe.gy + oe.ag + oe.lo > 0 ? oe : { gy: 1, ag: 1, lo: 1 };
       const pw = (k, att) => { const x = { gy: 0, ag: 0, lo: 0 }; x[k] = e[k]; return Math.round(powOf(x, ref, att)); };
-      const maxP = Math.max(1, ...TY.map(k => Math.max(pw(k, true), pw(k, false))));
-      const rows = TY.filter(k => u[k] > 0).map(k => { const hp = hpOf(u, [k]);
-        return `<tr><td>${UN[k].em} <b>${UN[k].name}</b></td><td>${u[k]}</td><td>${hp.pct}%</td><td>${UN[k].att}</td><td>${UN[k].def}</td><td>${fN(UN[k].mov)}</td><td><b>${pw(k, true)}</b></td><td><b>${pw(k, false)}</b></td></tr>`; }).join('');
-      const bars = TY.filter(k => u[k] > 0).map(k => `<div class="sbar"><span>${UN[k].em} ${UN[k].name}</span><div><i class="a" style="width:${pw(k, true) / maxP * 68}%"></i><b>⚔️ ${pw(k, true)}</b></div><div><i class="d" style="width:${pw(k, false) / maxP * 68}%"></i><b>🛡️ ${pw(k, false)}</b></div></div>`).join('');
-      const v = vitals(u, opp);
-      return ['Háborús statisztika', `<div class="ucomp ${G.enemy ? 'red' : ''}">${TY.filter(k => u[k] > 0).map(k => `<span>${icoSvg(k, G.enemy ? '#d90429' : T.colorOf(G.owner), 28)}<b>×${u[k]}</b></span>`).join('')}</div>
-        <p class="muted" style="margin:4px 0">${opp ? 'A jelenlegi ellenfél összetételével számolva.' : 'Nincs ellenfél: kiegyensúlyozott ellenséges összetétellel számolva.'}</p>
-        <div style="overflow:auto"><table class="shop ustab"><tr><th>Fajta</th><th>db</th><th>Életerő</th><th>Tám. / db</th><th>Véd. / db</th><th>Mozg.</th><th>Támadás most</th><th>Védekezés most</th></tr>${rows}<tr class="tot"><td><b>Összesen</b></td><td>${u.gy + u.ag + u.lo}</td><td>${v.h.pct}%</td><td></td><td></td><td>${spdOf(u)}</td><td><b>${v.att}</b></td><td><b>${v.def}</b></td></tr></table></div>
-        <h4 class="sec">Fajtánkénti hozzájárulás</h4>${bars}
-        <h4 class="sec">Hogyan számolódik?</h4><ul><li>Alap: támadás / védekezés egységenként (puskás 10 / 20, ágyús 30 / 20, lovas 20 / 10).</li><li>A sérült egység kevesebbet ér: minden elvesztett 100 életpont egy egység kiesése.</li><li>Kő-papír-olló: lovas &gt; ágyús &gt; puskás &gt; lovas, az ellenfél összetételétől függően legfeljebb ±30%.</li><li>A terep a csatát nem befolyásolja, csak a mozgást.</li></ul>`];
+      const maxP = Math.max(1, ...TY.map(k => Math.max(pw(k, true), pw(k, false)))), v = vitals(u, opp), col = G.enemy ? '#d90429' : T.colorOf(G.owner);
+      const cards = TY.filter(k => u[k] > 0).map(k => { const hp = hpOf(u, [k]);
+        return `<div class="sc"><div class="sch">${icoSvg(k, col, 34)}<div><b>${UN[k].name} ×${u[k]}</b><small>❤️ életerő ${hp.pct}%</small></div></div>${hpBar(hp.pct)}
+          <div class="scg"><div><small>Alapérték egy egységre</small><span>⚔️ ${UN[k].att} · 🛡️ ${UN[k].def} · 🏃 ${fN(UN[k].mov)}</span></div></div>
+          <div class="scb"><span>⚔️ Támadóerő most</span><div><i class="a" style="width:${Math.max(3, pw(k, true) / maxP * 100)}%"></i></div><b>${pw(k, true)}</b></div>
+          <div class="scb"><span>🛡️ Védőerő most</span><div><i class="d" style="width:${Math.max(3, pw(k, false) / maxP * 100)}%"></i></div><b>${pw(k, false)}</b></div></div>`; }).join('');
+      return ['Haderő részletei', `<div class="scsum"><div><small>⚔️ Támadóerő összesen</small><b>${v.att}</b></div><div><small>🛡️ Védőerő összesen</small><b>${v.def}</b></div><div><small>❤️ Életerő</small><b>${v.h.pct}%</b></div></div>
+        <p class="muted" style="margin:4px 0 10px">${opp ? 'A jelenlegi ellenfél összetételével számolva.' : 'Nincs ellenfél: átlagos ellenséges összetétellel számolva.'}</p>${cards}
+        <h4 class="sec">Hogyan működik?</h4><ul><li><b>Alapérték:</b> egy egység támadó- és védőereje (puskás 10 / 20, ágyús 30 / 20, lovas 20 / 10).</li><li><b>Sérülés:</b> a sebesült egység kevesebbet ér; minden elvesztett 100 életpont egy egység kiesésével ér fel.</li><li><b>Az ellenfél számít:</b> a lovas az ágyúst, az ágyús a puskást, a puskás a lovast veri (legfeljebb ±30%).</li><li><b>Terep:</b> a csatát nem befolyásolja, csak a mozgást.</li></ul>`];
     }
     // ---- fölső sáv: készletek ----
     function paintBars() {
@@ -997,7 +1004,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const box = el('ov'); if (!box) return;
       if (!ov || !V) { box.hidden = true; box.innerHTML = ''; return; }
       let title = '', body = '';
-      if (ov.t === 'item') { const r = ovItem(ov.cid, ov.key); title = r[0]; body = r[1]; } else if (ov.t === 'ustat') { const r = ovUStat(ov); title = r[0]; body = r[1]; }
+      if (ov.t === 'item') { const r = ovItem(ov.cid, ov.key); title = r[0]; body = r[1]; } else if (ov.t === 'ustat') { const r = ovUStat(ov); title = r[0]; body = r[1]; } else if (ov.t === 'split') { if (box.querySelector('input[type=range]:active, input[type=range]:focus') && !box.hidden) return; const r = ovSplit(ov); title = r[0]; body = r[1]; }
       if (!body) { ov = null; box.hidden = true; return; }
       const st = box.querySelector('.ov-in'), sc = st ? box.scrollTop : 0; box.hidden = false;
       box.innerHTML = `<div class="ov-in"><div class="ov-h"><button class="back ghost" id="ov_b">←</button><b>${esc(title)}</b></div>${body}</div>`; box.scrollTop = sc;
@@ -1093,13 +1100,15 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     function moveConfirm() {
       const ms = moveSel, to = ms.to, ts = terrStatus(to), sp = spdOf(ms), cost = (V.mcost || {})[to] || 1, per = Math.ceil(cost / sp), owner = (V.counties.find(x => x.id === to) || {}).owner;
       const roads = new Set((V.roads || []).filter(r => r.owner === V.me).map(r => r.county)), inst = !ms.atk && ts.k === 'own' && roads.has(ms.from) && roads.has(to), acts = roads.has(ms.from) && roads.has(to) ? 0 : 1;
+      const ri0 = retreatInfo(ms.from), nmv = ms.gy + ms.ag + ms.lo, rloss = ri0 && nmv >= 2 ? Math.ceil(nmv * 0.25) : 0;
       let note;
       if (ms.atk) note = ts.k === 'free' ? `Gazdátlan terület: elfoglalás indul, az esély körönként ≈ ${Math.round(occP(effAll({ gy: ms.gy, ag: ms.ag, lo: ms.lo })) * 100)}%.` : ts.k === 'peace' ? `⚠️ Békés terület: a megérkezéskor automatikusan hadat üzensz neki (${esc(K.ROLE_INFO[owner].nev)}), és a harc azonnal kezdődik.` : 'Ellenséges terület: megérkezéskor csata kezdődik az ott lévő egységekkel.';
+      else if (ri0) note = rloss ? `⚠️ Visszavonulás a csatából: az elvonuló ${nmv} egységből kb. <b>${rloss}</b> elvész menekülés közben, a többi megérkezik.` : 'Visszavonulás a csatából: az egység épségben elmenekül.';
       else note = ts.k === 'own' ? 'Saját terület.' : ts.k === 'free' ? 'Gazdátlan terület: szabadon áthaladhatsz, az egység nem foglalja el. Az elfoglalást ott, az egység panelén indíthatod (🏴).' : ts.k === 'ally' ? 'Társ területe: ott állomásoztok.' : 'Békés terület: az egység ott állomásozik, nem foglalja el.';
-      el('pickbar').innerHTML = `<div class="card newround mvc ${ms.atk ? 'atkc' : ''}"><b>${ms.atk ? '⚔️ Támadás' : '➜ Mozgás'}: ${esc(sumTxt(ms))}</b> ➜ <b>${esc(cname(to))}</b><small>📍 ${esc(ts.t)} · 🚧 ${cost} mozgáspont · 🏃 ${fN(sp)} / periódus ⇒ ${inst ? '<b>azonnal</b>' : '<b>' + periodTxt(per) + '</b>'} · ${acts ? '1 akció' : 'ingyenes (saját út)'}</small><small>${note}</small><div class="ub2"><button id="mv_ok" class="${ms.atk ? 'redb' : ''}">OK</button><button id="mv_x" class="ghost">Mégse</button></div></div>`;
+      el('pickbar').innerHTML = `<div class="card newround mvc ${ms.atk ? 'atkc' : ''}"><b>${ms.atk ? '⚔️ Támadás' : '➜ Mozgás'}: ${esc(sumTxt(ms))}</b> ➜ <b>${esc(cname(to))}</b><small>📍 ${esc(ts.t)}</small><small>🚧 A megye átkelési ára <b>${cost} pont</b> (népesség × terep) · 🏃 a csoport szakaszonként <b>${fN(sp)} pontot</b> halad ⇒ ${inst ? '<b>azonnal</b>' : '<b>' + periodTxt(per) + '</b>'} · ${acts ? '1 akció' : 'ingyenes (saját út)'}. Egy kör 5 szakasz.</small><small>${note}</small><div class="ub2"><button id="mv_ok" class="${ms.atk ? 'redb' : ''}">OK</button><button id="mv_x" class="ghost">Mégse</button></div></div>`;
       el('mv_x').onclick = closeMove;
       el('mv_ok').onclick = () => { const m0 = moveSel; if (!m0 || m0.to == null) return; closeMove();
-        const after = d => toast(d && d.instant ? 'Az egység megérkezett.' : (m0.atk ? 'A támadás elindult' : 'Az egység elindult') + ' – ' + periodTxt(d && d.periods || 1) + ' múlva ér oda. Megérkezéskor értesítést kapsz.');
+        const after = d => toast(d && d.lost ? 'Visszavonulás: ' + d.lost + ' egység elveszett menekülés közben.' : d && d.instant ? 'Az egység megérkezett.' : (m0.atk ? 'A támadás elindult' : 'Az egység elindult') + ' – ' + periodTxt(d && d.periods || 1) + ' múlva ér oda. Megérkezéskor értesítést kapsz.');
         if (m0.army) call('move_army', { p_game: id, p_army: m0.army, p_to: m0.to, p_attack: m0.atk }, after); else call('move_units', { p_game: id, p_from: m0.from, p_to: m0.to, p_gy: m0.gy || 0, p_ag: m0.ag || 0, p_lo: m0.lo || 0, p_attack: m0.atk }, after); };
     }
     function pickMoveTarget(c) {
@@ -1128,7 +1137,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       if (a === 'move' || a === 'atk') { startMove({ from: G.cid, gy: o.gy, ag: o.ag, lo: o.lo, army: G.army ? G.army.id : null, key: UKEY(upop) }, a === 'atk'); return; }
       if (a === 'occupy') { call('occupy', { p_game: id, p_county: G.cid }, () => toast('Megkezdődött az elfoglalás. Az esélyt a panelen látod.')); return; }
       if (a === 'merge') { startMerge(G.cid, UKEY(upop)); return; }
-      if (a === 'split' && G.army) { usplit = usplit && usplit.army === G.army.id ? null : { army: G.army.id, gy: 0, ag: 0, lo: 0 }; T.refresh(); if (usplit && T.full) setTimeout(() => T.full(), 30); }
+      if (a === 'split' && G.army) { usplit = { army: G.army.id, gy: 0, ag: 0, lo: 0 }; openOv({ t: 'split', army: G.army.id }); }
     }
     function startPick(key) {
       pickMode = key; upop = null; if (tab || hist > 0 || ov) closeAll(); T && T.select && T.select(null); paintUpop();
@@ -1164,8 +1173,8 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         else if (p[0] === 'ally') r = { kind: 'ally', cid: Number(p[1]), owner: p[2] }; else r = { kind: p[0], cid: Number(p[1]), owner: V.me, idx: 0 };
         T.select(null); upop = r; usplit = null; paintUpop(); return; }
       const spg = t.closest('[data-spgo]'); if (spg) { const sp0 = usplit; if (!sp0) return; usplit = null;
-        call('split_army', { p_game: id, p_army: sp0.army, p_gy: sp0.gy, p_ag: sp0.ag, p_lo: sp0.lo }, d => { toast('Szétválasztva.'); if (d && d.army) upop = { kind: 'army', id: Number(d.army), cid: d.county, owner: V.me }; else { const k = TY.find(x => d && d[x] > 0); upop = k ? { kind: k, cid: d.county, owner: V.me, idx: 0 } : null; } }); return; }
-      if (t.closest('[data-spx]')) { usplit = null; T.refresh(); return; }
+        call('split_army', { p_game: id, p_army: sp0.army, p_gy: sp0.gy, p_ag: sp0.ag, p_lo: sp0.lo }, d => { toast('Szétválasztva.'); if (ov) history.back(); if (d && d.army) upop = { kind: 'army', id: Number(d.army), cid: d.county, owner: V.me }; else { const k = TY.find(x => d && d[x] > 0); upop = k ? { kind: k, cid: d.county, owner: V.me, idx: 0 } : null; } }); return; }
+      if (t.closest('[data-spx]')) { usplit = null; if (ov) history.back(); return; }
       const nrb = t.closest('[data-nr]'); if (nrb) { newsR = Math.max(1, Math.min(Math.max(1, V.game.round_no), (newsR == null ? V.game.round_no : newsR) + Number(nrb.dataset.nr))); paintSheet(); return; }
       const btr = t.closest('[data-bt]'); if (btr) { const b = V.battles.find(x => x.id === Number(btr.dataset.bt)); if (b) { T.select(null); upop = { kind: 'battle', cid: b.county, id: b.id }; paintUpop(); } return; }
       const sm = t.closest('[data-sendmsg]'); if (sm) { const v = (el('msgt') || {}).value || ''; if (!v.trim()) return; const rl = sm.dataset.sendmsg; call('send_message', { p_game: id, p_target: rl, p_text: v.trim() }, () => { mdraft = ''; fetchChat(rl, true); }); return; }
@@ -1200,9 +1209,9 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       else if (b.id === 'admfinish') { if (confirm('Biztosan lezárod a játékot? Ezt nem lehet visszavonni.')) call('admin_finish_game', { p_game: id }, () => toast('A játék lezárva.')); }
       else if (b.id === 'artgo') { const v = draft.trim(); if (v) call('publish_article', { p_game: id, p_body: v }, () => { draft = ''; toast('A cikk megjelent a hírlapban.'); }); }
     });
-    el('pv').addEventListener('input', e => { const r = e.target.closest && e.target.closest('[data-spk]'); if (!r || !usplit) return; const k = r.dataset.spk, G = upop && grpObj(upop); if (!G || !G.army) return;
-      const tot = G.army.gy + G.army.ag + G.army.lo, other = TY.reduce((q, x) => q + (x === k ? 0 : usplit[x]), 0); let v = Number(r.value) || 0; v = Math.max(0, Math.min(v, tot - 1 - other)); r.value = v; usplit[k] = v;
-      const o = document.getElementById('spo_' + k); if (o) o.textContent = v; const go = el('gamemap').querySelector('[data-spgo]'); if (go) go.disabled = TY.reduce((q, x) => q + usplit[x], 0) < 1; });
+    el('pv').addEventListener('input', e => { const r = e.target.closest && e.target.closest('[data-spk]'); if (!r || !usplit) return; const k = r.dataset.spk, a = V.armies.find(x => x.id === usplit.army); if (!a) return;
+      const tot = a.gy + a.ag + a.lo, other = TY.reduce((q, x) => q + (x === k ? 0 : usplit[x]), 0); let v = Number(r.value) || 0; v = Math.max(0, Math.min(v, tot - 1 - other)); r.value = v; usplit[k] = v;
+      const o = document.getElementById('spo_' + k); if (o) o.textContent = v; const pv = document.getElementById('sp_prev'); if (pv) pv.innerHTML = spPrev(a); const go = document.querySelector('[data-spgo]'); if (go) go.disabled = TY.reduce((q, x) => q + usplit[x], 0) < 1; });
     (() => { let x0 = null, y0 = 0; const sh = el('sheet'); sh.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
       sh.addEventListener('touchend', e => { if (x0 == null || tab !== 'news' || !e.target.closest || !e.target.closest('.npg')) { x0 = null; return; } const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
         if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) { const cur = Math.max(1, V.game.round_no); newsR = Math.max(1, Math.min(cur, (newsR == null ? cur : newsR) + (dx < 0 ? 1 : -1))); paintSheet(); } }, { passive: true }); })();
