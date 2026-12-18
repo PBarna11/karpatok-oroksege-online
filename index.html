@@ -360,9 +360,8 @@
   const SETFIELDS = [
     ['actions', 'Akciók száma körönként', 6, 1, 50, 'Ennyi tevékenységet (termelés, adóváltás, állami vásárlás, később építés és mozgatás) végezhet egy játékos egy körben. A fel nem használt akció elvész.'],
     ['start_money', 'Kezdő pénz (PB)', 500, 0, 1000000, 'Ennyi PB-vel indul minden játékos.'],
-    ['start_workers', 'Kezdő munkaerő (fő)', 30, 0, 10000, 'Ennyi munkással indul minden játékos. A munkaerőt az építéshez és az egységekhez használjuk majd.'],
+    ['start_workers', 'Kezdő munkaerő (fő)', 12, 0, 10000, 'Ennyi munkással indul minden játékos. A munkaerőt az építéshez és az egységekhez használjuk majd.'],
     ['start_res', 'Kezdő nyersanyag (mindegyikből, db)', 0, 0, 10000, 'Ennyi búzával, fával, vasérccel, szénnel és téglával indul mindenki.'],
-    ['worker_price', 'Egy munkás ára az állami boltban (PB)', 20, 1, 10000, 'Ennyi PB-ért vehet egy munkást a játékos az állami boltban.', false, true],
     ['prod_mult', 'Termelés mérete: dobás × ennyi', 5, 1, 100, 'Egy termelésnél a kockadobás értékét ezzel szorozzuk. Pl. 5 esetén egy hatoldalú kocka 5–30 nyersanyagot ad.', false, true],
     ['prod_sides', 'A termelő kocka oldalainak száma', 6, 2, 20, 'Hány oldalú kockával dobnak termeléskor. Minél több az oldal, annál nagyobb a szórás.', false, true],
     ['income_mult', 'Pénzbevétel (% az alapszabályhoz képest)', 100, 0, 1000, 'Minden megye PB-bevételét ennyi százalékon számoljuk. 100 = az alapszabály, 150 = másfélszer annyi PB jön be minden körben, 50 = fele annyi.', true, true],
@@ -541,7 +540,6 @@
   const RESL = ['buza', 'fa', 'vas', 'szen', 'tegla'];
   const RESN = { buza: 'Búza', fa: 'Fa', vas: 'Vasérc', szen: 'Szén', tegla: 'Tégla' };
   const TAXN = { low: ['Alacsony', '×0,7 bevétel · 1% lázadás'], normal: ['Normál', '×1,0 bevétel · 4% lázadás'], high: ['Magas', '×1,35 bevétel · 10% lázadás'] };
-  const tierPrice = i => i < 10 ? 12 : i < 20 ? 18 : i < 30 ? 27 : 40;
   const fmt = n => Math.floor(Number(n)).toLocaleString('hu-HU');
   function dur(ms) {
     if (ms <= 0) return 'most jár le';
@@ -889,7 +887,9 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     // ---- előugró lapok (fülek) ----
     const TABN = { adm: '⚙️ Admin: beállítások', rank: '🏆 Ranglista', prod: '🎲 Termelés', trade: '⚖️ Kereskedelem', build: '⚒️ Építés', news: '📰 Napló', note: '🔔 Értesítések' };
     function subtabs(key, list) { return `<div class="stabs">${list.map(s => `<button data-sub="${key}:${s[0]}" class="${sub[key] === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>`; }
-    const costOf = (used, q) => { let c = 0; for (let i = used; i < used + q; i++) c += tierPrice(i); return c; };
+    const SHOPD = { buza: [7, 11, 16, 23], fa: [8, 12, 18, 26], vas: [16, 24, 36, 53], szen: [10, 15, 23, 33], tegla: [10, 15, 23, 33] };
+      const tierPrice = (r, i) => ((V && V.costs && V.costs.shop) || SHOPD)[r][Math.min(3, Math.floor(i / 10))];
+    const costOf = (r, used, q) => { let c = 0; for (let i = used; i < used + q; i++) c += tierPrice(r, i); return c; };
     const REL = { war: ['Háború', '#d90429'], peace: ['Béke', '#2f6fe0'], ally: ['Társ', '#16a34a'], none: ['Semleges', '#8a8f98'] };
     const relOf = role => { const s = (V.diplo.find(d => d.other === role) || {}).status; return s && s !== 'none' ? s : 'peace'; };
     const humanR = r => r && r.role !== V.me && V.me && (r.user_id || r.is_bot);
@@ -956,14 +956,14 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     }
     function tabTrade() {
       const m = mr(); if (!m) return '<p class="muted">Nincs tisztséged.</p>';
-      const st = sub.trade, run = V.game.status === 'running' && V.game.round_no > 0, used = m.quota || {}, price = V.game.settings.worker_price;
+      const st = sub.trade, run = V.game.status === 'running' && V.game.round_no > 0, used = m.quota || {};
       let h = subtabs('trade', [['state', '🏛️ Állami bolt'], ['person', '🤝 Személyközi'], ['market', '📦 Közös piac']]);
       if (st === 'state') {
-        h += `<p style="margin:0 0 6px"><b>Állami bolt</b> ${ii('Pénzért vásárolhatsz nyersanyagot. Nyersanyagonként körönként legfeljebb 40 db vehető, lépcsős áron (10 db 12, 10 db 18, 10 db 27, 10 db 40 PB). A vásárlás akcióba kerül: a körben ebből a nyersanyagból vett mennyiség minden megkezdett 10 darabja 1 akció. Az ár minden kör elején visszaáll.')}</p>
+        h += `<p style="margin:0 0 6px"><b>Állami bolt</b> ${ii('Pénzért vásárolhatsz nyersanyagot. Minél ritkább és keresettebb, annál drágább (a vas a legdrágább). Egy nyersanyagból körönként legfeljebb 40 db vehető: az első 10 darab alapáron, a következő 10 másfélszeres, aztán kétszeres-, végül háromszoros áron. Minden megkezdett 10 darab 1 akcióba kerül. Az ár minden kör elején visszaáll. Tipp: a saját termelés olcsóbb!')}</p>
           <table class="shop">${RESL.map(r => { const u = used[r] || 0, left = 40 - u;
-            const b = q => { const need = Math.ceil((u + q) / 10) - Math.ceil(u / 10), dis = !run || left < q || m.actions_left < need; return `<button data-buy="${r}" data-n="${q}" ${dis ? 'disabled' : ''}>+${q}<small> ${fmt(costOf(u, Math.min(q, left)))} PB${need ? ' · 1 akció' : ''}</small></button>`; };
-            return `<tr><td>${RESI[r]} <b>${RESN[r]}</b></td><td class="muted">${left > 0 ? tierPrice(u) + ' PB/db' : 'elfogyott'} · még ${left} db</td><td style="text-align:right">${b(5)} ${b(10)}</td></tr>`; }).join('')}
-            <tr><td>👷 <b>Munkaerő</b></td><td class="muted">${price} PB/fő ${ii('A munkás vétele nem kerül akcióba.')}</td><td style="text-align:right"><button data-worker="1" ${run ? '' : 'disabled'}>+1</button> <button data-worker="10" ${run ? '' : 'disabled'}>+10</button></td></tr></table>`;
+            const b = q => { const need = Math.ceil((u + q) / 10) - Math.ceil(u / 10), dis = !run || left < q || m.actions_left < need; return `<button data-buy="${r}" data-n="${q}" ${dis ? 'disabled' : ''}>+${q}<small> ${fmt(costOf(r, u, Math.min(q, left)))} PB${need ? ' · 1 akció' : ''}</small></button>`; };
+            return `<tr><td>${RESI[r]} <b>${RESN[r]}</b></td><td class="muted">${left > 0 ? tierPrice(r, u) + ' PB/db' : 'elfogyott'} · még ${left} db</td><td style="text-align:right">${b(5)} ${b(10)}</td></tr>`; }).join('')}
+            <tr><td>👷 <b>Munkaerő</b></td><td class="muted" colspan="2" style="white-space:normal">Magától jön: kör végén megyénként +1 fő ${ii('Minden saját (nem lázadó) megye után a kör végén +1 munkás jön. Az építéshez és a toborzáshoz kell, ezért érdemes sok megyét tartani.')}</td></tr></table>`;
       } else h += `<div class="placeholder">${st === 'person' ? '🤝 Személyes ajánlat' : '📦 Közös piac'} – hamarosan ${ii(st === 'person' ? 'Ajánlat egy kijelölt játékosnak, lejárati idővel.' : 'Bárki által feladott nyílt ajánlatok, az áru a feladáskor zárolódik.')} ${ii('Mindkét fajta kereskedelem után 5% illeték megy az államnak.')}</div>`;
       return h;
     }
