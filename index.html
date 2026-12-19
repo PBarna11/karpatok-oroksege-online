@@ -887,7 +887,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     // ---- előugró lapok (fülek) ----
     const TABN = { adm: '⚙️ Admin: beállítások', rank: '🏆 Ranglista', prod: '🎲 Termelés', trade: '⚖️ Kereskedelem', build: '⚒️ Építés', news: '📰 Napló', note: '🔔 Értesítések' };
     function subtabs(key, list) { return `<div class="stabs">${list.map(s => `<button data-sub="${key}:${s[0]}" class="${sub[key] === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>`; }
-    const SHOPD = { buza: [18, 27, 41, 60], fa: [21, 32, 47, 69], vas: [42, 63, 95, 139], szen: [26, 39, 59, 86], tegla: [26, 39, 59, 86] };
+    const SHOPD = { buza: [15, 23, 34, 50], fa: [17, 26, 38, 56], vas: [34, 51, 77, 112], szen: [21, 32, 47, 69], tegla: [21, 32, 47, 69] };
       const bankL = () => (V && V.bank_lvl) || 0, buyQ = {};
     const tierPrice = (r, i) => Math.round(((V && V.costs && V.costs.shop) || SHOPD)[r][Math.min(3, Math.floor(i / 10))] * (1 - 0.1 * bankL()));
     const costOf = (r, used, q) => { let c = 0; for (let i = used; i < used + q; i++) c += tierPrice(r, i); return c; };
@@ -957,7 +957,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     }
     function tabTrade() {
       const m = mr(); if (!m) return '<p class="muted">Nincs tisztséged.</p>';
-      const st = sub.trade, run = V.game.status === 'running' && V.game.round_no > 0, used = m.quota || {}, price = V.game.settings.worker_price || 120, wpool = V.wpool || 0;
+      const st = sub.trade, run = V.game.status === 'running' && V.game.round_no > 0, used = m.quota || {}, price = V.game.settings.worker_price || 80, wpool = V.wpool || 0;
       let h = subtabs('trade', [['state', '🏛️ Állami bolt'], ['person', '🤝 Személyközi'], ['market', '📦 Közös piac']]);
       if (st === 'state') {
         h += `<p style="margin:0 0 6px"><b>Állami készlet</b> ${ii('Az állami (gazdátlan) megyékből körönként megyénként 2 db nyersanyag folyik be az államhoz. Ennyi vehető összesen minden játékosnak együtt, így a készlet a játék során egyre fogy, ahogy a megyék gazdát kapnak. Te döntöd el, mennyit veszel; minden vásárlás 1 akcióba kerül, akárhány darabot veszel egyszerre, ezért érdemes egyszerre többet venni. Az ár a körben általad vett mennyiséggel nő (10 db után drágább), a bank csökkenti. Ha valaki egy nyersanyag készletének több mint felét felvásárolja, az megjelenik a hírekben.')}</p>
