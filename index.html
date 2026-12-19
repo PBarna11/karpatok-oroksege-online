@@ -581,7 +581,7 @@
       try {
         const { data, error } = await sb.rpc('game_view', { p_game: id });
         if (error) return toast(error.message, true);
-        V = data; V.armies = V.armies || []; V.roads = V.roads || []; V.units.forEach(u => { ['mv_gy', 'mv_ag', 'mv_lo', 'lo', 'dmg_gy', 'dmg_ag', 'dmg_lo'].forEach(k => { u[k] = u[k] || 0; }); }); V.armies.forEach(a => { a.lo = a.lo || 0; }); V.battles = V.battles || []; V.transit = V.transit || []; V.terr = V.terr || {}; V.recruited = V.recruited || []; V.costs = V.costs || {}; V.diplo = V.diplo || []; V.proposals = V.proposals || []; V.notes = V.notes || []; V.moves = V.moves || []; V._t = Date.now(); checkNew(); paint();
+        V = data; V.armies = V.armies || []; V.roads = V.roads || []; V.units.forEach(u => { ['mv_gy', 'mv_ag', 'mv_lo', 'lo', 'dmg_gy', 'dmg_ag', 'dmg_lo'].forEach(k => { u[k] = u[k] || 0; }); }); V.armies.forEach(a => { a.lo = a.lo || 0; }); V.battles = V.battles || []; V.transit = V.transit || []; V.terr = V.terr || {}; V.recruited = V.recruited || []; V.costs = V.costs || {}; if (V.cmul) { const sc = (c, f) => { c = Object.assign({}, c); if (c.pb) c.pb = Math.round(c.pb * f); return c; }; ['varos', 'kaszarnya', 'korhaz', 'bank', 'apatsag', 'ut'].forEach(k => { if (V.costs[k]) V.costs[k] = V.costs[k].map(c => sc(c, V.cmul.b)); }); ['gy', 'ag', 'lo'].forEach(k => { if (V.costs[k]) V.costs[k] = sc(V.costs[k], V.cmul.u); }); } V.diplo = V.diplo || []; V.proposals = V.proposals || []; V.notes = V.notes || []; V.moves = V.moves || []; V._t = Date.now(); checkNew(); paint();
       } finally { loading = false; }
     }
     // ---- értesítés új körről ----
@@ -1013,7 +1013,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const x = ctxOf(cid); if (!x.m) return '';
       const sl = slotsOf(cid);
       return (kind === 'u' ? `<div class="muted" style="margin:0 0 6px">Toborzás: <b>${esc(cname(cid))}</b> ${ii('Egy kaszárnya körönként egy egységet tud felállítani. Az egység árát ki kell fizetned. Koppints egy sorra a részletekért és a toborzáshoz.')}</div>` :
-        `<div class="muted" style="margin:0 0 6px">Építési hely: <b>${sl.used}/${sl.cap}</b> ${ii('Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de a szintes épületek (📈) fejleszthetők. Koppints egy sorra a részletekért és az építéshez.')}</div>`) + (kind === 'u' ? KU : KB).map(k => itemRow(cid, k)).join('');
+        `<div class="muted" style="margin:0 0 6px">Építési hely: <b>${sl.used}/${sl.cap}</b> ${ii('Az épületek és egységek PB-ára minden már meglévő épülettel / egységgel kb. 5%-kal nő, ezért a nagy birodalom többe kerül. Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de a szintes épületek (📈) fejleszthetők. Koppints egy sorra a részletekért és az építéshez.')}</div>`) + (kind === 'u' ? KU : KB).map(k => itemRow(cid, k)).join('');
     }
     const catIcons = (key, cur) => `<div class="stabs"><button data-sub="${key}:b" class="${cur === 'b' ? 'on' : ''}">🏗️ Építés</button><button data-sub="${key}:u" class="${cur === 'u' ? 'on' : ''}">🪖 Toborzás</button></div>`;
     // ---- teljes képernyős ablak: épület / egység / egység-infó ----
