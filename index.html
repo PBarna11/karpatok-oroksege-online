@@ -95,7 +95,7 @@
   .rchip.big{flex-direction:row;gap:4px;border-color:var(--accent)}
   .rchip.on{outline:2px solid var(--accent)}
   .rchip .ri{font-size:1.3rem}.rchip b{font-size:1.05rem}.rchip.big b{font-size:1.5rem}.rchip small{font-size:.68rem;color:var(--muted)}
-  .pop{font-size:.74rem;line-height:1.3;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;padding:4px 10px;max-height:84px;overflow:auto;box-shadow:0 6px 10px #0004}
+  .pop{font-size:.88rem;line-height:1.35;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;padding:4px 10px;max-height:62vh;overflow:auto;box-shadow:0 6px 10px #0004}
   .ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:4px 8px;margin:4px 0;font-size:.8rem;line-height:1.2}.ctl .ca{justify-self:end;text-align:center}.ctl .dots i{width:9px;height:9px;border-width:1.5px}.ctl .dots{gap:3px}
   .ctl .cl{line-height:1.3}.ctl .ca{text-align:center}.ctl button{padding:7px 12px;font-size:.88rem}
   .dots{display:flex;gap:4px;justify-content:center;margin-bottom:2px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);display:block}.dots i.on{background:var(--accent)}
@@ -104,6 +104,9 @@
   .tabs5 button span{font-size:1.5rem}.tabs5 button small{font-size:.66rem;margin-top:2px}.tabs5 button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
   #hdr{position:sticky;top:0;z-index:45;background:var(--bg);padding:3px 0 5px;box-shadow:0 8px 10px -6px #0007;border-bottom:3px solid var(--accent)}
   #hdr .resbar{background:var(--card);box-shadow:0 1px 4px #0003;margin:0}
+
+  .popt{width:100%;border-collapse:collapse}.popt td,.popt th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.popt th{font-size:.72rem;color:var(--muted);font-weight:600}.popt .n{text-align:right;white-space:nowrap;font-weight:700}.popt .pos{color:var(--ok)}.popt .neg{color:var(--bad)}.popt tr.tot td{border-top:2px solid var(--ink);border-bottom:0;font-size:1rem}.popt .sm{font-size:.78rem;color:var(--muted);font-weight:400}.pophd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.pophd b{font-size:1.05rem}
+  .sk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.sk .sh{display:flex;align-items:center;gap:8px}.sk .sh b{font-size:1.05rem;flex:1}.sk .stock{font-size:1.15rem;font-weight:700;color:var(--accent)}.sk .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}.sk .bar i{display:block;height:100%;background:#2e9e4f}.sk .bar i.low{background:#d94b3d}.sk .bar i.mid{background:#e8a33a}.sk .pr{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;margin-bottom:6px}.sk .pr b{font-size:1.05rem}.sk .buy{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sk .buy input{width:78px;padding:6px}
   #respop{position:absolute;left:0;right:0;top:100%;z-index:46}
   .sheet{position:fixed;left:0;right:0;bottom:0;top:0;z-index:40;background:var(--bg);overflow:auto}
   .sheet[hidden],.diceov[hidden]{display:none}
@@ -872,15 +875,24 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     function paintPop() {
       const box = el('respop'), m = mr(); if (!pop || !m) { box.innerHTML = ''; return; }
       let h = '';
+      const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
       if (pop === 'money') {
-        const net = Number(m.income) - Number(m.upkeep);
-        h = `+${fmt(m.income)} adó · −${fmt((m.upk || {}).army ?? m.upkeep)} hadsereg · −${fmt((m.upk || {}).build || 0)} épületek · −${fmt((m.upk || {}).admin || 0)} közigazgatás ${ii('Minden épületnek van fenntartási költsége. A közigazgatás a 3. megye fölött egyre drágább: minél nagyobb a birodalmad, annál többe kerül kormányozni.')} · <b>nettó ${net >= 0 ? '+' : ''}${fmt(net)} PB/kör</b> ${ii('Adószint: ' + TAXN[m.tax][0].toLowerCase() + '. A felgyűlt bevétel legfeljebb 3 környi lehet (' + fmt(3 * m.income) + ' PB).')}<br>` +
-          (V.income_rows || []).map(r => `<span class="muted">${esc(r.county)}${r.rebel ? ' (lázad)' : ''}:</span> +${fmt(r.amount)}`).join(' · ');
+        const u = m.upk || { army: m.upkeep, build: 0, admin: 0 }, net = Number(m.income) - Number(m.upkeep);
+        const row = (t, v, tip, cls) => `<tr><td>${t}${tip ? ' ' + ii(tip) : ''}</td><td class="n ${cls || ''}">${v}</td></tr>`;
+        h = `<div class="pophd"><b>🪙 Pénz (PB)</b><span>most: <b>${fmt(m.money)}</b></span></div>
+          <table class="popt"><tr><th>Körönkénti számla</th><th style="text-align:right">PB / kör</th></tr>
+          ${row('📈 Adóbevétel', sg(m.income), 'Megyéid adója (népesség és épületek alapján), a jelenlegi adószinttel: ' + TAXN[m.tax][0].toLowerCase() + '.', 'pos')}
+          ${row('⚔️ Hadsereg fenntartása', sg(-u.army), 'Puskás 15, ágyús 30, lovas 20 PB / kör.', 'neg')}
+          ${row('🏛️ Épületek fenntartása', sg(-u.build), 'Minden épületnek van fenntartási költsége.', 'neg')}
+          ${row('🗺️ Közigazgatás', sg(-u.admin), 'A 3. megye fölött egyre drágább: minél nagyobb a birodalom, annál többe kerül kormányozni.', 'neg')}
+          <tr class="tot"><td><b>Nettó változás</b></td><td class="n ${net >= 0 ? 'pos' : 'neg'}">${sg(net)}</td></tr></table>
+          <details style="margin-top:6px"><summary>Adóbevétel megyénként</summary><table class="popt">${(V.income_rows || []).map(r => `<tr><td>${esc(r.county)}${r.rebel ? ' <span class="bad">(lázad)</span>' : ''}</td><td class="n pos">${sg(r.amount)}</td></tr>`).join('')}</table></details>`;
       } else {
-        const rows = V.ledger.filter(l => l.res === pop), by = {};
+        const rows = V.ledger.filter(l => l.res === pop), by = {}, nm = pop === 'workers' ? 'Munkaerő' : RESN[pop], cur = pop === 'workers' ? m.workers : m.res[pop];
         rows.forEach(l => { (by[l.round] = by[l.round] || []).push(l); });
-        h = Object.keys(by).sort((a, b) => b - a).map(r => `<div><b>${r}. kör:</b> ${by[r].map(l => `${l.delta > 0 ? '+' : ''}${l.delta} <span class="muted">${esc(l.note)}</span>`).join(' · ')}</div>`).join('') || '<span class="muted">Még nem érkezett ilyen bevétel.</span>';
-        h = `<b>${pop === 'workers' ? 'Munkaerő' : RESN[pop]} – előzmények</b><br>` + h;
+        h = `<div class="pophd"><b>${pop === 'workers' ? '👷' : RESI[pop]} ${nm}</b><span>most: <b>${fmt(cur)}</b> db</span></div>
+          <table class="popt"><tr><th>Kör</th><th>Mi történt</th><th style="text-align:right">Változás</th></tr>${Object.keys(by).sort((a, b) => b - a).map(r => { const tot = by[r].reduce((q, l) => q + l.delta, 0);
+            return `<tr><td><b>${r}.</b></td><td>${by[r].map(l => `<div>${esc(l.note)} <span class="sm">${l.delta > 0 ? '+' : '−'}${Math.abs(l.delta)}</span></div>`).join('')}</td><td class="n ${tot >= 0 ? 'pos' : 'neg'}">${sg(tot)}</td></tr>`; }).join('') || '<tr><td colspan="3" class="muted">Még nem érkezett ilyen bevétel.</td></tr>'}</table>`;
       }
       box.innerHTML = `<div class="pop">${h}</div>`;
     }
@@ -961,11 +973,15 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       let h = subtabs('trade', [['state', '🏛️ Állami bolt'], ['person', '🤝 Személyközi'], ['market', '📦 Közös piac']]);
       if (st === 'state') {
         h += `<p style="margin:0 0 6px"><b>Állami készlet</b> ${ii('Az állami (gazdátlan) megyékből körönként megyénként 2 db nyersanyag folyik be az államhoz. Ennyi vehető összesen minden játékosnak együtt, így a készlet a játék során egyre fogy, ahogy a megyék gazdát kapnak. Te döntöd el, mennyit veszel; minden vásárlás 1 akcióba kerül, akárhány darabot veszel egyszerre, ezért érdemes egyszerre többet venni. Az ár a körben általad vett mennyiséggel nő (10 db után drágább), a bank csökkenti. Ha valaki egy nyersanyag készletének több mint felét felvásárolja, az megjelenik a hírekben.')}</p>
-          <table class="shop">${RESL.map(r => { const sp = (V.sp || {})[r] || { tot: 0, left: 0, mine: 0 }, u = sp.mine, left = sp.left, need = 1;
-            const q = Math.max(1, Math.min(buyQ[r] || 5, Math.max(1, left))), dis = !run || left < 1 || m.actions_left < need;
+          ${RESL.map(r => { const sp = (V.sp || {})[r] || { tot: 0, left: 0, mine: 0 }, u = sp.mine, left = sp.left, need = 1;
+            const q = Math.max(1, Math.min(buyQ[r] || 5, Math.max(1, left))), dis = !run || left < 1 || m.actions_left < need, pct = sp.tot ? Math.round(left / sp.tot * 100) : 0;
             const who = (V.sbuys || []).filter(x => x.res === r), open = sub.who === r;
-            return `<tr><td>${RESI[r]} <b>${RESN[r]}</b></td><td class="muted">Készlet: <b>${left}</b>/${sp.tot} db<br>${tierPrice(r, u)} PB/db${u ? ' · te vettél: ' + u : ''}</td><td style="text-align:right"><input type="number" data-bq="${r}" min="1" max="${left}" value="${q}" style="width:64px;padding:6px" ${left < 1 ? 'disabled' : ''}> <button data-buy2="${r}" ${dis ? 'disabled' : ''}>Vesz<small id="bc_${r}"> ${fmt(costOf(r, u, q))} PB${need ? ' · 1 akció' : ''}</small></button> <button class="ghost" data-who="${r}" title="Ki mennyit vett?" style="padding:6px 9px">👥</button></td></tr>${open ? `<tr><td colspan="3"><div class="nt" style="margin:0">${who.length ? who.map(x => `<div>${esc(K.ROLE_INFO[x.role].nev)}${x.role === V.me ? ' (te)' : ''}: <b>${x.qty}</b> db <span class="muted">(${sp.tot ? Math.round(x.qty / sp.tot * 100) : 0}%)</span></div>`).join('') : '<span class="muted">Ebben a körben még senki nem vett ebből.</span>'}</div></td></tr>` : ''}`; }).join('')}
-            <tr><td>👷 <b>Munkaerő</b></td><td class="muted">${price} PB/fő · még ${wpool} fő ${ii('Állami munkaerő: nem kerül akcióba, de drága. Körönként az egész játékban együtt annyi fő vehető, ahány gazdátlan (állami) megye van, ezért a játék során egyre kevesebb. Minden saját megyéd után a kör végén ingyen is kapsz +1 főt.')}</td><td style="text-align:right"><button data-worker="1" ${run && wpool >= 1 ? '' : 'disabled'}>+1<small> ${fmt(price)} PB</small></button> <button data-worker="5" ${run && wpool >= 5 ? '' : 'disabled'}>+5<small> ${fmt(price * 5)} PB</small></button></td></tr></table>`;
+            return `<div class="sk"><div class="sh">${RESI[r]} <b>${RESN[r]}</b><span class="stock">${left} <small class="muted">/ ${sp.tot} db</small></span></div>
+              <div class="bar"><i class="${pct < 25 ? 'low' : pct < 60 ? 'mid' : ''}" style="width:${pct}%"></i></div>
+              <div class="pr"><span>Egységár most: <b>${tierPrice(r, u)} PB/db</b></span><span class="muted">${u ? 'te már vettél: ' + u + ' db' : 'te még nem vettél'}</span></div>
+              <div class="buy"><input type="number" data-bq="${r}" min="1" max="${left}" value="${q}" ${left < 1 ? 'disabled' : ''}> db <button data-buy2="${r}" ${dis ? 'disabled' : ''}>Vesz<small id="bc_${r}"> ${fmt(costOf(r, u, q))} PB · 1 akció</small></button> <button class="ghost" data-who="${r}" title="Ki mennyit vett?" style="padding:6px 9px">👥 Ki vett?</button></div>
+              ${open ? `<div class="nt" style="margin:6px 0 0">${who.length ? who.map(x => `<div>${esc(K.ROLE_INFO[x.role].nev)}${x.role === V.me ? ' (te)' : ''}: <b>${x.qty}</b> db <span class="muted">(${sp.tot ? Math.round(x.qty / sp.tot * 100) : 0}%)</span></div>`).join('') : '<span class="muted">Ebben a körben még senki nem vett ebből.</span>'}</div>` : ''}</div>`; }).join('')}
+          <table class="shop"><tr><td>👷 <b>Munkaerő</b></td><td class="muted">${price} PB/fő · még ${wpool} fő ${ii('Állami munkaerő: nem kerül akcióba, de drága. Körönként az egész játékban együtt annyi fő vehető, ahány gazdátlan (állami) megye van, ezért a játék során egyre kevesebb. Minden saját megyéd után a kör végén ingyen is kapsz +1 főt.')}</td><td style="text-align:right"><button data-worker="1" ${run && wpool >= 1 ? '' : 'disabled'}>+1<small> ${fmt(price)} PB</small></button> <button data-worker="5" ${run && wpool >= 5 ? '' : 'disabled'}>+5<small> ${fmt(price * 5)} PB</small></button></td></tr></table>`;
       } else h += tradeTab(st === 'person', m, run);
       return h;
     }
