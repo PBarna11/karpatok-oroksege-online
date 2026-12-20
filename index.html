@@ -106,6 +106,7 @@
   #hdr .resbar{background:var(--card);box-shadow:0 1px 4px #0003;margin:0}
 
   .popt{width:100%;border-collapse:collapse}.popt td,.popt th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.popt th{font-size:.72rem;color:var(--muted);font-weight:600}.popt .n{text-align:right;white-space:nowrap;font-weight:700}.popt .pos{color:var(--ok)}.popt .neg{color:var(--bad)}.popt tr.tot td{border-top:2px solid var(--ink);border-bottom:0;font-size:1rem}.popt .sm{font-size:.78rem;color:var(--muted);font-weight:400}.pophd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.pophd b{font-size:1.05rem}
+  .row2{display:flex;gap:8px;align-items:center}.row2 select{flex:1}.row2 input{width:110px;flex:none}.sumbox{margin:10px 0 0;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:1.05rem}
   .sk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.sk .sh{display:flex;align-items:center;gap:8px}.sk .sh b{font-size:1.05rem;flex:1}.sk .stock{font-size:1.15rem;font-weight:700;color:var(--accent)}.sk .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}.sk .bar i{display:block;height:100%;background:#2e9e4f}.sk .bar i.low{background:#d94b3d}.sk .bar i.mid{background:#e8a33a}.sk .pr{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;margin-bottom:6px}.sk .pr b{font-size:1.05rem}.sk .buy{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sk .buy input{width:78px;padding:6px}
   #respop{position:absolute;left:0;right:0;top:100%;z-index:46}
   .sheet{position:fixed;left:0;right:0;bottom:0;top:0;z-index:40;background:var(--bg);overflow:auto}
@@ -561,7 +562,7 @@
       <div class="sheet" id="sheet" hidden></div><div id="ov" hidden></div><div class="diceov" id="dice" hidden></div></div>`;
     const el = s => document.getElementById(s);
     const baseTitle = document.title;
-    let ov = null, ovAt = 0, noteFresh = new Set(), detail = null, moveSel = null, buildTarget = null, pickMode = null, upop = null, bpRes = '', mdraft = '', chatMsgs = {}, chatSig = {}, mergeSel = null, umode = null, usplit = null, newsR = null, V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper', cat: 'b' }, draft = '';
+    let ov = null, ovAt = 0, noteFresh = new Set(), detail = null, moveSel = null, buildTarget = null, pickMode = null, upop = null, bpRes = '', mdraft = '', chatMsgs = {}, chatSig = {}, mergeSel = null, umode = null, usplit = null, newsR = null, V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper', cat: 'b', pt: 'in', mk: 'all' }, draft = '';
     function flashAct(before) {
       const m = V && mr(); if (!m || before == null || m.actions_left >= before) return;
       toast(`⚡ −${before - m.actions_left} akció felhasználva (marad: ${m.actions_left})`);
@@ -969,8 +970,8 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     }
     function tabTrade() {
       const m = mr(); if (!m) return '<p class="muted">Nincs tisztséged.</p>';
-      const st = sub.trade, run = V.game.status === 'running' && V.game.round_no > 0, used = m.quota || {}, price = V.game.settings.worker_price || 80, wpool = V.wpool || 0;
-      let h = subtabs('trade', [['state', '🏛️ Állami bolt'], ['person', '🤝 Személyközi'], ['market', '📦 Közös piac']]);
+      const st = sub.trade, run = V.game.status === 'running' && V.game.round_no > 0, used = m.quota || {}, price = V.wprice || V.game.settings.worker_price || 50, wpool = V.wpool || 0;
+      let h = subtabs('trade', [['state', '🏛️ Állami bolt'], ['person', '🤝 Személyközi'], ['market', '📦 Közös piac'], ['bank', '🏦 Bank']]);
       if (st === 'state') {
         h += `<p style="margin:0 0 6px"><b>Állami készlet</b> ${ii('Az állami (gazdátlan) megyékből körönként megyénként 2 db nyersanyag folyik be az államhoz. Ennyi vehető összesen minden játékosnak együtt, így a készlet a játék során egyre fogy, ahogy a megyék gazdát kapnak. Te döntöd el, mennyit veszel; minden vásárlás 1 akcióba kerül, akárhány darabot veszel egyszerre, ezért érdemes egyszerre többet venni. Az ár a körben általad vett mennyiséggel nő (10 db után drágább), a bank csökkenti. Ha valaki egy nyersanyag készletének több mint felét felvásárolja, az megjelenik a hírekben.')}</p>
           ${RESL.map(r => { const sp = (V.sp || {})[r] || { tot: 0, left: 0, mine: 0 }, u = sp.mine, left = sp.left, need = 1;
@@ -978,11 +979,13 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
             const who = (V.sbuys || []).filter(x => x.res === r), open = sub.who === r;
             return `<div class="sk"><div class="sh">${RESI[r]} <b>${RESN[r]}</b><span class="stock">${left} <small class="muted">/ ${sp.tot} db</small></span></div>
               <div class="bar"><i class="${pct < 25 ? 'low' : pct < 60 ? 'mid' : ''}" style="width:${pct}%"></i></div>
-              <div class="pr"><span>Egységár most: <b>${tierPrice(r, u)} PB/db</b></span><span class="muted">${u ? 'te már vettél: ' + u + ' db' : 'te még nem vettél'}</span></div>
-              <div class="buy"><input type="number" data-bq="${r}" min="1" max="${left}" value="${q}" ${left < 1 ? 'disabled' : ''}> db <button data-buy2="${r}" ${dis ? 'disabled' : ''}>Vesz<small id="bc_${r}"> ${fmt(costOf(r, u, q))} PB · 1 akció</small></button> <button class="ghost" data-who="${r}" title="Ki mennyit vett?" style="padding:6px 9px">👥 Ki vett?</button></div>
+              <div class="pr"><span>Egységár: <b>${tierPrice(r, u)} PB/db</b></span><span class="muted">${u ? 'te már vettél: ' + u + ' db' : 'te még nem vettél'}</span></div>
+              <div class="buy"><input type="number" data-bq="${r}" min="1" max="${left}" value="${q}" ${left < 1 ? 'disabled' : ''}> db <span class="muted">Összesen: <b id="bc_${r}">${fmt(costOf(r, u, q))} PB</b></span> <button data-buy2="${r}" ${dis ? 'disabled' : ''}>Vásárlás</button> <button class="ghost" data-who="${r}" title="Ki mennyit vett?" style="padding:6px 9px">👥 Ki vett?</button></div>
               ${open ? `<div class="nt" style="margin:6px 0 0">${who.length ? who.map(x => `<div>${esc(K.ROLE_INFO[x.role].nev)}${x.role === V.me ? ' (te)' : ''}: <b>${x.qty}</b> db <span class="muted">(${sp.tot ? Math.round(x.qty / sp.tot * 100) : 0}%)</span></div>`).join('') : '<span class="muted">Ebben a körben még senki nem vett ebből.</span>'}</div>` : ''}</div>`; }).join('')}
-          <table class="shop"><tr><td>👷 <b>Munkaerő</b></td><td class="muted">${price} PB/fő · még ${wpool} fő ${ii('Állami munkaerő: nem kerül akcióba, de drága. Körönként az egész játékban együtt annyi fő vehető, ahány gazdátlan (állami) megye van, ezért a játék során egyre kevesebb. Minden saját megyéd után a kör végén ingyen is kapsz +1 főt.')}</td><td style="text-align:right"><button data-worker="1" ${run && wpool >= 1 ? '' : 'disabled'}>+1<small> ${fmt(price)} PB</small></button> <button data-worker="5" ${run && wpool >= 5 ? '' : 'disabled'}>+5<small> ${fmt(price * 5)} PB</small></button></td></tr></table>`;
-      } else h += tradeTab(st === 'person', m, run);
+          <div class="sk"><div class="sh">👷 <b>Munkaerő</b><span class="stock">${wpool} <small class="muted">fő vehető</small></span></div>
+          <div class="pr"><span>Egységár: <b>${price} PB/fő</b> ${ii('Az ár a játék során nő: minél több megyének van gazdája, annál drágább az állami munkaerő. Körönként az egész játékban együtt annyi fő vehető, ahány gazdátlan (állami) megye van. Nem kerül akcióba. Minden saját megyéd után a kör végén ingyen is kapsz +1 főt.')}</span></div>
+          <div class="buy"><input type="number" data-bqw="1" min="1" max="${Math.max(1, wpool)}" value="${Math.max(1, Math.min(buyQ.w || 5, Math.max(1, wpool)))}" ${wpool < 1 ? 'disabled' : ''}> fő <span class="muted">Összesen: <b id="bc_w">${fmt(price * Math.max(1, Math.min(buyQ.w || 5, Math.max(1, wpool))))} PB</b></span> <button data-workerq="1" ${run && wpool >= 1 ? '' : 'disabled'}>Vásárlás</button></div></div>`;
+      } else if (st === 'bank') h += bankTab(m, run); else h += tradeTab(st === 'person', m, run);
       return h;
     }
     const TK = [['buza', '🌾', 'búza'], ['fa', '🪵', 'fa'], ['vas', '🔩', 'vasérc'], ['szen', '🪨', 'szén'], ['tegla', '🧱', 'tégla'], ['workers', '👷', 'munkaerő'], ['money', '🪙', 'PB']];
@@ -990,33 +993,59 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     const tf = { to: '', gr: 'fa', gq: 10, wr: 'vas', wq: 10, mode: 'sell', res: 'vas', q: 10, pr: 30 }, TNUM = ['gq', 'wq', 'q', 'pr'];
     const tfD = () => tf.mode === 'sell' ? { gr: tf.res, gq: tf.q, wr: 'money', wq: tf.q * tf.pr } : tf.mode === 'buy' ? { gr: 'money', gq: tf.q * tf.pr, wr: tf.res, wq: tf.q } : { gr: tf.gr, gq: tf.gq, wr: tf.wr, wq: tf.wq };
     const haveK = (m, k) => k === 'money' ? Math.floor(Number(m.money)) : k === 'workers' ? m.workers : (m.res[k] || 0);
+    const bkQ = {};
     function offerRow(o, m, run) {
-      const mine = o.from === V.me, inc = o.to === V.me, lack = haveK(m, o.want) < o.wq, noAct = m.actions_left < 1;
-      const who = mine ? 'Te' : esc(K.ROLE_INFO[o.from].nev), dest = o.to ? (mine ? ' ➜ ' + esc(K.ROLE_INFO[o.to].nev) : '') : ' (nyílt)';
-      const fee = (q) => Math.floor(q / 20);
-      return `<div class="nt"><div><b>${who}</b>${dest} <span class="muted">· lejár a ${o.exp}. kör végén</span></div>
-        <div style="margin:4px 0">${mine ? 'Adsz' : 'Kapsz'}: <b>${tkI(o.give)} ${mine ? o.gq : o.gq - fee(o.gq)} ${tkN(o.give)}</b> · ${mine ? 'Kapsz' : 'Adsz'}: <b>${tkI(o.want)} ${mine ? o.wq - fee(o.wq) : o.wq} ${tkN(o.want)}</b></div>
-        ${o.want === 'money' || o.give === 'money' ? `<div class="muted" style="font-size:.85rem">Egységár: <b>${fmt((o.want === 'money' ? o.wq / o.gq : o.gq / o.wq))} PB/db</b></div>` : ''}<div class="dipb">${mine ? `<button class="ghost" data-ocan="${o.id}">Visszavon</button>` : `<button data-oacc="${o.id}" ${!run || lack || noAct ? 'disabled' : ''}>✓ Elfogad · 1 akció</button>${inc ? `<button class="ghost" data-ocan="${o.id}">Elutasít</button>` : ''}`}</div>
+      const mine = o.from === V.me, inc = o.to === V.me, lack = haveK(m, o.want) < o.wq, free = !o.to, noAct = !free && m.actions_left < 1;
+      const who = mine ? 'Te' : esc(K.ROLE_INFO[o.from].nev), fee = q => Math.floor(q / 20);
+      const kind = o.want === 'money' ? ['📤', 'kínál'] : o.give === 'money' ? ['📥', 'keres'] : ['🔁', 'cserél'];
+      const qty = o.want === 'money' ? o.gq : o.give === 'money' ? o.wq : 0, tot = o.want === 'money' ? o.wq : o.gq, unit = qty ? tot / qty : 0;
+      const what = o.want === 'money' ? tkI(o.give) + ' ' + o.gq + ' ' + tkN(o.give) : o.give === 'money' ? tkI(o.want) + ' ' + o.wq + ' ' + tkN(o.want) : tkI(o.give) + ' ' + o.gq + ' ' + tkN(o.give) + ' ↔ ' + tkI(o.want) + ' ' + o.wq + ' ' + tkN(o.want);
+      const dest = o.to ? (mine ? ' ➜ ' + esc(K.ROLE_INFO[o.to].nev) : ' ➜ neked') : '';
+      return `<div class="nt"><div><b>${who}</b> ${kind[1]}${dest} <span class="muted">· lejár a ${o.exp}. kör végén</span></div>
+        <div style="margin:4px 0;font-size:1.05rem"><span style="margin-right:6px">${kind[0]}</span><b>${what}</b></div>
+        ${qty ? `<div class="muted" style="font-size:.88rem">Egységár: <b>${fmt(unit)} PB/db</b> · Összesen: <b>${fmt(tot)} PB</b></div>` : ''}
+        <div class="dipb">${mine ? `<button class="ghost" data-ocan="${o.id}">Visszavon</button>` : `<button data-oacc="${o.id}" ${!run || lack || noAct ? 'disabled' : ''}>Elfogadom</button>${inc ? `<button class="ghost" data-ocan="${o.id}">Elutasítom</button>` : ''}`}</div>
         ${!mine && lack ? `<small class="why" style="text-align:left;display:block">Nincs elég ${tkN(o.want)}.</small>` : ''}</div>`;
     }
+    const plusBtn = (lab) => `<button data-offnew="1" style="width:100%;margin:2px 0 10px;font-size:1.05rem">＋ ${lab}</button>`;
     function tradeTab(personal, m, run) {
-      const offs = (V.offers || []).filter(o => personal ? o.to : !o.to), others = V.roles.filter(r => r.role !== V.me && (r.user_id || r.is_bot));
+      const key = personal ? 'pt' : 'mk', cur = sub[key] || (personal ? 'in' : 'all');
+      const all = (V.offers || []).filter(o => personal ? o.to : !o.to);
+      const mine = all.filter(o => o.from === V.me), inc = all.filter(o => o.from !== V.me);
+      const list = personal ? (cur === 'out' ? mine : inc) : (cur === 'mine' ? mine : inc);
+      const tabs = personal ? [['in', '📥 Kapott (' + inc.length + ')'], ['out', '📤 Feladott (' + mine.length + ')']] : [['all', '📦 Hirdetések (' + inc.length + ')'], ['mine', '👤 Saját (' + mine.length + ')']];
+      return `<p style="margin:0 0 8px"><b>${personal ? 'Személyközi ajánlatok' : 'Közös piac'}</b> ${ii(personal ? 'Ajánlatot teszel egy kijelölt játékosnak. Amit adsz, az feladáskor zárolódik; ha a másik elfogadja, a csere azonnal megtörténik, ha elutasítja vagy 3 kör alatt nem válaszol, visszakapod. Az ajánlat feladása és az elfogadása is 1 akcióba kerül. Az államnak 5% illeték jár (20 db alatt nincs), nagy üzletek a hírlapba is bekerülnek. Legfeljebb 5 nyitott ajánlatod lehet.' : 'Nyílt hirdetés: bárki elfogadhatja. Amit adsz, az feladáskor zárolódik, és ha 3 kör alatt senki nem fogadja el, visszakapod. A közös piac nem kerül akcióba. Az államnak 5% illeték jár (20 db alatt nincs). Legfeljebb 5 nyitott hirdetésed lehet.')}</p>
+        ${plusBtn(personal ? 'Új ajánlat' : 'Új hirdetés')}${subtabs(key, tabs).replace(/data-sub="(\w+):(\w+)"/g, 'data-sub="$1:$2"')}
+        ${list.map(o => offerRow(o, m, run)).join('') || `<p class="muted" style="text-align:center;margin:18px 0">${personal ? (cur === 'out' ? 'Nincs feladott ajánlatod.' : 'Nincs hozzád érkezett ajánlat.') : (cur === 'mine' ? 'Nincs saját hirdetésed.' : 'Jelenleg nincs hirdetés.')}</p>`}`;
+    }
+    function ovOffer(o) {
+      const m = mr(), personal = o.personal, others = V.roles.filter(r => r.role !== V.me && (r.user_id || r.is_bot));
       if (personal && !tf.to && others.length) tf.to = others[0].role;
-      const sel = (f, v) => `<select data-tf="${f}" style="width:auto">${TK.map(k => `<option value="${k[0]}" ${v === k[0] ? 'selected' : ''}>${k[1]} ${k[2]}</option>`).join('')}</select>`;
-      const D = tfD(), gF = Math.floor(D.gq / 20), wF = Math.floor(D.wq / 20);
-      const selR = (f, v) => `<select data-tf="${f}" style="width:auto">${TK.filter(k => k[0] !== 'money').map(k => `<option value="${k[0]}" ${v === k[0] ? 'selected' : ''}>${k[1]} ${k[2]}</option>`).join('')}</select>`;
+      const sel = (f, v) => `<select data-tf="${f}">${TK.map(k => `<option value="${k[0]}" ${v === k[0] ? 'selected' : ''}>${k[1]} ${k[2]}</option>`).join('')}</select>`;
+      const selR = (f, v) => `<select data-tf="${f}">${TK.filter(k => k[0] !== 'money').map(k => `<option value="${k[0]}" ${v === k[0] ? 'selected' : ''}>${k[1]} ${k[2]}</option>`).join('')}</select>`;
+      const D = tfD(), gF = Math.floor(D.gq / 20), wF = Math.floor(D.wq / 20), run = V.game.status === 'running' && V.game.round_no > 0;
       const modes = [['sell', '📤 Kínálok'], ['buy', '📥 Keresek'], ['swap', '🔁 Csere']];
-      let h = `<p style="margin:0 0 6px"><b>${personal ? 'Személyközi ajánlat' : 'Közös piac'}</b> ${ii(personal ? 'Ajánlatot teszel egy kijelölt játékosnak: megadod, mit adsz, és mit kérsz érte. Amit adsz, az az ajánlat elküldésekor zárolódik. Ha a másik elfogadja, a csere azonnal megtörténik; ha elutasítja, vagy 3 kör alatt nem válaszol, visszakapod az árut. Az ajánlat és az elfogadás is 1 akcióba kerül. Az államnak 5% illeték jár (20 db alatt nincs), nagy üzletek a hírlapba is bekerülnek. Legfeljebb 5 nyitott ajánlatod lehet.' : 'Nyílt ajánlat: bárki elfogadhatja. Amit adsz, az feladáskor zárolódik, és ha 3 kör alatt senki nem fogadja el, visszakapod. Az ajánlat és az elfogadás is 1 akcióba kerül. Az államnak 5% illeték jár (20 db alatt nincs).')}</p>
-        <div class="card" style="margin:0 0 10px">${personal ? `<label>Kinek? <select data-tf="to">${others.map(r => `<option value="${r.role}" ${tf.to === r.role ? 'selected' : ''}>${esc(K.ROLE_INFO[r.role].nev)}${r.username ? ' – ' + esc(r.username) : r.is_bot ? ' – bot' : ''}</option>`).join('')}</select></label>` : ''}
-        <div class="stabs" style="margin:6px 0">${modes.map(x => `<button data-tfmode="${x[0]}" class="${tf.mode === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>
-        ${tf.mode === 'swap' ? `<label>Ezt adod:</label><div class="row">${sel('gr', tf.gr)}<input type="number" data-tf="gq" min="1" max="9999" value="${tf.gq}" style="width:90px"></div>
-        <label>Ezt kéred:</label><div class="row">${sel('wr', tf.wr)}<input type="number" data-tf="wq" min="1" max="9999" value="${tf.wq}" style="width:90px"></div>`
-        : `<label>${tf.mode === 'sell' ? 'Ezt kínálod (eladod):' : 'Ezt keresed (megveszed):'}</label><div class="row">${selR('res', tf.res)}<input type="number" data-tf="q" min="1" max="9999" value="${tf.q}" style="width:90px"> db</div>
-        <label>Ára darabonként (PB):</label><div class="row"><input type="number" data-tf="pr" min="1" max="9999" value="${tf.pr}" style="width:90px"> PB/db <span class="muted">· összesen <b>${fmt(tf.q * tf.pr)} PB</b></span></div>`}
-        <p class="muted" style="margin:8px 0 4px;font-size:.85rem">Neked megvan: ${tkI(D.gr)} ${haveK(m, D.gr)} ${tkN(D.gr)}${gF || wF ? ' · illeték (5%): ' + [wF ? 'te ' + wF + ' ' + tkN(D.wr) + '-t kapsz kevesebbet' : '', gF ? 'a másik fél ' + gF + ' ' + tkN(D.gr) + '-t' : ''].filter(Boolean).join(', ') : ''}</p>
-        <button data-ocreate="1" ${!run || m.actions_left < 1 || D.gr === D.wr || haveK(m, D.gr) < D.gq ? 'disabled' : ''}>Ajánlat feladása · 1 akció</button>${D.gr === D.wr ? '<div class="why" style="text-align:left">Különböző dolgokat cserélj.</div>' : haveK(m, D.gr) < D.gq ? '<div class="why" style="text-align:left">Nincs ennyid.</div>' : ''}</div>
-        <h4 class="sec">${personal ? 'Ajánlatok (hozzád és tőled)' : 'Nyitott ajánlatok'}</h4>${personal ? (offs.map(o => offerRow(o, m, run)).join('') || '<p class="muted">Jelenleg nincs nyitott ajánlat.</p>') : [['📤 Kínálatok (eladók)', o => o.want === 'money'], ['📥 Keresetek (vevők)', o => o.give === 'money'], ['🔁 Cserék', o => o.want !== 'money' && o.give !== 'money']].map(g => `<h4 class="sec">${g[0]}</h4>` + (offs.filter(g[1]).map(o => offerRow(o, m, run)).join('') || '<p class="muted">Nincs.</p>')).join('')}`;
-      return h;
+      const bad = !run || (personal && m.actions_left < 1) || D.gr === D.wr || haveK(m, D.gr) < D.gq;
+      const why = !run ? '' : D.gr === D.wr ? 'Különböző dolgokat cserélj.' : haveK(m, D.gr) < D.gq ? 'Nincs ennyid: ' + tkI(D.gr) + ' ' + haveK(m, D.gr) + ' ' + tkN(D.gr) + ' van.' : (personal && m.actions_left < 1 ? 'Nincs akciód.' : '');
+      const n = (f, v) => `<input type="number" data-tf="${f}" min="1" max="9999" value="${v}" inputmode="numeric">`;
+      const body = `${personal ? `<label>Kinek?</label><select data-tf="to">${others.map(r => `<option value="${r.role}" ${tf.to === r.role ? 'selected' : ''}>${esc(K.ROLE_INFO[r.role].nev)}${r.username ? ' – ' + esc(r.username) : r.is_bot ? ' – bot' : ''}</option>`).join('')}</select>` : ''}
+        <div class="stabs" style="margin:10px 0">${modes.map(x => `<button data-tfmode="${x[0]}" class="${tf.mode === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>
+        ${tf.mode === 'swap' ? `<label>Ezt adod</label><div class="row2">${sel('gr', tf.gr)}${n('gq', tf.gq)}</div><label>Ezt kéred</label><div class="row2">${sel('wr', tf.wr)}${n('wq', tf.wq)}</div>`
+        : `<label>${tf.mode === 'sell' ? 'Mit kínálsz?' : 'Mit keresel?'}</label><div class="row2">${selR('res', tf.res)}${n('q', tf.q)}</div><label>Egységár (PB / db)</label><div class="row2">${n('pr', tf.pr)}<span class="muted">PB/db</span></div>
+        <div class="sumbox">${tf.mode === 'sell' ? 'Kapsz' : 'Fizetsz'}: <b>${fmt(tf.q * tf.pr)} PB</b></div>`}
+        <p class="muted" style="margin:10px 0 0;font-size:.88rem">Neked van: ${tkI(D.gr)} <b>${haveK(m, D.gr)}</b> ${tkN(D.gr)}. Amit adsz, feladáskor zárolódik.${gF || wF ? '<br>Illeték (5%): ' + [wF ? 'te ' + wF + ' ' + tkN(D.wr) + '-val kevesebbet kapsz' : '', gF ? 'a másik fél ' + gF + ' ' + tkN(D.gr) + '-val' : ''].filter(Boolean).join(', ') + '.' : ''}<br>${personal ? 'Az ajánlat feladása 1 akcióba kerül.' : 'A hirdetés nem kerül akcióba.'}</p>
+        <div class="ov-go"><button data-ocreate="1" ${bad ? 'disabled' : ''}>${personal ? 'Ajánlat feladása' : 'Hirdetés feladása'}</button>${why ? `<div class="why">${why}</div>` : ''}</div>`;
+      return [personal ? 'Új ajánlat' : 'Új hirdetés', body];
+    }
+    const BK = [['money', '🪙', 'PB'], ['buza', '🌾', 'búza'], ['fa', '🪵', 'fa'], ['vas', '🔩', 'vasérc'], ['szen', '🪨', 'szén'], ['tegla', '🧱', 'tégla']];
+    function bankTab(m, run) {
+      const B = V.bank || { lvl: 0, items: {} };
+      if (!B.lvl) return `<p style="margin:0 0 6px"><b>Bank</b> ${ii('A bank épület után nyersanyagot és PB-t helyezhetsz el betétként. A betét minden kör végén kamatot hoz, amit a készletedhez írunk, a betét pedig marad. A bank szintjével nő a kamat és a befogadható mennyiség.')}</p><div class="placeholder">Még nincs bankod. Építs egyet egy városban (⚒️ Építés fül), és itt betétet helyezhetsz el.</div>`;
+      return `<p style="margin:0 0 8px"><b>Bank – ${B.lvl}. szint</b> ${ii('A betét minden kör végén kamatot hoz: a kamat a készletedhez kerül, a betét marad. Betenni 1 akcióba kerül, kivenni ingyen van. Egy áruból legfeljebb a megadott mennyiség tehető be, ez a bank szintjével nő. Kamat: nyersanyag 4 / 6 / 8%, PB 1,5 / 2 / 2,5% körönként (szintenként), a törtrészt lefelé kerekítjük.')}</p>
+        ${BK.map(k => { const it = B.items[k[0]] || { dep: 0, cap: 0, rate: 0 }, q = bkQ[k[0]] || (k[0] === 'money' ? 500 : 10), have = haveK(m, k[0]), pct = it.cap ? Math.min(100, Math.round(it.dep / it.cap * 100)) : 0, next = Math.floor(it.dep * it.rate);
+          return `<div class="sk"><div class="sh">${k[1]} <b>${k[2]}</b><span class="stock">${it.dep} <small class="muted">/ ${it.cap}</small></span></div><div class="bar"><i style="width:${pct}%"></i></div>
+          <div class="pr"><span>Kamat: <b>${(it.rate * 100).toFixed(1).replace('.', ',').replace(',0', '')}% / kör</b></span><span class="muted">kör végén: +${next} ${k[2]}</span></div>
+          <div class="buy"><input type="number" data-bk="${k[0]}" min="1" max="99999" value="${q}" inputmode="numeric"> <button data-bdep="${k[0]}" ${!run || m.actions_left < 1 || have < 1 ? 'disabled' : ''}>Betesz</button> <button class="ghost" data-bwd="${k[0]}" ${!run || it.dep < 1 ? 'disabled' : ''}>Kivesz</button></div><small class="muted">Nálad: ${have} ${k[2]}</small></div>`; }).join('')}`;
     }
     const RK = { w: '👷', buza: '🌾', fa: '🪵', vas: '🔩', szen: '🪨', tegla: '🧱', pb: '🪙' }, RKN = { w: 'munkaerő', buza: 'búza', fa: 'fa', vas: 'vasérc', szen: 'szén', tegla: 'tégla', pb: 'PB' };
     const BTIP = { varos: 'Alap épület. Bank és kaszárnya csak városban építhető.', var: 'A város 2. szintje. A csatákban előnyt ad (később).', kaszarnya: 'A kaszárnya önmagában nem gyárt egységet: toborzáskor az egység árát ki kell fizetned. Egy kaszárnya körönként egy egységet tud felállítani. Csak városban építhető.', bank: 'Csak városban építhető. A nyersanyag-beváltás később kerül be.', apatsag: '1. szint: +1 építési hely, +1 dobásnyi segítség a lázadás leverésében. 2. szint: +2 hely, +2. 3. szint: +3 hely, és a megye többé nem lázad fel.', ut: 'Az utat a saját megyédből építed a szomszéd felé. Fehér vonal jelzi a térképen. Az utak később a mozgatást könnyítik.', gy: 'Puskás: jó védő. Fenntartás: 15 PB / kör. Kaszárnya kell hozzá.', ag: 'Ágyús: nagy tűzerő, lassú. Fenntartás: 30 PB / kör. Kaszárnya kell hozzá.', lo: 'Lovas: gyors. Fenntartás: 20 PB / kör. Kaszárnya kell hozzá.', korhaz: 'Gyorsabb gyógyulás a megyében. Csak városban építhető. Pont: 2.' };
@@ -1035,7 +1064,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     const ITEMS = {
       varos: { name: 'Város', lv: ['Város', 'Vár'], ic: ['varos', 'var'], max: 2, slogan: '„Ahol a falak között a jövő épül.”', desc: 'A város a megye szíve: kereskedők, mesteremberek és építők gyűlnek köré. Nélküle sem bank, sem kaszárnya nem épülhet. Továbbfejlesztve vár lesz belőle, amely a csatákban előnyt ad.', fx: ['Szint 1 – Város · szint 2 – Vár (védelmi előny a csatákban, később)', 'Fenntartás: város 15, vár 30 PB / kör', 'Bank és kaszárnya csak városban építhető'], special: 'A város mindig egy építési helyet foglal, a vár ugyanazt.' },
       kaszarnya: { name: 'Kaszárnya', lv: ['Kaszárnya'], ic: ['kaszarnya'], max: 1, slogan: '„Itt válik a paraszt vitézzé.”', desc: 'Itt kapnak kiképzést az újoncok. A kaszárnya önmagában nem termel egységet: minden toborzott egység árát ki kell fizetned, de nélküle nem is lehet toborozni.', fx: ['Egy kaszárnya körönként 1 egységet tud felállítani', 'Fenntartás: 20 PB / kör', 'Csak városban építhető'], special: '' },
-      bank: { name: 'Bank', lv: ['Bank I.', 'Bank II.', 'Bank III.'], ic: ['bank', 'bank', 'bank'], max: 3, slogan: '„A pénz nem alszik, a bank sem.”', desc: 'A pénzügyek központja. A bankkal olcsóbban vásárolhatsz az állami készletből. Több bank esetén a legmagasabb szint számít.', fx: ['Állami bolt: szintenként −10% ár (30%-ig)', 'Fenntartás: 20 / 35 / 50 PB / kör', 'Csak városban építhető'], special: 'A 2. szint az 1. után, a 3. a 2. után építhető.' },
+      bank: { name: 'Bank', lv: ['Bank I.', 'Bank II.', 'Bank III.'], ic: ['bank', 'bank', 'bank'], max: 3, slogan: '„A pénz nem alszik, a bank sem.”', desc: 'A pénzügyek központja. A bankkal olcsóbban vásárolhatsz az állami készletből. Több bank esetén a legmagasabb szint számít.', fx: ['Állami bolt: szintenként −10% ár (30%-ig)', 'Betét (Kereskedelem fül › Bank): nyersanyag és PB kamatozik körönként (nyersanyag 4 / 6 / 8%, PB 1,5 / 2 / 2,5%)', 'Fenntartás: 20 / 35 / 50 PB / kör', 'Csak városban építhető'], special: 'A 2. szint az 1. után, a 3. a 2. után építhető.' },
       apatsag: { name: 'Apátság', lv: ['Apátság I.', 'Apátság II.', 'Apátság III.'], ic: ['apatsag', 'apatsag', 'apatsag'], max: 3, slogan: '„Ima, munka, béke.”', desc: 'A szerzetesek nyugtatják a népet, és új építőtelkeket szentelnek fel. A legmagasabb szinten a megye soha többé nem lázad fel.', fx: ['1. szint: +1 építési hely, +1 segítség a lázadás leverésében', '2. szint: +2 hely, +2 segítség', '3. szint: +3 hely, és a megye nem lázad fel többé', 'Fenntartás: 15 / 25 / 40 PB / kör'], special: 'A szintek egymás után építhetők.' },
       ut: { name: 'Út', lv: ['Út'], ic: ['ut'], max: 1, slogan: '„Minden út Budapestre vezet.”', desc: 'Az utat az adott megyében építed. Ha két szomszédos saját megyédben is van út, köztük az egységek várakozás nélkül, azonnal átérnek (a mozgatás így is 1 akció). A térképen fehér vonal jelzi.', fx: ['Megyénként egy út épülhet', 'Két szomszédos, utas saját megye között azonnali a mozgás', '1 akcióba kerül'], special: '' },
       gy: { name: 'Puskás', lv: ['Puskás'], ic: ['gyalogos'], max: 1, unit: 'gy', slogan: UN.gy.slogan, desc: '', fx: [], special: '' },
@@ -1071,7 +1100,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const box = el('ov'); if (!box) return;
       if (!ov || !V) { box.hidden = true; box.innerHTML = ''; return; }
       let title = '', body = '';
-      if (ov.t === 'item') { const r = ovItem(ov.cid, ov.key); title = r[0]; body = r[1]; } else if (ov.t === 'ustat') { const r = ovUStat(ov); title = r[0]; body = r[1]; } else if (ov.t === 'split') { if (box.querySelector('input[type=range]:active, input[type=range]:focus') && !box.hidden) return; const r = ovSplit(ov); title = r[0]; body = r[1]; }
+      if (ov.t === 'item') { const r = ovItem(ov.cid, ov.key); title = r[0]; body = r[1]; } else if (ov.t === 'offer') { if (box.contains(document.activeElement) && /INPUT|SELECT/.test(document.activeElement.tagName) && !box.hidden) return; const r = ovOffer(ov); title = r[0]; body = r[1]; } else if (ov.t === 'ustat') { const r = ovUStat(ov); title = r[0]; body = r[1]; } else if (ov.t === 'split') { if (box.querySelector('input[type=range]:active, input[type=range]:focus') && !box.hidden) return; const r = ovSplit(ov); title = r[0]; body = r[1]; }
       if (!body) { ov = null; box.hidden = true; return; }
       const st = box.querySelector('.ov-in'), sc = st ? box.scrollTop : 0; box.hidden = false;
       box.innerHTML = `<div class="ov-in"><div class="ov-h"><button class="back ghost" id="ov_b">←</button><b>${esc(title)}</b></div>${body}</div>`; box.scrollTop = sc;
@@ -1119,7 +1148,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       if (tab && detail === role && sub.pd === 'chat') paintSheet();
     }
     function paintSheet() {
-      if (document.activeElement && (document.activeElement.id === 'msgt' || (document.activeElement.dataset && (document.activeElement.dataset.bq || document.activeElement.dataset.tf)))) return;
+      if (document.activeElement && (document.activeElement.id === 'msgt' || (document.activeElement.dataset && (document.activeElement.dataset.bq || document.activeElement.dataset.bqw || document.activeElement.dataset.bk || document.activeElement.dataset.tf)))) return;
       const sh = el('sheet'); if (!tab) { sh.hidden = true; document.body.classList.remove('noscroll'); return; }
       const old = sh.querySelector('.sh-b'), st = old ? old.scrollTop : 0;
       const body = detail ? tabDetail(detail) : { adm: tabAdmin, rank: tabRank, prod: tabProd, trade: tabTrade, build: tabBuild, news: tabNews, note: tabNote }[tab]();
@@ -1144,14 +1173,14 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         const rem = Date.parse(gm.round_deadline) - Date.parse(gm.now) - el_, cd = el('cd'); if (cd) cd.textContent = dur(rem);
         if (rem <= -1500 && !loading && el_ > 3000) load();
         if (m && gm.round_no > 0) { const rate = (Number(m.income) - Number(m.upkeep)) / (gm.round_minutes * 60000), cap = 3 * Number(m.income);
-          let v = Number(m.money) + rate * el_; if (v > cap) v = Math.max(cap, Number(m.money)); const mn = el('money'); if (mn) mn.textContent = fmt(Math.max(0, v)); }
+          let v = Number(m.money) + rate * el_; const mn = el('money'); if (mn) mn.textContent = fmt(Math.max(0, v)); }
       }
     }
     function tickMoney() {
       document.querySelectorAll('[data-opcd]').forEach(x => { const t = V && nextOp(); x.textContent = t == null ? '–' : dur(t); });
       if (!V || !mr() || V.game.status !== 'running' || V.game.round_no < 1) return; const m = mr(), el_ = Date.now() - V._t;
       const rate = (Number(m.income) - Number(m.upkeep)) / (V.game.round_minutes * 60000), cap = 3 * Number(m.income);
-      let v = Number(m.money) + rate * el_; if (v > cap) v = Math.max(cap, Number(m.money)); const mn = el('money'); if (mn) mn.textContent = fmt(Math.max(0, v));
+      let v = Number(m.money) + rate * el_; const mn = el('money'); if (mn) mn.textContent = fmt(Math.max(0, v));
     }
     // ---- mozgatás / támadás: kijelölés → cél → megerősítés (OK) → nyíl + úton lévő egység ----
     const nbrIds = cid => (T.byId[cid].szomszedok || []).map(n => T.byName[n]).filter(Boolean).map(n => n.id);
@@ -1259,8 +1288,11 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const t = e.target;
       if (t.closest('[data-pop]')) { const k = t.closest('[data-pop]').dataset.pop; pop = pop === k ? null : k; paintBars(); return; }
       if (t.closest('#ov_b')) { history.back(); return; }
-      const tm = t.closest('[data-tfmode]'); if (tm) { tf.mode = tm.dataset.tfmode; paintSheet(); return; }
-      const oc = t.closest('[data-ocreate]'); if (oc) { call('offer_create', { p_game: id, p_to: sub.trade === 'person' ? tf.to : null, p_give: tfD().gr, p_gq: Math.floor(tfD().gq), p_want: tfD().wr, p_wq: Math.floor(tfD().wq) }, () => toast('Az ajánlat feladva, az áru zárolva.')); return; }
+      const tm = t.closest('[data-tfmode]'); if (tm) { tf.mode = tm.dataset.tfmode; paintOv(); return; }
+      const on_ = t.closest('[data-offnew]'); if (on_) { openOv({ t: 'offer', personal: sub.trade === 'person' }); return; }
+      const bd = t.closest('[data-bdep]'); if (bd) { const k = bd.dataset.bdep, q = Math.max(1, Math.floor(bkQ[k] || (k === 'money' ? 500 : 10))); call('bank_deposit', { p_game: id, p_res: k, p_qty: q }, () => toast('Betéve.')); return; }
+      const bw = t.closest('[data-bwd]'); if (bw) { const k = bw.dataset.bwd, q = Math.max(1, Math.floor(bkQ[k] || (k === 'money' ? 500 : 10))); call('bank_withdraw', { p_game: id, p_res: k, p_qty: q }, () => toast('Kivéve.')); return; }
+      const oc = t.closest('[data-ocreate]'); if (oc) { call('offer_create', { p_game: id, p_to: sub.trade === 'person' ? tf.to : null, p_give: tfD().gr, p_gq: Math.floor(tfD().gq), p_want: tfD().wr, p_wq: Math.floor(tfD().wq) }, () => { toast('Feladva, az áru zárolva.'); if (ov && ov.t === 'offer') history.back(); }); return; }
       const oa = t.closest('[data-oacc]'); if (oa) { call('offer_accept', { p_game: id, p_id: Number(oa.dataset.oacc) }, () => toast('Megkötötted az üzletet.')); return; }
       const ocn = t.closest('[data-ocan]'); if (ocn) { call('offer_cancel', { p_game: id, p_id: Number(ocn.dataset.ocan) }, () => toast('Kész.')); return; }
       const xa = t.closest('[data-xact]'); if (xa) { if (V.xact && confirm('Extra akció vásárlása: ' + V.xact.price + ' PB. Megveszed?')) call('buy_action', { p_game: id }); return; }
@@ -1304,17 +1336,18 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       else if (b.dataset.buy2) { const r0 = b.dataset.buy2, inp = document.querySelector('[data-bq="' + r0 + '"]'), n0 = Math.floor(Number(inp ? inp.value : 0)); if (n0 >= 1) call('buy_state', { p_game: id, p_res: r0, p_qty: n0 }); }
       else if (b.dataset.who) { sub.who = sub.who === b.dataset.who ? null : b.dataset.who; paintSheet(); }
       else if (b.dataset.worker) call('buy_worker', { p_game: id, p_qty: Number(b.dataset.worker) });
+      else if (b.dataset.workerq) { const iw = document.querySelector('[data-bqw]'), nw = Math.floor(Number(iw ? iw.value : 0)); if (nw >= 1) call('buy_worker', { p_game: id, p_qty: nw }); }
       else if (b.id === 'admsave') { b.disabled = true; saveSettings(id, { round_minutes: V.game.round_minutes, round_days: V.game.round_days, total_rounds: V.game.total_rounds, settings: V.game.settings }).then(n => { toast(n ? 'Elmentve.' : 'Nem változott semmi.'); load(); paintSheet(); }).catch(er => { toast(er.message || String(er), true); b.disabled = false; }); }
       else if (b.id === 'admfinish') { if (confirm('Biztosan lezárod a játékot? Ezt nem lehet visszavonni.')) call('admin_finish_game', { p_game: id }, () => toast('A játék lezárva.')); }
       else if (b.id === 'artgo') { const v = draft.trim(); if (v) call('publish_article', { p_game: id, p_body: v }, () => { draft = ''; toast('A cikk megjelent a hírlapban.'); }); }
     });
-    el('pv').addEventListener('input', e => { const tfk = e.target.dataset && e.target.dataset.tf; if (tfk && TNUM.includes(tfk)) { tf[tfk] = Math.max(1, Math.floor(Number(e.target.value) || 1)); return; } const bq = e.target.dataset && e.target.dataset.bq; if (bq) { const sp0 = (V.sp || {})[bq] || { left: 1, mine: 0 }; let v = Math.floor(Number(e.target.value) || 0); v = Math.max(1, Math.min(v, Math.max(1, sp0.left))); buyQ[bq] = v; const c = document.getElementById('bc_' + bq); if (c) c.textContent = ' ' + fmt(costOf(bq, sp0.mine, v)) + ' PB' + ' · 1 akció'; return; } const r = e.target.closest && e.target.closest('[data-spk]'); if (!r || !usplit) return; const k = r.dataset.spk, a = V.armies.find(x => x.id === usplit.army); if (!a) return;
+    el('pv').addEventListener('input', e => { const tfk = e.target.dataset && e.target.dataset.tf; if (tfk && TNUM.includes(tfk)) { tf[tfk] = Math.max(1, Math.floor(Number(e.target.value) || 1)); return; } if (e.target.dataset && e.target.dataset.bqw) { const wp = V.wpool || 1; let v = Math.max(1, Math.min(Math.floor(Number(e.target.value) || 0), Math.max(1, wp))); buyQ.w = v; const c = document.getElementById('bc_w'); if (c) c.textContent = fmt((V.wprice || 50) * v) + ' PB'; return; } if (e.target.dataset && e.target.dataset.bk) { bkQ[e.target.dataset.bk] = Math.max(1, Math.floor(Number(e.target.value) || 1)); return; } const bq = e.target.dataset && e.target.dataset.bq; if (bq) { const sp0 = (V.sp || {})[bq] || { left: 1, mine: 0 }; let v = Math.floor(Number(e.target.value) || 0); v = Math.max(1, Math.min(v, Math.max(1, sp0.left))); buyQ[bq] = v; const c = document.getElementById('bc_' + bq); if (c) c.textContent = fmt(costOf(bq, sp0.mine, v)) + ' PB'; return; } const r = e.target.closest && e.target.closest('[data-spk]'); if (!r || !usplit) return; const k = r.dataset.spk, a = V.armies.find(x => x.id === usplit.army); if (!a) return;
       const tot = a.gy + a.ag + a.lo, other = TY.reduce((q, x) => q + (x === k ? 0 : usplit[x]), 0); let v = Number(r.value) || 0; v = Math.max(0, Math.min(v, tot - 1 - other)); r.value = v; usplit[k] = v;
       const o = document.getElementById('spo_' + k); if (o) o.textContent = v; const pv = document.getElementById('sp_prev'); if (pv) pv.innerHTML = spPrev(a); const go = document.querySelector('[data-spgo]'); if (go) go.disabled = TY.reduce((q, x) => q + usplit[x], 0) < 1; });
     (() => { let x0 = null, y0 = 0; const sh = el('sheet'); sh.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
       sh.addEventListener('touchend', e => { if (x0 == null || tab !== 'news' || !e.target.closest || !e.target.closest('.npg')) { x0 = null; return; } const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
         if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) { const cur = Math.max(1, V.game.round_no); newsR = Math.max(1, Math.min(cur, (newsR == null ? cur : newsR) + (dx < 0 ? 1 : -1))); paintSheet(); } }, { passive: true }); })();
-    el('pv').addEventListener('change', e => { const tfk = e.target.dataset && e.target.dataset.tf; if (tfk) { tf[tfk] = TNUM.includes(tfk) ? Math.max(1, Math.floor(Number(e.target.value) || 1)) : e.target.value; e.target.blur(); if (tab === 'trade') paintSheet(); return; } if (e.target.id === 'bpres') { bpRes = e.target.value; if (tab === 'prod') paintSheet(); else if (T && T.refresh) { const p = el('gamemap').querySelector('.kmap-panel .pb'); if (p) p.dataset.h = ''; T.refresh(); } } });
+    el('pv').addEventListener('change', e => { const tfk = e.target.dataset && e.target.dataset.tf; if (tfk) { tf[tfk] = TNUM.includes(tfk) ? Math.max(1, Math.floor(Number(e.target.value) || 1)) : e.target.value; e.target.blur(); if (ov && ov.t === 'offer') paintOv(); else if (tab === 'trade') paintSheet(); return; } if (e.target.id === 'bpres') { bpRes = e.target.value; if (tab === 'prod') paintSheet(); else if (T && T.refresh) { const p = el('gamemap').querySelector('.kmap-panel .pb'); if (p) p.dataset.h = ''; T.refresh(); } } });
     document.addEventListener('visibilitychange', visHandler);
     function visHandler() { if (!document.hidden) { document.title = baseTitle; load(); } }
     await load();
