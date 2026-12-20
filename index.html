@@ -850,7 +850,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         const n = Number(cfg.actions), left = m ? m.actions_left : 0;
         ct.innerHTML = `<div class="cl"><b>${gm.round_no}. kör</b> ${ii((gm.round_days > 0 ? 'Az új kör mindig éjfélkor (0:00) indul' + (gm.round_days > 1 ? ', kétnaponta' : ', naponta') + ', akkor is, ha mindenki végzett. ' : 'Az új kör mindig a határidőkor indul, akkor is, ha mindenki végzett (a csaták folyamatosan zajlanak, körönként 5 hadművelet). ') + ' A fel nem használt akció a kör végén elvész. A kész játékosok száma: ' + rdy + '/' + humans.length + '.')}<br><span class="muted">⏱ <span id="cd"></span></span></div>
           ${m ? `<button id="endturn" class="${m.ready ? 'ghost' : ''}" ${m.ready ? 'disabled' : ''}>${m.ready ? '✓ Kész vagy' : 'Befejeztem a körömet'}</button>
-          <div class="ca"><div class="dots" title="${left} akciód maradt">${Array.from({ length: Math.min(n, 12) }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('')}${n > 12 ? '+' : ''}</div><b>${left}/${n}</b> ${ii('Egy akció: egy megye termelése, adószint-váltás, az állami boltból vett minden megkezdett 10 db nyersanyag, építés, fejlesztés, út, toborzás, sereg egyesítése, minden mozgatás és támadás.')}</div>` : ''}`;
+          <div class="ca"><div class="dots" title="${left} akciód maradt">${Array.from({ length: Math.min(n, 12) }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('')}${n > 12 ? '+' : ''}</div><b>${left}/${n}</b>${V.xact && V.xact.n < V.xact.max ? ` <button class="ghost" data-xact="1" style="padding:1px 8px" title="Extra akció">➕</button>` : ''} ${ii('Extra akciót PB-ért vehetsz (➕): ' + (V.xact ? V.xact.price : 250) + ' PB, minden további egyre drágább (körönként legfeljebb 6). Egy akció: egy megye termelése, adószint-váltás, az állami boltból vett minden megkezdett 10 db nyersanyag, építés, fejlesztés, út, toborzás, sereg egyesítése, minden mozgatás és támadás.')}</div>` : ''}`;
         el('endturn') && (el('endturn').onclick = () => { if (confirm('Biztosan befejezed a köröd? A megmaradt akcióid elvesznek.')) call('end_turn', { p_game: id }); });
       }
       // letelepedés
@@ -1013,7 +1013,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const x = ctxOf(cid); if (!x.m) return '';
       const sl = slotsOf(cid);
       return (kind === 'u' ? `<div class="muted" style="margin:0 0 6px">Toborzás: <b>${esc(cname(cid))}</b> ${ii('Egy kaszárnya körönként egy egységet tud felállítani. Az egység árát ki kell fizetned. Koppints egy sorra a részletekért és a toborzáshoz.')}</div>` :
-        `<div class="muted" style="margin:0 0 6px">Építési hely: <b>${sl.used}/${sl.cap}</b> ${ii('Az épületek és egységek PB-ára minden már meglévő épülettel / egységgel kb. 5%-kal nő, ezért a nagy birodalom többe kerül. Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de a szintes épületek (📈) fejleszthetők. Koppints egy sorra a részletekért és az építéshez.')}</div>`) + (kind === 'u' ? KU : KB).map(k => itemRow(cid, k)).join('');
+        `<div class="muted" style="margin:0 0 6px">Építési hely: <b>${sl.used}/${sl.cap}</b> ${ii('Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de a szintes épületek (📈) fejleszthetők. Koppints egy sorra a részletekért és az építéshez.')}</div>`) + (kind === 'u' ? KU : KB).map(k => itemRow(cid, k)).join('');
     }
     const catIcons = (key, cur) => `<div class="stabs"><button data-sub="${key}:b" class="${cur === 'b' ? 'on' : ''}">🏗️ Építés</button><button data-sub="${key}:u" class="${cur === 'u' ? 'on' : ''}">🪖 Toborzás</button></div>`;
     // ---- teljes képernyős ablak: épület / egység / egység-infó ----
@@ -1210,6 +1210,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const t = e.target;
       if (t.closest('[data-pop]')) { const k = t.closest('[data-pop]').dataset.pop; pop = pop === k ? null : k; paintBars(); return; }
       if (t.closest('#ov_b')) { history.back(); return; }
+      const xa = t.closest('[data-xact]'); if (xa) { if (V.xact && confirm('Extra akció vásárlása: ' + V.xact.price + ' PB. Megveszed?')) call('buy_action', { p_game: id }); return; }
       const ua = t.closest('[data-ua]'); if (ua) { unitAction(ua.dataset.ua); return; }
       const ust = t.closest('[data-ustat]'); if (ust) { if (upop) openOv({ t: 'ustat', r: upop }); return; }
       const uo = t.closest('[data-uopen]'); if (uo) { const p = uo.dataset.uopen.split(':'); let r;
