@@ -11,7 +11,8 @@ agyus:'<ellipse cx="16" cy="29" rx="14" ry="2" fill="#0003"/><g stroke="#2b2118"
 lovas:'<ellipse cx="16" cy="29.5" rx="13" ry="1.8" fill="#0003"/><g stroke="#2b2118" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 15.5c-3 .5-4.5 4-3.6 8" fill="none" stroke="#3b2410" stroke-width="2.4"/><path d="M9 21.5l-.6 7h2.4l.8-6.5zM13 22l-.3 6.5h2.4l.4-6.5zM19.5 22l.4 6.5h2.4l-.2-6.5zM23 21.5l1.2 6.5h2.4l-1.6-7z" fill="#7a4a22"/><path d="M8 28.5h2.8M12.5 28.5h2.9M19.8 28.5h2.9M24.2 28.5h2.9" stroke="#222" stroke-width="1.8"/><path d="M7 17c0-3.2 3.5-5 8-5h6c2.5 0 4.2 1.2 5 3.3L25 22H11c-2.5 0-4-2-4-5z" fill="#8f5a2b"/><path d="M21 14.5 24.5 7.5l5 1.5 1.8 4.2-3.3 1.6-1.6-1.8-2.6 3.6z" fill="#8f5a2b"/><path d="M24.5 7.5l.4-3 2 2.4" fill="#8f5a2b"/><path d="M22 14.5l2.5-6.5" fill="none" stroke="#3b2410" stroke-width="2"/><circle cx="28" cy="10.4" r=".8" fill="#222" stroke="none"/><path d="M11 12.6 15 12h5l.5 3.2c-3 1-7 1-9.500-.6z" fill="__C__"/><path d="M13 12c-.5-3 .5-5 2-5.600 2 .4 2.800 2.600 2.200 5.600z" fill="__C__"/><circle cx="15.200" cy="4.800" r="2.400" fill="#f0c9a0"/><path d="M12.800 4.600a2.500 2.500 0 0 1 4.800 0z" fill="#b9c1cc"/><path d="M18 11 28 -1" fill="none" stroke="#5a3b1a" stroke-width="1.500"/><path d="M28 -1l-3.200.9 1.200 1.700z" fill="#cfd6de"/></g>',
 korhaz:'<ellipse cx="16" cy="28.6" rx="14" ry="2.2" fill="#0003"/><g stroke="#2b2118" stroke-width="1.2" stroke-linejoin="round"><rect x="5" y="11" width="22" height="16" fill="#efe7d3"/><path d="M3 12 16 3l13 9z" fill="__C__"/><rect x="13.5" y="21" width="5" height="6" fill="#8a5a2b"/><path d="M14.7 13.5h2.6V16H20v2.6h-2.7v2.4h-2.6v-2.4H12V16h2.7z" fill="#d62828" stroke="#7a1010" stroke-width=".6"/></g>',
 sereg:'<ellipse cx="16" cy="29.5" rx="10" ry="1.8" fill="#0003"/><g stroke="#222" stroke-width="1.4" stroke-linejoin="round"><path d="M16 3 27 7v8c0 7-5 11-11 14C10 26 5 22 5 15V7z" fill="__C__"/><path d="M16 3 27 7v8c0 7-5 11-11 14z" fill="#0002" stroke="none"/><path d="M16 8.5l1.7 3.6 4 .5-3 2.7.8 3.9L16 17.2l-3.5 2 .8-3.9-3-2.7 4-.5z" fill="#fff" stroke="#fff" stroke-width=".4"/></g>',
-csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 8L28 5l-3.6 8.2L31 16l-6.8 2.6L27 27l-8-4.4L16 31l-3-8.4L5 27l2.8-8.4L1 16l6.6-2.8L4 5l8.8 4z" fill="#f0641e" stroke="#5a1500" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 7l2 6 6 1-5 3.8 1.2 6-4.2-3.4-4.2 3.4 1.2-6L8 14l6-1z" fill="#ffc83a"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M10 10l12 12M22 10 10 22"/></g><g stroke="#3a2815" stroke-width=".8" stroke-linecap="round"><path d="M10 10l12 12M22 10 10 22"/></g>'
+csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><circle cx="16" cy="15" r="14" fill="#d90429" fill-opacity=".28"/><g stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l16 16M27 4L11 20" stroke="#2b2118" stroke-width="5.4"/><path d="M5 4l16 16M27 4L11 20" stroke="#eef2f6" stroke-width="3"/><path d="M17.5 23.5l6-6M14.5 23.5l-6-6" stroke="#2b2118" stroke-width="5.4"/><path d="M17.5 23.5l6-6M14.5 23.5l-6-6" stroke="#e0a82e" stroke-width="3"/><path d="M21 21l5 5M11 21l-5 5" stroke="#2b2118" stroke-width="5"/><path d="M21 21l5 5M11 21l-5 5" stroke="#7a2e1d" stroke-width="2.8"/></g>',
+lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 5-9 0 3 1 5 3 5 0-5-1-8 1-13z" fill="#f0641e" stroke="#5a1500" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 12c1 4 5 6 5 10a5 5 0 0 1-10 0c0-3 1-4 3-6 0 2 1 3 2 3 0-2-1-4 0-7z" fill="#ffc83a"/>'
 };
 
 // A Kárpátok öröksége – interaktív térkép
@@ -70,7 +71,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
   const MK = window.KARPAT_IKONOK;
   const IKON_VB = '-3 -5 38 38';
   const EPULET = ['varos', 'var', 'kaszarnya', 'korhaz', 'bank', 'apatsag', 'ut'], SEREG = ['sereg', 'gyalogos', 'agyus', 'lovas'];
-  const NEVEK = { varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', korhaz: 'Kórház', lovas: 'Lovas', bank: 'Bank', apatsag: 'Apátság', ut: 'Út', sereg: 'Sereg', gyalogos: 'Puskás', agyus: 'Ágyús', csata: 'Csata' };
+  const NEVEK = { varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', korhaz: 'Kórház', lovas: 'Lovas', bank: 'Bank', apatsag: 'Apátság', ut: 'Út', sereg: 'Sereg', lazadas: 'Lázadás', gyalogos: 'Puskás', agyus: 'Ágyús', csata: 'Csata' };
   const ROM = ['', 'I', 'II', 'III'];
   const ME_COLOR = '#16a34a';
   const OTHER = ['#9b3fd0', '#f08a00', '#0bb0d6', '#8a5a2b', '#5b6b7c', '#c9a800', '#6d4cff', '#b36b00'];
@@ -159,7 +160,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
 
     // ---- játékállapot ----
     const S = { players: [], me: null, colors: {}, owners: {}, markers: [], rel: {} };
-    const RELC = { war: '#d90429', ally: '#22c55e' };
+    const RELC = { war: '#d90429', ally: '#84cc16' };
     const colorOf = pid => S.colors[pid] || '#888';
     function setPlayers(list, me) {
       const sig = JSON.stringify([list, me]); if (sig === S.sigP) return; S.sigP = sig;
@@ -190,8 +191,8 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
         const dx = b.cx - a.cx, dy = b.cy - a.cy, L = Math.hypot(dx, dy) || 1; let ux = dx / L, uy = dy / L;
         if (cv) { const tx = b.cx - cv.c[0], ty = b.cy - cv.c[1], tl = Math.hypot(tx, ty) || 1; ux = tx / tl; uy = ty / tl; }
         const ex = b.cx - ux * 12, ey = b.cy - uy * 12;
-        const rc = r.atk ? '#d90429' : '#1d4ed8';
-        routeG.append(mk('path', { d: cv ? cv.d : `M${a.cx},${a.cy} L${ex},${ey}`, fill: 'none', stroke: rc, 'stroke-width': 5, 'stroke-dasharray': '12 8', 'stroke-linecap': 'round', 'stroke-opacity': .9 }));
+        const rc = r.mate ? '#65a30d' : r.atk ? '#d90429' : '#1d4ed8';
+        routeG.append(mk('path', { d: cv ? cv.d : `M${a.cx},${a.cy} L${ex},${ey}`, fill: 'none', stroke: rc, 'stroke-width': 5, 'stroke-dasharray': r.mate ? '4 8' : '12 8', 'stroke-linecap': 'round', 'stroke-opacity': .9 }));
         routeG.append(mk('path', { d: `M${b.cx},${b.cy} L${b.cx - ux * 24 - uy * 11},${b.cy - uy * 24 + ux * 11} L${b.cx - ux * 24 + uy * 11},${b.cy - uy * 24 - ux * 11} Z`, fill: rc, stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round' })); });
     }
     function setHot(ids) { const sig = JSON.stringify(ids); if (sig === S.sigH) return; S.sigH = sig; hotG.innerHTML = ''; (ids || []).forEach(id => { if (!paths[id]) return; const d = paths[id].getAttribute('d'); hotG.append(mk('path', { d, fill: '#d90429', 'fill-opacity': .5, stroke: '#d90429', 'stroke-width': 10, 'stroke-opacity': .95, 'stroke-linejoin': 'round' })); }); }
@@ -215,16 +216,16 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
           roadG.append(mk('path', { d: h, fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-opacity': .97 })); });
       }
       const rebDone = {};
-      S.markers.filter(m => m.tipus === 'csata' && m.felirat === 'Lázadás').forEach(m => {
+      S.markers.filter(m => m.tipus === 'lazadas').forEach(m => {
         if (rebDone[m.megye] || !paths[m.megye]) return; rebDone[m.megye] = 1; const d = paths[m.megye].getAttribute('d');
         rebG.append(mk('path', { d, fill: 'url(#rebHatch)', stroke: '#a8483a', 'stroke-opacity': .55, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-dasharray': '6 6' }));
       });
       S.markers.forEach(m => {
         const c = byId[m.megye]; if (!c || !MK[m.tipus] || m.tipus === 'ut') return; const k = m.at ? 0 : (slot[m.megye] = (slot[m.megye] || 0)); if (!m.at) slot[m.megye]++;
-        let x = c.cx + (k % 3 - 1) * 38, y = c.cy + 28 + Math.floor(k / 3) * 38 + (m.tipus === 'csata' ? -56 : 0);
+        let x = c.cx + (k % 3 - 1) * 38, y = c.cy + 28 + Math.floor(k / 3) * 38 + (m.tipus === 'csata' || m.tipus === 'lazadas' ? -56 : 0);
         if (m.at && byId[m.at.from] && byId[m.at.to]) { const A = byId[m.at.from], B = byId[m.at.to], t = Math.max(.08, Math.min(.92, m.at.t)); x = A.cx + (B.cx - A.cx) * t; y = A.cy + (B.cy - A.cy) * t - 8; }
         const s = mk('svg', { x: x - 19, y: y - 19, width: 38, height: 38, viewBox: IKON_VB, overflow: 'visible' });
-        s.innerHTML = '<title>' + esc(m.felirat || NEVEK[m.tipus]) + '</title>' + (m.tipus === 'csata' ? '' : `<circle cx="16" cy="14" r="19" fill="${m.red ? '#ffe3e0' : '#fff8e6'}" fill-opacity=".93" stroke="${m.red ? '#d90429' : (m.szin || '#3a2815')}" stroke-width="${m.red ? 4 : 3}"${m.at ? ' stroke-dasharray="6 4"' : ''}/>${m.hl ? '<circle cx="16" cy="14" r="23" fill="none" stroke="#f2c94c" stroke-width="5"/><circle cx="16" cy="14" r="23" fill="none" stroke="#7a2e1d" stroke-width="1.5"/>' : ''}`) + MK[m.tipus].replace(/__C__/g, m.szin || '#888') +
+        s.innerHTML = '<title>' + esc(m.felirat || NEVEK[m.tipus]) + '</title>' + (m.tipus === 'csata' || m.tipus === 'lazadas' ? '' : `<circle cx="16" cy="14" r="19" fill="${m.red ? '#ffe3e0' : '#fff8e6'}" fill-opacity=".93" stroke="${m.red ? '#d90429' : (m.szin || '#3a2815')}" stroke-width="${m.red ? 4 : 3}"${m.at ? ' stroke-dasharray="6 4"' : ''}/>${m.hl ? '<circle cx="16" cy="14" r="23" fill="none" stroke="#f2c94c" stroke-width="5"/><circle cx="16" cy="14" r="23" fill="none" stroke="#7a2e1d" stroke-width="1.5"/>' : ''}`) + MK[m.tipus].replace(/__C__/g, m.szin || '#888') +
           (m.szam ? `<circle cx="29" cy="28" r="10" fill="#fff" stroke="#222" stroke-width="1.6"/><text x="29" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#222" font-family="Georgia">${m.szam}</text>` : '') +
           (m.szint ? `<circle cx="27" cy="3" r="6" fill="#3a2815" stroke="#f4ecd4" stroke-width="1"/><text x="27" y="6" text-anchor="middle" font-size="8" font-weight="700" fill="#f4ecd4" font-family="Georgia">${ROM[m.szint] || m.szint}</text>` : '');
         s.dataset.mi = S.markers.indexOf(m); mkG.append(s);
@@ -260,7 +261,7 @@ csata:'<ellipse cx="16" cy="28" rx="12" ry="2" fill="#0003"/><path d="M16 1l3.2 
       let pbHtml = `<div class="thead" style="background:${td.bg}"><span>${td.em}</span></div><div class="pgrid2">
           ${tl(pl ? `<span class="dot" style="background:${colorOf(pid)}"></span>` : '⚪', pl ? esc(pl.nev) + (pid === S.me ? ' (te)' : '') : 'gazdátlan', 'Tulajdonos')}
           ${tl(rIcon, rs ? rs[1] : esc(String(c.nyersanyag).replace(/\(.*/, '').trim()), 'Termel', 'A megye nyersanyaga. Termeléskor ebből kapsz kockadobás szerinti mennyiséget.')}
-          ${tl('👥', esc(c.nepesseg), 'Népesség', 'A népesség adja az adóbevétel és a pontszám alapját.')}
+          ${tl('👥', esc(c.nepesseg), 'Népesség', 'A népesség adja az adóbevétel és a pontszám alapját, és annyi épület állhat a megyében (az apátság bővíti).')}
           ${tl('⛰️', esc(c.terep), 'Terep')}
           ${opts.extraTop ? opts.extraTop(c) : ''}
         </div>
