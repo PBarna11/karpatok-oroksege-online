@@ -208,7 +208,7 @@
   details.dt{margin:6px 0;background:#fff8e6;color:#2b2118;border:1px solid #c8b88e;border-radius:10px;padding:4px 10px}details.dt summary{cursor:pointer;font-weight:700;padding:5px 0;font-size:.92rem}details.dt[open] summary{border-bottom:1px solid #d8c9a8;margin-bottom:4px}
   .pwt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.pwt>div{background:#fff8e6;border:1px solid #c8b88e;border-radius:10px;padding:6px 4px;text-align:center;color:#2b2118}.pwt small{display:block;font-size:.78rem;color:#6b5430}.pwt b{font-size:1.3rem;color:#7a2e1d;white-space:nowrap}
   .lossb{background:#fdeeea;border:1px solid #e3b7ab;border-radius:10px;padding:5px 10px;margin:8px 0;color:#2b2118}
-  .vtab{width:100%;border-collapse:collapse;font-size:.88rem;margin:4px 0}.vtab th{font-size:.7rem;color:#6b5430;text-align:right;font-weight:600}.vtab th:first-child{text-align:left}.vtab td{padding:3px 4px;border-bottom:1px solid #d8c9a844}.vtab td:first-child{display:flex;align-items:center;gap:4px}.vtab td:not(:first-child){text-align:right;font-weight:700}
+  .vtab{width:100%;border-collapse:collapse;font-size:.88rem;margin:4px 0}.vtab th{font-size:.7rem;color:#6b5430;text-align:right;font-weight:600}.vtab th:first-child{text-align:left}.vtab td{padding:3px 4px;border-bottom:1px solid #d8c9a844}.vtab td:first-child{display:flex;align-items:center;gap:4px}.vtab td:not(:first-child){text-align:right;font-weight:700}.vtab td.hl{background:#f2c94c55;border-radius:6px}
   .vbox{background:#fff8e6;border:1px solid #c8b88e;border-radius:12px;padding:6px 10px;margin:8px 0;color:#2b2118}.vbox .vhd{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:#6b5430}.vbox .vnow{font-size:.82rem;color:#6b5430;margin-top:2px}
 </style>
 </head>
@@ -694,7 +694,8 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     // a csoport összes értéke egy-egy ellenfél-fajta ellen
     const valsVs = u => { const e = effAll(u), ev = [e.gy, e.ag, e.lo]; return TY.map((k, j) => ({ k, a: ev.reduce((q, n, i) => q + n * MA[i][j], 0), d: ev.reduce((q, n, i) => q + n * MD[i][j], 0) })); };
     function valTable(u, compact) { const col = '#7a2e1d';
-      return `<table class="vtab"><tr><th>${compact ? 'Ellen' : 'Ellenfél ellen'}</th><th>⚔️${compact ? '' : ' Támadás'}</th><th>🛡️${compact ? '' : ' Védekezés'}</th></tr>${valsVs(u).map(r => `<tr><td>${icoSvg(r.k, col, 20)}${compact ? '' : ' ' + UN[r.k].name}</td><td>${Math.round(r.a)}</td><td>${Math.round(r.d)}</td></tr>`).join('')}</table>`; }
+      const vs = valsVs(u), ma = Math.max(...vs.map(r => Math.round(r.a))), md = Math.max(...vs.map(r => Math.round(r.d))), mi = (f) => Math.min(...vs.map(r => Math.round(f(r)))), hl = (v, m, f) => m > 0 && Math.round(v) === m && m > mi(f) ? ' class="hl"' : '';
+      return `<table class="vtab"><tr><th>${compact ? 'Ellen' : 'Ellenfél ellen'}</th><th>⚔️${compact ? '' : ' Támadás'}</th><th>🛡️${compact ? '' : ' Védekezés'}</th></tr>${vs.map(r => `<tr><td>${icoSvg(r.k, col, 20)}${compact ? '' : ' ' + UN[r.k].name}</td><td${hl(r.a, ma, q => q.a)}>${Math.round(r.a)}</td><td${hl(r.d, md, q => q.d)}>${Math.round(r.d)}</td></tr>`).join('')}</table>${compact ? '' : '<div class="muted" style="font-size:.72rem">A halvány kiemelés azt jelzi, melyik fajta ellen a legerősebb.</div>'}`; }
     const hpOf = (u, ks) => { let n = 0, h = 0, mx = 0; (ks || TY).forEach(k => { const c = u[k] || 0; n += c; mx += c * HPU[k]; h += c * HPU[k] - (u['dmg_' + k] || u['d' + k] || 0); }); return n ? { n, hp: Math.round(h), max: mx, pct: Math.round(h / mx * 100) } : { n: 0, hp: 0, max: 0, pct: 0 }; };
     // fajtánkénti életerő-sorok (db, sáv, fő)
     const typeRows = u => TY.filter(k => u[k] > 0).map(k => { const h = hpOf(u, [k]); return `<div style="margin:5px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:.85rem;line-height:1.3"><span>${UN[k].em} ${UN[k].name} ×${u[k]}</span><span style="white-space:nowrap">❤️ <b>${h.hp}</b> / ${h.max}</span></div><div class="hp" style="margin:2px 0 0"><i style="width:${Math.max(2, h.pct)}%"></i></div></div>`; }).join('');
@@ -886,7 +887,9 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     }
     // ---- szétválasztás: külön ablak ----
     function spPrev(a) { const mk = f => TY.filter(k => f(k) > 0).map(k => UN[k].em + ' ' + f(k) + ' ' + UN[k].name.toLowerCase()).join(' · ') || '–';
-      return `<div class="spbox"><small>Leválik (új egység)</small><b>${mk(k => usplit[k])}</b></div><div class="spbox"><small>Itt marad</small><b>${mk(k => a[k] - usplit[k])}</b></div>`; }
+      const u0 = V.units.find(x => x.county === a.county && x.owner === a.owner), one = u0 ? subOf(u0, a) : a, part = (take) => { const o = {}; TY.forEach(k => { const n = take(k); o[k] = n; o['dmg_' + k] = a[k] ? (one['dmg_' + k] || 0) * n / a[k] : 0; }); return o; };
+      const pa = part(k => usplit[k]), pb = part(k => a[k] - usplit[k]), box = (t, u, f) => `<div class="spbox"><small>${t}</small><b>${mk(f)}</b>${tot0(u) ? `<div style="text-align:left;margin-top:4px">${valTable(u, true)}</div>` : ''}</div>`, tot0 = u => u.gy + u.ag + u.lo;
+      return box('Leválik (új egység)', pa, k => usplit[k]) + box('Itt marad', pb, k => a[k] - usplit[k]); }
     function ovSplit(o) {
       const a = V.armies.find(x => x.id === o.army); if (!a || !usplit || usplit.army !== a.id) return ['', ''];
       const u = V.units.find(x => x.county === a.county && x.owner === a.owner), col = myColor(), one = u ? subOf(u, a) : a, picked = TY.reduce((q, k) => q + usplit[k], 0);
