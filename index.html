@@ -224,6 +224,7 @@
 <script src="config.js"></script>
 <script src="kezdo.js?v=20261213a" charset="utf-8"></script>
 <script src="terkep.js?v=20261225a" charset="utf-8"></script>
+<script src="tanulo.js?v=20261225a" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -431,9 +432,12 @@
       $app.innerHTML = head('Játékaim') + (lst.length ? lst.map(gameCard).join('') : '<p class="muted">Nincs futó vagy gyülekező játékod.</p>');
     } else if (screen === 'nyitott') {
       $app.innerHTML = head('Csatlakozható játékok') + (open.length ? open.map(gameCard).join('') : '<p class="muted">Jelenleg nincs nyitott játék.</p>');
+    } else if (screen === 'tanulo') {
+      if (window.KarpatTanulo) window.KarpatTanulo.mount($app, { onBack: () => { location.hash = '#/m/profil'; } });
+      else $app.innerHTML = head('Tanuló mód') + '<p class="muted">A tanuló mód most nem érhető el.</p>';
     } else if (screen === 'profil') {
       const fin = mine.filter(g => g.status === 'finished');
-      $app.innerHTML = head('Profilom') + `<div class="stats"><div class="stat"><b>${count('running')}</b>futó ${ii('A jelenleg futó játékaid száma.')}</div><div class="stat"><b>${count('lobby')}</b>gyülekező</div><div class="stat"><b>${fin.length}</b>lejátszott</div></div>
+      $app.innerHTML = head('Profilom') + `<a href="#/m/tanulo" class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:12px;text-decoration:none;color:inherit;text-align:left"><span style="font-size:1.8rem">🎓</span><div><b>Tanuló mód</b><br><small class="muted">Interaktív bemutató a játék minden részéről</small></div></a><div class="stats"><div class="stat"><b>${count('running')}</b>futó ${ii('A jelenleg futó játékaid száma.')}</div><div class="stat"><b>${count('lobby')}</b>gyülekező</div><div class="stat"><b>${fin.length}</b>lejátszott</div></div>
         <h4 class="sec">Összesített statisztika ${ii('Minden lezárult játékod számai együtt. Ezek tartósak: a játék törlése sem törli őket.')}</h4><div id="pstats" class="sgrid"><p class="muted">Betöltés…</p></div>
         <h4 class="sec">Befejezett játékok</h4>${fin.length ? fin.map(gameCard).join('') : '<p class="muted">Még nincs befejezett játékod.</p>'}`;
       sb.rpc('my_stats').then(({ data: d, error: e }) => {
