@@ -41,6 +41,21 @@
   .tn-log{font-size:.85rem;max-height:240px;overflow:auto}.tn-log div{padding:4px 0;border-bottom:1px solid var(--line)}
   .tn-q button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--bg);color:var(--ink);border-color:var(--line)}.tn-q button.right{background:#2e9e4f;color:#fff;border-color:#2e9e4f}.tn-q button.wrong{background:#d90429;color:#fff;border-color:#d90429}
   .tn input[type=range]{width:100%;accent-color:var(--accent)}
+  .pg{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:8px}
+  .pg-res{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.9rem;padding:4px 2px;border-bottom:1px solid var(--line)}.pg-res .big{font-size:1.15rem;font-weight:700;color:var(--accent)}
+  .pg-ctl{display:flex;justify-content:space-between;align-items:center;padding:6px 2px}
+  .pg-msg{background:var(--bg);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:6px 8px;font-size:.88rem;margin:4px 0 8px}
+  .pg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .pg-t{border:2px solid var(--line);border-radius:10px;padding:4px;text-align:center;font-size:.78rem;line-height:1.2;min-height:78px;background:var(--bg);cursor:pointer}.pg-t b{display:block;font-size:.8rem}.pg-t small{display:block;color:var(--muted)}
+  .pg-t.me{border-color:#2e9e4f;background:#2e9e4f1f}.pg-t.en{border-color:#d90429;background:#d904291a}.pg-t.fr{border-color:#8a8f98}.pg-t.on{outline:3px solid var(--gold)}
+  .pg-ic{min-height:20px;display:flex;justify-content:center;align-items:center;gap:1px}.pg-n{font-weight:700;font-size:.8rem}
+  .pg-tabs{display:flex;gap:4px;margin:8px 0}.pg-tabs button{flex:1;padding:8px 2px;font-size:.82rem;background:var(--bg);color:var(--ink);border-color:var(--line)}.pg-tabs button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .pg-h{margin-bottom:4px}.pg-pill{font-size:.75rem;color:#fff;border-radius:99px;padding:1px 9px}.pg-pill.me{background:#2e9e4f}.pg-pill.en{background:#d90429}.pg-pill.fr{background:#8a8f98}
+  .pg-s{margin:12px 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .pg-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .pg-b{padding:9px 12px;font-size:.9rem}.pg-b.sm{padding:6px 10px;font-size:.85rem}.pg-b.atk{background:#b3261e;border-color:#b3261e}.pg-b:not(.sm){width:100%}.pg-row .pg-b,.pg-ctl .pg-b{width:auto}
+  .pg-cs{display:inline-flex;flex-wrap:wrap;gap:3px;font-size:.78rem}.pg-cs span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 6px}.pg-cs span.lack{border-color:#d90429;color:#d90429}
+  .pg-why{display:block;color:#d90429;font-size:.74rem}.pg small.ok{display:block;color:#2e9e4f}
   .tn-slot{display:inline-flex;width:46px;height:46px;border:2px dashed var(--line);border-radius:10px;align-items:center;justify-content:center;margin:3px}.tn-slot.f{border-style:solid;border-color:var(--accent);background:var(--bg)}
   `;
 
@@ -219,6 +234,142 @@
           $(r, '#q').innerHTML = `<div class="hd">${i + 1}. kérdés / ${Q.length}</div><b>${q[0]}</b>` + q[1].map((a, k) => `<button data-k="${k}">${a}</button>`).join('') + '<div id="qm"></div>';
           $$(r, '#q button[data-k]').forEach(b => b.onclick = () => { const k = +b.dataset.k; $$(r, '#q button[data-k]').forEach(x => { x.disabled = true; if (+x.dataset.k === q[2]) x.classList.add('right'); }); if (k !== q[2]) b.classList.add('wrong'); else ok++; $(r, '#qm').innerHTML = `<div class="tn-note ${k === q[2] ? 'good' : 'warn'}">${k === q[2] ? '✔ Helyes! ' : '✘ Nem egészen. '}${q[3]}</div><button id="qn">${i + 1 < Q.length ? 'Tovább ›' : 'Eredmény'}</button>`; $(r, '#qn').onclick = () => { i++; show(); }; }); };
         show(); } }
+  ]);
+
+
+  // ---------- próbajáték (lebutított, működő minta) ----------
+  function miniGame(host) {
+    const RI = { pb: '🪙', buza: '🌾', fa: '🪵', vas: '🔩', szen: '🪨', tegla: '🧱', w: '👷' }, RN = { buza: 'búza', fa: 'fa', vas: 'vasérc', szen: 'szén', tegla: 'tégla', pb: 'PB', w: 'munkaerő' };
+    const BN = { varos: 'Város', kaszarnya: 'Kaszárnya', apatsag: 'Apátság' }, TN = ['Nagyon alacsony', 'Alacsony', 'Normál', 'Magas', 'Nagyon magas'], TM = [0.5, 0.7, 1, 1.35, 1.7], TR = [0.5, 1, 4, 10, 18];
+    const BC = { varos: { pb: 200, buza: 2, szen: 1, tegla: 1, w: 1 }, kaszarnya: { pb: 150, fa: 2, vas: 1, szen: 1, tegla: 1, w: 1 }, apatsag: { pb: 200, buza: 1, fa: 1, szen: 1, tegla: 1, w: 1 } };
+    const UC = { gy: { pb: 100, buza: 1, fa: 1, vas: 1, w: 1 }, ag: { pb: 200, fa: 1, vas: 2, szen: 1, w: 1 }, lo: { pb: 150, buza: 2, fa: 1, vas: 1, w: 1 } };
+    const SHOPD = { buza: [15, 23, 34, 50], fa: [17, 26, 38, 56], vas: [34, 51, 77, 112], szen: [21, 32, 47, 69], tegla: [21, 32, 47, 69] };
+    const U = (gy, ag, lo) => ({ n: { gy, ag, lo }, max: { gy, ag, lo }, d: { gy: 0, ag: 0, lo: 0 } });
+    const C = (id, nev, res, pop, owner, b, u) => ({ id, nev, res, pop, owner, b, u, att: null, rebel: 0, prod: false, rec: false, occ: false, ops: 0 });
+    let S;
+    const fresh = () => ({ round: 7, left: 6, money: 1200, res: { buza: 20, fa: 25, vas: 15, szen: 20, tegla: 20 }, workers: 18, tax: 2, taxSet: false, bought: {}, bq: { buza: 5, fa: 5, vas: 5, szen: 5, tegla: 5 }, sel: 5, tab: 'megye', log: [], snd: { gy: 0, ag: 0, lo: 0 }, tv: null,
+      msg: 'Ez egy mintaállás a 7. körből. Koppints egy megyére, és próbálj ki bármit!',
+      c: [C(0, 'Komárom', 'szen', 2, 'me', [], U(1, 0, 0)), C(1, 'Pest', 'buza', 4, 'me', ['varos'], U(2, 0, 0)), C(2, 'Heves', 'fa', 3, null, [], U(0, 0, 0)), C(3, 'Borsod', 'vas', 3, 'en', ['varos'], U(2, 1, 0)),
+        C(4, 'Veszprém', 'tegla', 2, 'me', [], U(1, 0, 0)), C(5, 'Fejér', 'fa', 3, 'me', ['varos', 'kaszarnya'], U(2, 1, 0)), C(6, 'Tolna', 'buza', 2, null, [], U(0, 0, 0)), C(7, 'Bács', 'vas', 3, 'en', [], U(2, 0, 0))] });
+    S = fresh();
+    const nbr = (a, b) => { const ca = a % 4, cb = b % 4, ra = Math.floor(a / 4), rb = Math.floor(b / 4); return Math.abs(ca - cb) + Math.abs(ra - rb) === 1; };
+    const mine = c => c.owner === 'me', myU = c => c.owner === 'en' ? c.att : c.u, tot = u => u ? u.n.gy + u.n.ag + u.n.lo : 0;
+    const have = k => k === 'pb' ? Math.floor(S.money) : k === 'w' ? S.workers : S.res[k];
+    const lack = cost => Object.keys(cost).filter(k => have(k) < cost[k]);
+    const pay = cost => Object.keys(cost).forEach(k => { if (k === 'pb') S.money -= cost.pb; else if (k === 'w') S.workers -= cost.w; else S.res[k] -= cost[k]; });
+    const chips = cost => '<span class="pg-cs">' + Object.keys(cost).map(k => `<span class="${have(k) < cost[k] ? 'lack' : ''}">${RI[k]}${cost[k]}</span>`).join('') + '</span>';
+    const cap = c => c.pop + (c.b.includes('apatsag') ? 1 : 0);
+    const log = t => { S.log.unshift('<b>' + S.round + '. kör</b> · ' + t); S.log = S.log.slice(0, 40); };
+    const say = t => { S.msg = t; };
+    const spend = () => { if (S.left < 1) { say('⚠️ Elfogyott az akciód! Nyomd meg az „Új kör” gombot.'); return false; } S.left--; return true; };
+    const hpT = u => hpOfSide(u);
+    const unitLine = u => u && tot(u) ? TY.filter(k => u.n[k]).map(k => `${uico(k, 18)}<b>${u.n[k]}</b>`).join(' ') : '<span class="muted">nincs egység</span>';
+    function tierPrice(res, used) { return SHOPD[res][Math.min(3, Math.floor(used / 10))]; }
+    function op(c) {
+      const A = c.att, D = c.u; if (!tot(A) || !tot(D)) return false;
+      const la = 0.8 + 0.4 * Math.random(), ld = 0.8 + 0.4 * Math.random(), ea = dmgVec(A, D, MA).map(x => x * la), ed = dmgVec(D, A, MD).map(x => x * ld);
+      const lD = applyDmg(D, ea), lA = applyDmg(A, ed); c.ops++;
+      log(`⚔️ ${c.nev}, ${c.ops}. hadművelet: a te veszteséged <b>${Math.round(lA)}</b>, az ellenfélé <b>${Math.round(lD)}</b> katona.`);
+      if (!tot(D)) { c.owner = 'me'; ['gy', 'ag', 'lo'].forEach(k => { D.n[k] = A.n[k]; D.max[k] = A.max[k]; D.d[k] = A.d[k]; }); c.att = null; c.ops = 0; c.rebel = 0; log(`🏆 <b>${c.nev}</b> a tiéd lett!`); say(`🏆 Elfoglaltad: ${c.nev}!`); return false; }
+      if (!tot(A)) { c.att = null; c.ops = 0; log(`💀 A támadásod elbukott: ${c.nev}.`); say(`💀 A seregedet legyőzték itt: ${c.nev}.`); return false; }
+      return true;
+    }
+    function occupy(c) {
+      for (let i = 0; i < 5 && c.occ && !c.owner; i++) {
+        const u = c.u, e = TY.map(k => effOf(u, k)), p = 1 - Math.pow(0.6, e[0] + e[1] + 1.5 * e[2]);
+        if (Math.random() < p) { c.owner = 'me'; c.occ = false; log(`🏴 Elfoglaltad: <b>${c.nev}</b> (${i + 1}. próbálkozásra).`); say(`🏴 Elfoglaltad: ${c.nev}!`); return; }
+        const et = e[0] + e[1] + e[2], dm = 6 + c.pop; applyDmg(u, e.map(x => dm * x / et));
+        if (!tot(u)) { c.occ = false; log(`💀 Az elfoglaláshoz küldött seregedet felőrölte a vidék: ${c.nev}.`); say('💀 A sereged elfogyott.'); return; }
+      }
+      if (c.occ) { log(`🏴 ${c.nev}: az elfoglalás nem sikerült még, folytatódik.`); say('🏴 Nem sikerült még. Az elfoglalás az új körben automatikusan folytatódik.'); }
+    }
+    function newRound() {
+      let inc = 0, upk = 0; const ev = [];
+      S.c.forEach(c => { if (c.att) { for (let i = 0; i < 5; i++) if (!op(c)) break; } if (!c.owner && c.occ) occupy(c); });
+      S.c.forEach(c => { if (mine(c) && !c.rebel) inc += (c.pop * 55 + c.b.length * 25) * TM[S.tax]; });
+      S.c.forEach(c => { [c.u, c.att].forEach(u => { if (u && (mine(c) || !c.owner || c.owner === 'en' && u === c.att)) upk += u.n.gy * 15 + u.n.ag * 30 + u.n.lo * 20; }); });
+      S.money = Math.max(0, S.money + inc - upk); const own = S.c.filter(mine); S.workers += own.length;
+      own.forEach(c => {
+        if (c.rebel) { const n = tot(c.u), pr = n === 0 ? 0.33 : Math.min(0.75, 0.5 + 0.125 * (n - 1)); if (Math.random() < pr) { c.rebel = 0; ev.push(`🛡️ ${c.nev}: a lázadást leverték.`); } else { c.rebel++; if (c.rebel >= 5) { c.owner = null; c.rebel = 0; ev.push(`💔 ${c.nev} elszakadt!`); } else ev.push(`🔥 ${c.nev}: a lázadás folytatódik (${c.rebel}/5).`); } }
+        else if (Math.random() < TR[S.tax] / 100 * (c.b.includes('apatsag') ? 0.5 : 1)) { c.rebel = 1; ev.push(`🔥 Lázadás tört ki: ${c.nev}!`); }
+      });
+      S.c.forEach(c => { [c.u, c.att].forEach(u => { if (u && (mine(c) || !c.owner)) TY.forEach(k => { u.d[k] = Math.max(0, u.d[k] - 10 * u.n[k]); }); }); c.prod = false; c.rec = false; });
+      S.round++; S.left = 6; S.taxSet = false; S.bought = {}; S.tv = null;
+      log(`🔔 Új kör: bevétel <b>+${fmt(inc)}</b> PB, fenntartás <b>−${fmt(upk)}</b> PB, +${own.length} munkaerő.` + (ev.length ? ' ' + ev.join(' ') : ''));
+      say(`🔔 ${S.round}. kör: újra 6 akciód van. Bevétel +${fmt(inc)} PB, fenntartás −${fmt(upk)} PB.` + (ev.length ? ' ' + ev.join(' ') : ''));
+    }
+    const sel = () => S.c[S.sel];
+    function act(a) {
+      const c = sel(), [k, x, y] = a.split(':');
+      if (k === 'newround') return newRound();
+      if (k === 'reset') { S = fresh(); return; }
+      if (k === 'tab') { S.tab = x; return; }
+      if (k === 'sel') { S.sel = +x; S.snd = { gy: 0, ag: 0, lo: 0 }; return; }
+      if (k === 'prod') { if (c.prod || c.rebel || !mine(c)) return; if (!spend()) return; const d = 1 + Math.floor(Math.random() * 6); S.res[c.res] += d * 5; c.prod = true; log(`🎲 ${c.nev}: dobás ${d} → +${d * 5} t ${RN[c.res]}.`); return say(`🎲 Dobás: ${d} → +${d * 5} t ${RN[c.res]} (${c.nev}).`); }
+      if (k === 'build') { const cost = BC[x]; if (lack(cost).length) return say('Nincs elég: ' + lack(cost).map(z => RN[z]).join(', ') + '.'); if (!spend()) return; pay(cost); c.b.push(x); log(`🏗️ ${c.nev}: ${BN[x]} megépült.`); return say(`🏗️ Megépült: ${BN[x]} (${c.nev}).`); }
+      if (k === 'rec') { const cost = UC[x]; if (lack(cost).length) return say('Nincs elég: ' + lack(cost).map(z => RN[z]).join(', ') + '.'); if (!spend()) return; pay(cost); c.u.n[x]++; c.u.max[x]++; c.rec = true; log(`🪖 ${c.nev}: új ${NM[x].toLowerCase()} toborozva.`); return say(`🪖 Toborozva: ${NM[x]} (${c.nev}).`); }
+      if (k === 'sup') { const cost = 150 + 100 * c.pop; if (S.money < cost) return say('Nincs elég PB.'); if (!spend()) return; S.money -= cost; c.rebel = 0; log(`💰 ${c.nev}: lázadás lecsendesítve (${cost} PB).`); return say('💰 A lázadás véget ért.'); }
+      if (k === 'snd') { const u = myU(c), cur = S.snd[x] + (+y); S.snd[x] = Math.max(0, Math.min(u ? u.n[x] : 0, cur)); return; }
+      if (k === 'move') { const t = S.c[+x], src = myU(c), n = tot(src); const q = S.snd; const q0 = q.gy + q.ag + q.lo; if (!q0) return say('Előbb válaszd ki, hány egységet küldesz (+ gombok).'); if (c.owner === 'en' && t.owner !== 'me') return say('Csatából csak saját megyébe vonulhatsz vissza.');
+        if (!spend()) return;
+        const part = U(0, 0, 0); TY.forEach(z => { const m = q[z], on = src.n[z]; if (!m) return; const dm = on ? src.d[z] * m / on : 0; part.n[z] = m; part.max[z] = m; part.d[z] = dm; src.n[z] -= m; src.max[z] -= m; src.d[z] -= dm; if (src.n[z] <= 0) src.d[z] = 0; });
+        S.snd = { gy: 0, ag: 0, lo: 0 }; const addTo = (dst, u) => TY.forEach(z => { dst.n[z] += u.n[z]; dst.max[z] += u.max[z]; dst.d[z] += u.d[z]; });
+        if (t.owner === 'en') { if (!t.att) { t.att = U(0, 0, 0); t.ops = 0; } addTo(t.att, part); log(`⚔️ Megtámadtad: ${t.nev}.`); say(`⚔️ Támadás: ${t.nev}. A csata a „Hadművelet” gombbal (vagy az új körben) zajlik.`); } else { addTo(t.u, part); log(`➜ Egység átmozgatva: ${t.nev}.`); say(`➜ Az egység megérkezett: ${t.nev}. (A játékban ez több szakaszig tart.)`); }
+        S.sel = t.id; return; }
+      if (k === 'occ') { if (tot(c.u) < 1) return; if (!spend()) return; c.occ = true; return occupy(c); }
+      if (k === 'opstep') { if (c.att) op(c); return; }
+      if (k === 'taxok') { const lv = S.tv == null ? S.tax : S.tv; if (lv === S.tax) return say('Húzd a csúszkát másik szintre, utána nyomd meg az OK-t.'); if (!S.taxSet && !spend()) return; S.taxSet = true; S.tax = lv; log(`💰 Adószint: ${TN[lv]}.`); return say(`Adószint: ${TN[lv]}. (A mintában azonnal hat, a játékban a következő körtől.)`); }
+      if (k === 'buy') { const q = Math.max(1, Math.floor(+S.bq[x] || 1)), used = S.bought[x] || 0; let cost = 0; for (let i = used; i < used + q; i++) cost += tierPrice(x, i); if (S.money < cost) return say('Nincs elég PB.'); if (used === 0 && !spend()) return; S.money -= cost; S.res[x] += q; S.bought[x] = used + q; log(`⚖️ Vásároltál ${q} t ${RN[x]}-t ${fmt(cost)} PB-ért.`); return say(`⚖️ +${q} t ${RN[x]} (${fmt(cost)} PB).` + (used === 0 ? '' : ' (Ez a nyersanyag már vásárolt a körben, ezért nem fogyott akció.)')); }
+    }
+    function paint() {
+      const c = sel(), bt = S.tab;
+      const tiles = S.c.map(t => {
+        const cl = t.owner === 'me' ? 'me' : t.owner === 'en' ? 'en' : 'fr', u = myU(t), n = tot(u) + (t.owner === 'en' ? tot(t.u) : 0);
+        return `<div class="pg-t ${cl} ${t.id === S.sel ? 'on' : ''}" data-pa="sel:${t.id}"><b>${t.nev}</b><small>${RI[t.res] || ''} · 👥${t.pop}</small><div class="pg-ic">${t.b.map(b => ico(b, '#7a2e1d', 18)).join('')}${t.rebel ? '🔥' : ''}${t.att ? '⚔️' : ''}${t.occ ? '🏴' : ''}</div><div class="pg-n">${tot(myU(t)) ? '🪖' + tot(myU(t)) : ''}${t.owner === 'en' ? ' <span style="color:#d90429">🪖' + tot(t.u) + '</span>' : ''}</div></div>`; }).join('');
+      let body = '';
+      if (bt === 'megye') {
+        const own = mine(c), mu = myU(c), up = c.owner === 'en' ? c.u : null, st = c.owner === 'me' ? 'a tiéd' : c.owner === 'en' ? 'ellenség' : 'gazdátlan';
+        body += `<div class="pg-h"><b>${c.nev}</b> <span class="pg-pill ${c.owner === 'me' ? 'me' : c.owner === 'en' ? 'en' : 'fr'}">${st}</span> <small class="muted">${RI[c.res]} ${RN[c.res]} · 👥 ${c.pop} népesség · ⭐ ${2 + c.pop} pont</small></div>`;
+        if (c.rebel) body += note(`🔥 <b>Lázadás</b> (${c.rebel}/5): nem termel, nem ad adót.`, 'warn') + `<button data-pa="sup" class="pg-b">💰 Lecsendesítés: ${150 + 100 * c.pop} PB · 1 akció</button>`;
+        if (own) {
+          const why = c.rebel ? 'lázadás miatt nem termel' : c.prod ? 'ebben a körben már termelt' : '';
+          body += `<h4 class="pg-s">Termelés</h4><button class="pg-b" data-pa="prod" ${why ? 'disabled' : ''}>🎲 Termel: ${RI[c.res]} ${RN[c.res]} · 1 akció</button>${why ? `<small class="pg-why">${why}</small>` : ''}`;
+          body += `<h4 class="pg-s">Építés <small class="muted">(hely: ${c.b.length}/${cap(c)})</small></h4>` + Object.keys(BC).map(b => { const dup = c.b.includes(b), full = c.b.length >= cap(c) + (b === 'apatsag' ? 1 : 0), needC = b === 'kaszarnya' && !c.b.includes('varos'), l = lack(BC[b]); const why = c.rebel ? 'lázadó megye' : dup ? 'már megvan' : needC ? 'városra van szükség' : full ? 'nincs szabad hely' : l.length ? 'hiányzik: ' + l.map(z => RN[z]).join(', ') : '';
+            return `<div class="pg-row">${ico(b, '#7a2e1d', 30)}<div style="flex:1"><b>${BN[b]}</b> ${dup ? '' : chips(BC[b])}${why && !dup ? `<small class="pg-why">${why}</small>` : ''}${dup ? '<small class="ok">✓ megvan</small>' : ''}</div><button class="pg-b sm" data-pa="build:${b}" ${why ? 'disabled' : ''}>Épít</button></div>`; }).join('');
+          if (c.b.includes('kaszarnya')) body += `<h4 class="pg-s">Toborzás <small class="muted">(kaszárnyánként körönként 1)</small></h4>` + TY.map(k => { const l = lack(UC[k]), why = c.rec ? 'ebben a körben már toborzott' : c.rebel ? 'lázadó megye' : l.length ? 'hiányzik: ' + l.map(z => RN[z]).join(', ') : '';
+            return `<div class="pg-row">${uico(k, 30)}<div style="flex:1"><b>${NM[k]}</b> ${chips(UC[k])}${why ? `<small class="pg-why">${why}</small>` : ''}</div><button class="pg-b sm" data-pa="rec:${k}" ${why ? 'disabled' : ''}>Toboroz</button></div>`; }).join('');
+        }
+        body += `<h4 class="pg-s">Egységek itt</h4><div>${own || !c.owner ? unitLine(c.u) : (c.att ? 'Te: ' + unitLine(c.att) + '<br>Ellenfél: ' + unitLine(c.u) : 'Ellenfél: ' + unitLine(c.u))}</div>`;
+        if (mu && tot(mu)) {
+          const hp = hpT(mu); body += `<div class="tn-hp"><i style="width:${hp.max ? hp.hp / hp.max * 100 : 0}%"></i></div><small class="muted">❤️ ${fmt(hp.hp)} / ${fmt(hp.max)} katona</small>`;
+          body += `<h4 class="pg-s">Mozgatás / támadás <small class="muted">· 1 akció</small></h4><div class="pg-snd">${TY.filter(k => mu.n[k]).map(k => `<div class="tn-st"><span class="l">${uico(k, 20)} ${NM[k]}: <b>${S.snd[k]}</b> / ${mu.n[k]}</span><button data-pa="snd:${k}:-1">−</button><button data-pa="snd:${k}:1">+</button></div>`).join('')}</div>`;
+          body += '<div class="pg-row" style="flex-wrap:wrap">' + S.c.filter(t => nbr(t.id, c.id)).map(t => `<button class="pg-b sm ${t.owner === 'en' ? 'atk' : ''}" data-pa="move:${t.id}">${t.owner === 'en' ? '⚔️ Támad: ' : t.owner === 'me' ? '➜ ' : '➜ '}${t.nev}${t.owner === null ? ' (gazdátlan)' : ''}</button>`).join('') + '</div>';
+          if (!c.owner) body += `<button class="pg-b" data-pa="occ" style="margin-top:6px">🏴 Elfoglalás megkezdése · 1 akció</button><small class="muted" style="display:block">Esély / próbálkozás: <b>${Math.round((1 - Math.pow(0.6, effOf(c.u, 'gy') + effOf(c.u, 'ag') + 1.5 * effOf(c.u, 'lo'))) * 100)}%</b>, körönként 5 próbálkozás.${c.occ ? ' <b>Folyamatban.</b>' : ''}</small>`;
+        }
+        if (c.att && c.owner === 'en') { const a = hpT(c.att), d = hpT(c.u);
+          body += `<h4 class="pg-s">⚔️ Csata folyik</h4><div class="tn-g2"><div class="tn-side a"><b>Te</b><div class="tn-hp"><i style="width:${a.max ? a.hp / a.max * 100 : 0}%"></i></div><small>❤️ ${fmt(a.hp)} / ${fmt(a.max)}</small><div>${unitLine(c.att)}</div></div><div class="tn-side d"><b>Ellenfél</b><div class="tn-hp"><i style="width:${d.max ? d.hp / d.max * 100 : 0}%"></i></div><small>❤️ ${fmt(d.hp)} / ${fmt(d.max)}</small><div>${unitLine(c.u)}</div></div></div><button class="pg-b" data-pa="opstep" style="margin-top:6px">⚔️ 1 hadművelet (ingyen, a próbában)</button><small class="muted" style="display:block">A játékban a hadműveletek maguktól zajlanak, körönként 5.</small>`; }
+      } else if (bt === 'ado') {
+        const lv = S.tv == null ? S.tax : S.tv, base = S.c.filter(t => mine(t) && !t.rebel).reduce((q, t) => q + t.pop * 55 + t.b.length * 25, 0);
+        body += `<h4 class="pg-s">Adószint</h4><input type="range" min="0" max="4" value="${lv}" id="pgtax"><div class="tn-g3" style="margin-top:6px"><div class="tn-t"><small>Szint</small><b id="pgt1">${TN[lv]}</b></div><div class="tn-t"><small>Bevétel / kör</small><b id="pgt2">${fmt(base * TM[lv])}</b></div><div class="tn-t"><small>Lázadás / megye</small><b id="pgt3">${TR[lv]}%</b></div></div><button class="pg-b" data-pa="taxok" style="margin-top:8px">OK – rögzítés · ${S.taxSet ? 'ingyen (már rögzítettél)' : '1 akció'}</button>`;
+        body += `<small class="muted" style="display:block;margin-top:6px">Fenntartás: puskás 15, ágyús 30, lovas 20 PB / kör.</small>`;
+      } else if (bt === 'bolt') {
+        body += `<p class="muted" style="margin:6px 0">Az első vásárlás egy nyersanyagból a körben 1 akció, utána ugyanabból ingyen. Az ár 10 tonnánként lép.</p>` + Object.keys(SHOPD).map(r => { const used = S.bought[r] || 0, q = Math.max(1, Math.floor(+S.bq[r] || 1)); let cost = 0; for (let i = used; i < used + q; i++) cost += tierPrice(r, i);
+          return `<div class="pg-row">${RI[r]}<div style="flex:1"><b>${RN[r]}</b> <small class="muted">egységár ${tierPrice(r, used)} PB/t · vásárolt ${used} t</small></div><input type="number" min="1" max="40" value="${S.bq[r]}" data-bq="${r}" style="width:62px;padding:6px"><button class="pg-b sm" data-pa="buy:${r}" ${S.money < cost ? 'disabled' : ''}>${fmt(cost)} PB</button></div>`; }).join('');
+      } else body += `<div class="tn-log" style="max-height:320px">${S.log.map(l => `<div>${l}</div>`).join('') || '<p class="muted">Még nincs bejegyzés.</p>'}</div>`;
+      const dots = Array.from({ length: 6 }, (_, i) => `<i class="${i < S.left ? 'on' : ''}"></i>`).join('');
+      host.innerHTML = `<div class="pg"><div class="pg-res"><span class="big">🪙 ${fmt(S.money)}</span>${Object.keys(S.res).map(k => `<span>${RI[k]} ${S.res[k]}</span>`).join('')}<span>👷 ${S.workers}</span></div>
+        <div class="pg-ctl"><div><b>${S.round}. kör</b><div class="tn-dots" style="margin:2px 0">${dots}</div></div><div style="text-align:right"><b>${S.left}/6</b> akció<br><button data-pa="newround" class="pg-b sm">🔔 Új kör</button></div></div>
+        <div class="pg-msg">${S.msg}</div><div class="pg-grid">${tiles}</div>
+        <div class="pg-tabs">${[['megye', '📍 Megye'], ['ado', '🎲 Adó'], ['bolt', '⚖️ Bolt'], ['naplo', '📰 Napló']].map(t => `<button data-pa="tab:${t[0]}" class="${bt === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
+        <div class="pg-body">${body}</div><div class="tn-row" style="margin-top:8px"><button class="ghost" data-pa="reset">↺ Újrakezdem a mintát</button></div></div>`;
+    }
+    host.addEventListener('click', e => { const b = e.target.closest('[data-pa]'); if (!b || b.disabled) return; act(b.dataset.pa); paint(); });
+    host.addEventListener('change', e => { if (e.target.dataset.bq) { S.bq[e.target.dataset.bq] = Math.max(1, Math.min(40, Math.floor(+e.target.value || 1))); paint(); } });
+    host.addEventListener('input', e => { if (e.target.id === 'pgtax') { S.tv = +e.target.value; const lv = S.tv, base = S.c.filter(t => mine(t) && !t.rebel).reduce((q, t) => q + t.pop * 55 + t.b.length * 25, 0); host.querySelector('#pgt1').textContent = TN[lv]; host.querySelector('#pgt2').textContent = fmt(base * TM[lv]); host.querySelector('#pgt3').textContent = TR[lv] + '%'; } });
+    paint();
+  }
+  add('proba', '🎮', 'Próbajáték', 'Lebutított, működő minta: próbáld ki!', [
+    { h: 'Játssz egy kört', html: () => `<p>Ez egy <b>mintaállás a 7. körből</b>: van négy megyéd, egy kaszárnyád, sereged, pénzed és nyersanyagod. Szemben ellenség, mellette gazdátlan megyék. <b>Termelj, építs, toborozz, adózz, vásárolj, foglalj el, támadj</b>, és nyomd meg az <b>Új kör</b> gombot, ha elfogytak az akcióid.</p>${note('Ez csak <b>próba</b>: semmit nem ment el, és a számok, árak egyszerűsítettek (a valódi árakat az Építés fülön látod). A mozgás itt azonnali, az ellenség nem lép.', 'good')}<div id="pg"></div>`, init: r => miniGame($(r, '#pg')) }
   ]);
 
   // ---------- megjelenítés ----------
