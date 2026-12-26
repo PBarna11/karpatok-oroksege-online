@@ -424,6 +424,7 @@
           <a class="tile" href="#/m/jatekaim"><span>🎮</span><b>Játékaim</b><small>${count('running')} futó · ${count('lobby')} gyülekező</small></a>
           <a class="tile" href="#/m/nyitott"><span>🚪</span><b>Csatlakozás</b><small>${open.length} nyitott játék</small></a>
           <a class="tile" href="#/m/profil"><span>📊</span><b>Profilom</b><small>${count('finished')} lejátszott</small></a>
+          <a class="tile" href="#/m/tanulo"><span>🎓</span><b>Tanuló mód</b><small>a játék bemutatása</small></a>
           <a class="tile" href="#/m/beall" style="position:relative"><span>⚙️</span><b>Beállítások</b><small>megjelenés${me.is_admin ? ', hibabejelentések' : ''}</small>${repOpen ? '<i style="position:absolute;top:8px;right:10px;width:14px;height:14px;border-radius:50%;background:#d90429;border:2px solid var(--card)"></i>' : ''}</a>
           ${me.is_admin ? '<a class="tile" href="#/m/uj"><span>➕</span><b>Új játék</b><small>admin</small></a>' : ''}
         </div>`;
@@ -433,11 +434,11 @@
     } else if (screen === 'nyitott') {
       $app.innerHTML = head('Csatlakozható játékok') + (open.length ? open.map(gameCard).join('') : '<p class="muted">Jelenleg nincs nyitott játék.</p>');
     } else if (screen === 'tanulo') {
-      if (window.KarpatTanulo) window.KarpatTanulo.mount($app, { onBack: () => { location.hash = '#/m/profil'; } });
+      if (window.KarpatTanulo) window.KarpatTanulo.mount($app, { onBack: () => { location.hash = '#/'; } });
       else $app.innerHTML = head('Tanuló mód') + '<p class="muted">A tanuló mód most nem érhető el.</p>';
     } else if (screen === 'profil') {
       const fin = mine.filter(g => g.status === 'finished');
-      $app.innerHTML = head('Profilom') + `<a href="#/m/tanulo" class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:12px;text-decoration:none;color:inherit;text-align:left"><span style="font-size:1.8rem">🎓</span><div><b>Tanuló mód</b><br><small class="muted">Interaktív bemutató a játék minden részéről</small></div></a><div class="stats"><div class="stat"><b>${count('running')}</b>futó ${ii('A jelenleg futó játékaid száma.')}</div><div class="stat"><b>${count('lobby')}</b>gyülekező</div><div class="stat"><b>${fin.length}</b>lejátszott</div></div>
+      $app.innerHTML = head('Profilom') + `<div class="stats"><div class="stat"><b>${count('running')}</b>futó ${ii('A jelenleg futó játékaid száma.')}</div><div class="stat"><b>${count('lobby')}</b>gyülekező</div><div class="stat"><b>${fin.length}</b>lejátszott</div></div>
         <h4 class="sec">Összesített statisztika ${ii('Minden lezárult játékod számai együtt. Ezek tartósak: a játék törlése sem törli őket.')}</h4><div id="pstats" class="sgrid"><p class="muted">Betöltés…</p></div>
         <h4 class="sec">Befejezett játékok</h4>${fin.length ? fin.map(gameCard).join('') : '<p class="muted">Még nincs befejezett játékod.</p>'}`;
       sb.rpc('my_stats').then(({ data: d, error: e }) => {
