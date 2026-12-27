@@ -224,7 +224,8 @@
 <script src="config.js"></script>
 <script src="kezdo.js?v=20261213a" charset="utf-8"></script>
 <script src="terkep.js?v=20261225a" charset="utf-8"></script>
-<script src="tanulo.js?v=20261225a" charset="utf-8"></script>
+<script src="tanulo.js?v=20261227a" charset="utf-8"></script>
+<script src="demo.js?v=20261227a" charset="utf-8"></script>
 <script>
 (() => {
   'use strict';
@@ -232,7 +233,7 @@
   const getTheme = () => { try { return localStorage.getItem('karpat_theme') || 'auto'; } catch (e) { return 'auto'; } };
   const setTheme = v => { try { localStorage.setItem('karpat_theme', v); } catch (e) {} if (v === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', v); };
   setTheme(getTheme());
-  const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
+  const sbReal = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY), sb = sbReal;
   const $app = document.getElementById('app');
   const GAME_SEL = 'id,name,status,max_players,created_by,created_at,game_players(user_id,profiles(username))';
   const STATUS = { lobby: 'Gyülekezik', running: 'Fut', finished: 'Befejezett' };
@@ -276,6 +277,7 @@
     document.querySelector('main').classList.remove('wide');
     if (!me) return viewAuth();
     const h = location.hash || '#/';
+    if (h === '#/proba') return viewDemo();
     if (h.startsWith('#/game/')) return viewGame(h.slice(7));
     if (h === '#/admin' && me.is_admin) return viewAdmin();
     return viewHome(h.startsWith('#/m/') ? h.slice(4) : '');
@@ -580,7 +582,13 @@
     const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
     return (d ? d + ' nap ' : '') + (h ? h + ' óra ' : '') + (m % 60) + ' perc' + (m < 5 ? ' ' + Math.floor(ms / 1000 % 60) + ' mp' : '');
   }
-  async function viewPlay(id, g) {
+  async function viewDemo() {
+    $app.innerHTML = '<p class="muted">A próbajáték betöltése…</p>';
+    try { window.__demoSb = await window.KarpatDemo.client(); } catch (e) { return fail(e); }
+    return viewPlay('demo', window.KarpatDemo.game(), true);
+  }
+  async function viewPlay(id, g, demo) {
+    const sb = demo ? window.__demoSb : sbReal;
     const K = window.KarpatKezdo;
     document.querySelector('main').classList.add('wide'); document.body.classList.add('game');
     $app.innerHTML = `<div id="pv">
@@ -959,7 +967,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         el('settle').onclick = () => call('place_start', { p_game: id, p_city: sel.city, p_extra: sel.extra });
       } else if (setup && m) sb_.innerHTML = '<div class="card">✓ Letelepedtél. Várjuk a többi játékost…</div>'; else sb_.innerHTML = '';
       document.documentElement.style.setProperty('--hb', Math.max(0, el('hdr').getBoundingClientRect().bottom) + 'px');
-      el('tabs').innerHTML = [['rank', '🤝', 'Diplomácia'], ['prod', '🎲', 'Termelés'], ['trade', '⚖️', 'Kereskedelem'], ['build', '⚒️', 'Építés'], ['news', '📰', 'Napló']].concat(me.is_admin ? [['adm', '⚙️', 'Admin']] : [])
+      el('tabs').innerHTML = [['rank', '🤝', 'Diplomácia'], ['prod', '🎲', 'Termelés'], ['trade', '⚖️', 'Kereskedelem'], ['build', '⚒️', 'Építés'], ['news', '📰', 'Napló']].concat(me.is_admin && !demo ? [['adm', '⚙️', 'Admin']] : [])
         .map(t => `<button data-tab="${t[0]}" class="${tab === t[0] ? 'on' : ''}"><span>${t[1]}</span><small>${t[2]}</small>${tabDot(t[0]) ? '<i class="ndot"></i>' : ''}</button>`).join('');
     }
     function paintPop() {
@@ -1536,9 +1544,10 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     el('pv').addEventListener('change', e => { if (e.target.dataset && e.target.dataset.taxr != null) return; const tfk = e.target.dataset && e.target.dataset.tf; if (tfk) { tf[tfk] = TNUM.includes(tfk) ? Math.max(1, Math.floor(Number(e.target.value) || 1)) : e.target.value; e.target.blur(); if (ov && ov.t === 'offer') paintOv(); else if (tab === 'trade') paintSheet(); return; } if (e.target.dataset && e.target.dataset.bkres) { bkRes[e.target.dataset.bkres] = e.target.value; e.target.blur(); paintSheet(); paintOv(); T && T.refresh && T.refresh(); return; } if (e.target.id === 'bpres') { bpRes = e.target.value; if (tab === 'prod') paintSheet(); else if (T && T.refresh) { const p = el('gamemap').querySelector('.kmap-panel .pb'); if (p) p.dataset.h = ''; T.refresh(); } } });
     document.addEventListener('visibilitychange', visHandler);
     function visHandler() { if (!document.hidden) { document.title = baseTitle; load(); } }
+    if (demo) { el('banner').innerHTML = '<div class="card newround" style="display:flex;gap:6px;align-items:center;padding:4px 8px;font-size:.82rem"><span style="flex:1;line-height:1.2">🎓 <b>Próbajáték</b> – semmi nem mentődik</span><button id="demo_rs" class="ghost" style="padding:3px 8px">↻ Újra</button><button id="demo_x" class="ghost" style="padding:3px 8px">← Vissza</button></div>'; el('demo_rs').onclick = () => { if (confirm('Újrakezded a próbajátékot az elejéről?')) { window.KarpatDemo.reset(); render(); } }; el('demo_x').onclick = () => { location.hash = '#/m/tanulo'; }; }
     await load();
     timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) { load(); if (tab && detail && sub.pd === 'chat') fetchChat(detail); } }, 15000), setInterval(tickMoney, 250), { _c: () => { window.removeEventListener('popstate', onPop); history.pushState = origPush; document.removeEventListener('visibilitychange', visHandler); document.body.classList.remove('noscroll'); } });
-    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, hasTabs: panelTabs, extraPage: extraPage, onHome: () => { location.hash = '#/m/jatekaim'; }, onMarker: r => { if (!r) return false; if (umode) { toggleMerge(r); return true; } if (moveSel || pickMode) return false; T.select(null); usplit = null; upop = r; paintUpop(); return true; }, onSelect: c => {
+    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, hasTabs: panelTabs, extraPage: extraPage, onHome: () => { location.hash = demo ? '#/m/tanulo' : '#/m/jatekaim'; }, onMarker: r => { if (!r) return false; if (umode) { toggleMerge(r); return true; } if (moveSel || pickMode) return false; T.select(null); usplit = null; upop = r; paintUpop(); return true; }, onSelect: c => {
       if (umode && c) { setTimeout(() => T.select(null), 0); return; }
       if (moveSel && c) { pickMoveTarget(c); return; }
       if (pickMode) { if (!c) return; const key = pickMode;
