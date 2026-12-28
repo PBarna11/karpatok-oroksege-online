@@ -151,7 +151,7 @@
   }
   const taxMul = () => TMUL[TLV.indexOf(S.me.tax)] || 1;
   const myC = () => Object.keys(S.owner).map(Number).filter(c => S.owner[c] === ME);
-  const slots = c => ({ used: S.bld.filter(b => b.county === c).length, cap: ((M[c] || {}).nepesseg || 0) + ((S.bld.find(b => b.county === c && b.type === 'apatsag') || {}).level || 0) });
+  const slots = c => ({ used: S.bld.filter(b => b.county === c && b.type !== 'varos').length, cap: ((M[c] || {}).nepesseg || 0) + ((S.bld.find(b => b.county === c && b.type === 'apatsag') || {}).level || 0) });
   function incomeRows() { return myC().map(c => { const pop = M[c].nepesseg, nb = S.bld.filter(b => b.county === c).length; return { pop, rebel: !!S.rebel[c], amount: S.rebel[c] ? 0 : Math.round((pop * 55 + nb * 25) * taxMul()), county: M[c].nev, buildings: nb }; }); }
   function econ() { const rows = incomeRows(), inc = rows.reduce((q, r) => q + r.amount, 0); let army = 0; Object.values(S.units).filter(u => u.owner === ME).forEach(u => { TY.forEach(k => { army += u[k] * UPK[k]; }); }); const build = S.bld.filter(b => S.owner[b.county] === ME).length * 15, admin = Math.max(0, myC().length - 3) * 8; return { rows, inc, army, build, admin }; }
   function endRound() {
