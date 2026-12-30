@@ -21,7 +21,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261230a';
+  const VER = '20261230b';
   let cache = null;
   async function load() {
     if (cache) return cache;

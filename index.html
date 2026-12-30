@@ -170,7 +170,7 @@
   details.lvp{margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}details.lvp summary{cursor:pointer;font-weight:600}
   .rpager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}.rpager button{padding:6px 18px;font-size:1.1rem}.rpager b{font-size:1.05rem}
   .paper{background:#f6efd9;color:#2b2118;border:1px solid #c8b88e;border-radius:8px;padding:10px 12px;margin-top:8px;font-family:Georgia,serif}.paper .np-h{text-align:center;font-weight:700;letter-spacing:.2em;font-size:1.15rem;border-bottom:3px double #2b2118;padding-bottom:4px;margin-bottom:8px}.paper .np-h small{display:block;letter-spacing:0;font-weight:400;font-size:.8rem}
-  .np{border-bottom:1px dotted #8a7a58;padding:6px 0}.np:last-child{border:0}.np h5{margin:0 0 2px;font-size:1rem;letter-spacing:.03em}.np p{margin:0;font-size:.92rem;line-height:1.35}.np.ed{background:#fff8e0;border-left:3px solid #c9961a;padding-left:8px}
+  .np{border-bottom:1px dotted #8a7a58;padding:6px 0}.np:last-child{border:0}.np h5{margin:0 0 2px;font-size:1rem;letter-spacing:.03em}.np p{margin:0;font-size:.92rem;line-height:1.35}.np.bad{background:#f7d4cf;border-left:4px solid #b3121f;padding-left:8px}.np.bad h5{color:#b3121f;text-transform:uppercase}.np.ed{background:#fff8e0;border-left:3px solid #c9961a;padding-left:8px}
   .upop{position:absolute;left:8px;right:8px;bottom:8px;z-index:8;background:#fbf6ea;color:#2b2118;border:1px solid #c8b88e;border-radius:12px;box-shadow:0 3px 14px #0006;padding:10px 12px;max-width:420px;margin:0 auto}
   .upop .uh{display:flex;align-items:center;gap:8px}.upop .uh b{flex:1;font-size:16px}.upop .uh .px{border:0;background:none;font-size:22px;color:#2b2118;padding:0 4px;cursor:pointer;width:auto}
   .upop{max-height:62%;overflow:auto}.upop input[type=number],.upop select{font-size:15px}.blog{font-size:.8rem;color:#6f6254;margin-top:4px;max-height:70px;overflow:auto}.upop-in{margin:6px 0}
@@ -224,7 +224,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="kezdo.js?v=20261213a" charset="utf-8"></script>
-<script src="terkep.js?v=20261230a" charset="utf-8"></script>
+<script src="terkep.js?v=20261230b" charset="utf-8"></script>
 <script src="tanulo.js?v=20261228a" charset="utf-8"></script>
 <script src="demo.js?v=20261228a" charset="utf-8"></script>
 <script>
@@ -1312,7 +1312,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       return `<p style="margin:0 0 6px"><b>Beállítások</b> ${ii('A módosítás azonnal érvényes, a következő számolástól.')}</p>${settingsFields(cur)}<p><button id="admsave">Mentés</button></p><h4 class="sec">👑 Ajándék a játékosoknak ${ii('A megadott mennyiséget minden játékos megkapja, azonnal. Az „Extra akció” a körben már elhasznált akciókból ad vissza.')}</h4><div class="buy"><select id="grres"><option value="money">🪙 PB</option><option value="buza">🌾 Búza</option><option value="fa">🪵 Fa</option><option value="vas">🔩 Vasérc</option><option value="szen">🪨 Szén</option><option value="tegla">🧱 Tégla</option><option value="workers">👷 Munkaerő</option><option value="actions">⚡ Extra akció</option></select><input id="grqty" type="number" min="1" value="10" style="width:90px"><button id="admgrant" ${V.game.status === 'running' ? '' : 'disabled'}>Odaad mindenkinek</button></div><h4 class="sec">Játék lezárása</h4><p>${ii('A játék véget ér, a ranglista a végeredmény. Ezt nem lehet visszavonni.')}</p><p><button id="admfinish" class="danger" ${V.game.status === 'running' ? '' : 'disabled'}>Játék lezárása most</button></p>`;
     }
     // újságcikk: a nagybetűs főcím külön kiemelve
-    function npArt(msg) { const mm = /^([A-ZÁÉÍÓÖŐÚÜŰ][A-ZÁÉÍÓÖŐÚÜŰ0-9 '.\-]{3,}[!:])\s+([\s\S]+)$/.exec(msg); return mm ? `<article class="np"><h5>${esc(mm[1])}</h5><p>${esc(mm[2])}</p></article>` : `<article class="np"><p>${esc(msg)}</p></article>`; }
+    function npArt(msg) { const mm = /^([A-ZÁÉÍÓÖŐÚÜŰ][A-ZÁÉÍÓÖŐÚÜŰ0-9 '.\-]{3,}[!:])\s+([\s\S]+)$/.exec(msg); const bad = /^(HADÜZENET NÉLKÜLI|ORVTÁMADÁS)/.test(msg); return mm ? `<article class="np${bad ? ' bad' : ''}"><h5>${esc(mm[1])}</h5><p>${esc(mm[2])}</p></article>` : `<article class="np${bad ? ' bad' : ''}"><p>${esc(msg)}</p></article>`; }
     function tabNews() {
       const s = sub.news, cur = Math.max(1, V.game.round_no); if (newsR == null || newsR > cur) newsR = cur;
       const pager = `<div class="rpager"><button data-nr="-1" ${newsR <= 1 ? 'disabled' : ''} aria-label="Előző kör">◀</button><b>${newsR}. kör${newsR === cur ? ' (jelenlegi)' : ''}</b><button data-nr="1" ${newsR >= cur ? 'disabled' : ''} aria-label="Következő kör">▶</button></div><small class="muted" style="display:block;text-align:center">Lapozás: nyilakkal vagy oldalra húzással</small>`;
@@ -1396,7 +1396,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       ms.atk = !!atk; ms.to = null; ms.route = []; ms.flags = new Set(); ms.pick = {}; ms.mode = 'last'; moveSel = ms; upop = null; paintUpop(); T.select && T.select(null);
       const ri = retreatInfo(ms.from);
       T.focus([ms.from]); T.pulse([]); paintMap();
-      el('pickbar').innerHTML = `<div class="card newround ${ms.atk ? 'atkc' : ''}"><b>${ri ? '↩ Visszavonulás' : atk ? '⚔️ Támadás' : '➜ Mozgatás'}</b>: koppints a célmegyére ${ii(ri ? 'Csatából csak egy saját szomszéd megyébe vonulhatsz vissza.' : 'Bármelyik megyét kijelölheted, a legrövidebb utat kiszámolom.' + (atk ? ' Saját vagy társ megyét nem támadhatsz.' : ' Idegen területre csak támadni lehet.'))} <button id="mv_x" class="ghost" style="margin-left:6px">Mégse</button></div>`;
+      el('pickbar').innerHTML = `<div class="card newround ${ms.atk ? 'atkc' : ''}"><b>${ri ? '↩ Visszavonulás' : atk ? '⚔️ Támadás' : '➜ Mozgatás'}</b>: koppints a célmegyére ${ii(ri ? 'Csatából csak egy saját szomszéd megyébe vonulhatsz vissza.' : 'Bármelyik megyét kijelölheted, a legrövidebb utat kiszámolom.' + (atk ? ' Saját vagy társ megyét nem támadhatsz.' : ' Békés idegen területre mozogva hadüzenet nélküli háború tör ki.'))} <button id="mv_x" class="ghost" style="margin-left:6px">Mégse</button></div>`;
       el('mv_x').onclick = closeMove;
     }
     function moveConfirm() {
@@ -1422,7 +1422,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       else {
         if (ms.atk) notes.push(ts.k === 'free' ? '🏴 Elfoglalás indul, esély kb. ' + Math.round(occP(effAll({ gy: ms.gy, ag: ms.ag, lo: ms.lo })) * 100) + '% / kör.' : '⚔️ Csata kezdődik a célnál.');
         if (midF) notes.push('Útközben ' + midF + ' helyen támad, ott megáll.');
-        if (peaceN) { notes.push('⚠️ Hadat üzensz (' + peaceN + ' megye).'); warn = true; }
+        if (peaceN || (!ms.atk && ts.k === 'peace')) { notes.push(ms.atk ? '⚔️ Azonnal hadat üzensz a célterület tulajdonosának.' : '🏴‍☠️ Hadüzenet nélküli háború: megérkezéskor kitör a háború, és a hírlap leleplezi.'); warn = true; }
       }
       const unitChips = TY.filter(k => ms[k] > 0).map(k => `${UN[k].em}${ms[k]}`).join(' ');
       const goal = ts.k === 'own' ? '🏠 saját' : ts.k === 'free' ? '🏴 gazdátlan' : ts.k === 'peace' ? '🕊️ ' + nm : ts.k === 'war' ? '🔥 ' + nm : '🤝 ' + nm;
@@ -1447,7 +1447,6 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       if (k === 'self') { toast('Ez az a megye, ahonnan indulsz.', true); return; }
       if (ri && (k !== 'own' || !nbrIds(ms.from).includes(c.id))) { toast('Csatából csak egy saját szomszéd megyébe vonulhatsz vissza.', true); return; }
       if (ms.atk && (k === 'own' || k === 'ally')) { toast(k === 'own' ? 'Saját megyét nem támadhatsz.' : 'Társat nem támadhatsz.', true); return; }
-      if (!ms.atk && (k === 'war' || k === 'peace')) { toast('Idegen területre csak támadni lehet.', true); return; }
       ms.to = c.id; ms.mode = 'last'; ms.pick = {}; calcRoute(ms);
       if (ms.err && ms.atk) { ms.mode = 'all'; calcRoute(ms); }
       T.pulse([]); moveConfirm();
