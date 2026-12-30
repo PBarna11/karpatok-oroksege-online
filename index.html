@@ -790,6 +790,10 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     function subOf(u, a) { const o = {}; TY.forEach(k => { o[k] = a[k]; o['dmg_' + k] = u[k] ? (u['dmg_' + k] || 0) * a[k] / u[k] : 0; }); return o; }
     // ================= EGYSÉG-PANEL (alulról húzható, mint a megyepanel) =================
     const SPD = { gy: 1.3, ag: 0.8, lo: 2.6 };
+    // a térkép méretaránya: 1 térképegység ≈ 0,42 km (valós megyeközpont-távolságokra illesztve)
+    const KMU = 0.4224, dKm = (a, b) => { const A = T.byId[a], B = T.byId[b]; return A && B ? Math.hypot(A.cx - B.cx, A.cy - B.cy) * KMU : 0; };
+    const kmTxt = k => '≈ ' + (k >= 100 ? Math.round(k / 5) * 5 : Math.round(k / 2) * 2 || 1) + ' km';
+    const routeKm = (from, route) => { let q = 0, a = from; route.forEach(c => { q += dKm(a, c); a = c; }); return q; };
     const fN = x => String(Math.round(x * 100) / 100).replace('.', ',');
     const icoSvg = (k, col, sz) => `<svg viewBox="-3 -5 38 38" width="${sz}" height="${sz}" style="overflow:visible;flex:none">${window.KARPAT_IKONOK[UN[k].ic].replace(/__C__/g, col)}</svg>`;
     const UKEY = r => r.kind === 'army' ? 'army:' + r.id : TY.includes(r.kind) ? r.kind + ':' + r.cid + ':' + (r.idx || 0) + ':' + r.owner : r.kind + ':' + (r.id || r.cid) + ':' + (r.owner || '');
@@ -809,7 +813,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       for (let b = b0; b < P; b += 5) if (b > 0) ticks += `<i class="tk rd" style="left:${b / P * 100}%"></i>`;
       const names = [t.to].concat(t.route || []).map(cname).map(esc).join(' ➜ ');
       return `<div class="rbar ${t.atk ? 'atk' : ''}"><div class="rt"><b>${t.atk ? '⚔️ Támadó menet' : '➜ Úton'}</b> · ${names}</div><div class="rtrack"><div class="rfill" style="width:${(fill * 100).toFixed(1)}%"></div>${ticks}</div>
-        <div class="rl"><span>Hátra: <b>${left}</b> szakasz (≈ ${fN(left / 5)} kör)</span><span>⏱ ${opSpan()} ${ii('Egy kör 5 szakasz. Az egység minden szakasz végén előbbre lép: a vékony vonalak a szakaszok, a vastag a kör vége. Összesen ' + P + ' szakasz az út.')}</span></div></div>`;
+        <div class="rl"><span>Hátra: <b>${left}</b> szakasz (≈ ${fN(left / 5)} kör) · 📏 ${kmTxt(Math.max(0, dKm(t.from, t.to) * (1 - t.progress / Math.max(t.cost, 0.01))) + routeKm(t.to, t.route || []))}</span><span>⏱ ${opSpan()} ${ii('Egy kör 5 szakasz. Az egység minden szakasz végén előbbre lép: a vékony vonalak a szakaszok, a vastag a kör vége. Összesen ' + P + ' szakasz az út.')}</span></div></div>`;
     }
     function terrStatus(cid) {
       const gc = V.counties.find(x => x.id === cid), o = gc && gc.owner; if (!o) return { k: 'free', t: 'gazdátlan terület' };
@@ -1425,7 +1429,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const chain = [ms.from].concat(route).map(c => { const n = esc(cname(c)); return ms.flags.has(c) ? `<b class="fl">⚔️ ${n}</b>` : n; }).join(' ➜ ');
       el('pickbar').innerHTML = `<div class="card newround mvc ${ms.atk ? 'atkc' : ''}"><div class="mvh"><b>${ms.atk ? '⚔️ Támadás' : ri0 ? '↩ Visszavonulás' : '➜ Mozgás'}</b> · ${unitChips}</div>
         <div class="mvr">${chain}</div>${modeHtml}${nodeHtml}
-        <div class="mvs">${ms.err ? '' : `<span>⏱ ${inst ? 'azonnal' : '≈ ' + fN(per / 5) + ' kör'} ${ii('Egy kör 5 szakasz, az egység szakaszonként lép előre (' + (inst ? 'saját úton azonnal átér' : per + ' szakasz') + '). Hegyesebb, nagyobb megyén tovább tart. Gyorsaság: ' + speedWord(sp) + '.')}</span><span>⚡ 1 akció</span>`}<span>${goal}</span></div>
+        <div class="mvs">${ms.err ? '' : `<span>⏱ ${inst ? 'azonnal' : '≈ ' + fN(per / 5) + ' kör'} ${ii('Egy kör 5 szakasz, az egység szakaszonként lép előre (' + (inst ? 'saját úton azonnal átér' : per + ' szakasz') + '). Hegyesebb, nagyobb megyén tovább tart. Gyorsaság: ' + speedWord(sp) + '.')}</span><span>⚡ 1 akció</span>`}<span>📏 ${kmTxt(routeKm(ms.from, route))}</span><span>${goal}</span></div>
         ${notes.length ? `<div class="mvn ${warn ? 'warn' : ''}">${notes.join(' ')}</div>` : ''}
         <div class="ub2"><button id="mv_ok" class="${ms.atk ? 'redb' : ''}" ${ms.err ? 'disabled' : ''}>OK</button><button id="mv_x" class="ghost">Mégse</button></div></div>`;
       paintMap();
