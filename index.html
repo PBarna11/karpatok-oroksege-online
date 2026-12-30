@@ -1622,7 +1622,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         return; }
       const m = V && mr(); if (!c || !m || !V.game || V.game.round_no !== 0 || m.setup_done) return;
       if (!V.counties.some(x => x.id === c.id && x.owner === m.role)) return toast('Csak saját megyét választhatsz.', true);
-      sel[sel.step || 'city'] = c.id; sel.step = sel.step === 'city' && !sel.extra ? 'extra' : sel.step; paintBars(); paintMap(); } }); try { const ui = el('gamemap').querySelector('.kmap-ui'); if (ui) ui.insertAdjacentHTML('afterbegin', '<button id="bell" data-tab="note" aria-label="Értesítések">🔔<i>0</i></button>'); const hb = ui.querySelector('[data-home]'); if (hb) hb.insertAdjacentHTML('afterend', '<button id="refb" data-refresh="1" aria-label="Frissítés" title="Frissítés">🔄</button>'); ui.insertAdjacentHTML('beforeend', '<button id="setb" data-gset="1" aria-label="Beállítások" title="Beállítások">⚙️</button><button id="bugb" data-bug="1" aria-label="Hibabejelentés" title="Hibabejelentés">🐞</button>'); } catch (e) {} paint(); } catch (e) { fail(e); }
+      sel[sel.step || 'city'] = c.id; sel.step = sel.step === 'city' && !sel.extra ? 'extra' : sel.step; paintBars(); paintMap(); } }); try { const ui = el('gamemap').querySelector('.kmap-ui'); if (ui) { ui.insertAdjacentHTML('beforeend', '<button id="bell" data-tab="note" aria-label="Értesítések">🔔<i>0</i></button><button id="refb" data-refresh="1" aria-label="Frissítés" title="Frissítés">🔄</button><button id="bugb" data-bug="1" aria-label="Hibabejelentés" title="Hibabejelentés">🐞</button><button id="setb" data-gset="1" aria-label="Beállítások" title="Beállítások">⚙️</button>'); } } catch (e) {} paint(); } catch (e) { fail(e); }
   }
 
   // ---------- admin ----------
