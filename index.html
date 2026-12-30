@@ -256,6 +256,8 @@
     $app.innerHTML = `<div class="card">Hiba történt: ${esc(err.message || err)}</div>`;
   }
 
+  let APPV = null, verAt = 0;
+  async function refreshVer() { verAt = Date.now(); try { const { data } = await sb.rpc('app_version'); if (data != null) APPV = data; } catch (e) {} }
   // A felhasználónévből képzett belső e-mail cím (ékezetes nevekkel is működik).
   async function pseudoEmail(username) {
     const bytes = new TextEncoder().encode(username.trim().toLowerCase());
@@ -266,6 +268,7 @@
 
   // ---------- indulás, útvonalak ----------
   async function init() {
+    refreshVer();
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { me = null; return render(); }
     const { data, error } = await sb.from('profiles').select('id,username,is_admin').eq('id', session.user.id).single();
@@ -351,7 +354,7 @@
       <div class="row"><h3 style="margin:0;flex:1">${esc(g.name)}</h3><span class="badge ${g.status}">${STATUS[g.status]}</span></div>
       <div class="muted">${g.game_players.length} / ${g.max_players} játékos</div>
       <ul class="players">${names}</ul>
-      <p class="row" style="margin:10px 0 0"><a class="btn" href="#/game/${esc(g.id)}">Megnyitás</a>${me.is_admin && g.status !== 'running' ? `<button class="ghost" data-delgame="${esc(g.id)}">🗑 Törlés</button>` : ''}</p>
+      <p class="row" style="margin:10px 0 0"><a class="btn" href="#/game/${esc(g.id)}">Megnyitás</a>${me.is_admin && g.status === 'lobby' ? `<button class="ghost" data-delgame="${esc(g.id)}">🗑 Törlés</button>` : ''}</p>
     </div>`;
   }
   async function mountMap(host, opts) {
@@ -452,8 +455,20 @@
       });
     } else if (screen === 'beall') {
       const th = getTheme();
-      $app.innerHTML = head('Beállítások') + `<div class="card"><b>Megjelenés</b> ${ii('Automatikus: a telefon beállítását követi. Csak ezen az eszközön érvényes.')}<div class="seg" style="margin-top:8px">${[['auto', '🌓 Automatikus'], ['light', '☀️ Világos'], ['dark', '🌙 Sötét']].map(o => `<button data-theme="${o[0]}" class="${th === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div></div>`;
+      $app.innerHTML = head('Beállítások') + `<div class="card"><b>👤 Fiók</b>
+        <label for="nun">Felhasználónév</label><input id="nun" value="${esc(me.username)}" maxlength="24" autocomplete="off">
+        <p style="margin:6px 0"><button id="unsave" class="ghost">Név módosítása</button></p>
+        <label for="opw">Jelenlegi jelszó</label><input id="opw" type="password" autocomplete="current-password">
+        <label for="npw">Új jelszó (legalább 6 karakter)</label><input id="npw" type="password" autocomplete="new-password" minlength="6">
+        <p style="margin:6px 0 0"><button id="pwsave" class="ghost">Jelszó módosítása</button></p></div><div class="card"><b>Megjelenés</b> ${ii('Automatikus: a telefon beállítását követi. Csak ezen az eszközön érvényes.')}<div class="seg" style="margin-top:8px">${[['auto', '🌓 Automatikus'], ['light', '☀️ Világos'], ['dark', '🌙 Sötét']].map(o => `<button data-theme="${o[0]}" class="${th === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div></div>`;
       $app.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { setTheme(b.dataset.theme); viewHome('beall'); });
+      on('unsave', 'click', async () => { const nn = document.getElementById('nun').value.trim(); if (nn === me.username) return toast('Ez a mostani neved.', true);
+        const { error: er } = await sb.rpc('change_username', { p_name: nn, p_email: await pseudoEmail(nn) }); if (er) return toast(er.message, true);
+        await sb.auth.refreshSession().catch(() => {}); me.username = nn; toast('A felhasználóneved megváltozott. A következő belépéskor már az újat használd.'); viewHome('beall'); });
+      on('pwsave', 'click', async () => { const o = document.getElementById('opw').value, n = document.getElementById('npw').value; if (!o) return toast('Írd be a jelenlegi jelszót.', true); if (n.length < 6) return toast('Az új jelszó legalább 6 karakter legyen.', true);
+        const ck = await sb.auth.signInWithPassword({ email: await pseudoEmail(me.username), password: o }); if (ck.error) return toast('A jelenlegi jelszó nem jó.', true);
+        const { error: er } = await sb.auth.updateUser({ password: n }); if (er) return toast(er.message, true); document.getElementById('opw').value = document.getElementById('npw').value = ''; toast('A jelszó megváltozott.'); });
+      $app.insertAdjacentHTML('beforeend', `<p class="muted" style="text-align:center;margin:14px 0">Játékverzió: ${APPV ? APPV + '. frissítés' : '–'}</p>`);
       $app.insertAdjacentHTML('beforeend', `<div class="card"><b>🐞 Hibabejelentés</b><p class="muted" style="margin:6px 0">Mit csináltál, mit vártál, mi történt helyette? Az üzenet az adminhoz kerül.</p><textarea id="bugtxt" rows="5" maxlength="1500" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></textarea><p style="margin:8px 0 0"><button id="bugsend">Elküld</button></p></div>`);
       on('bugsend', 'click', async () => { const v = document.getElementById('bugtxt').value.trim(); if (v.length < 3) return toast('Írj le néhány szót.', true); const { error: er } = await sb.rpc('report_bug', { p_game: null, p_msg: v }); if (er) return toast(er.message, true); toast('Köszönjük, a bejelentés az adminhoz került.'); document.getElementById('bugtxt').value = ''; });
       if (me.is_admin) {
@@ -515,7 +530,7 @@
           ${g.status === 'lobby' && !inGame && !RL.length ? `<button id="join" ${full ? 'disabled' : ''}>${full ? 'Megtelt' : 'Csatlakozom'}</button>` : ''}
           ${g.status === 'lobby' && inGame ? '<button id="leave" class="ghost">Kilépek</button>' : ''}
           ${canStart ? '<button id="start">Játék indítása</button>' : ''}
-          ${me.is_admin ? '<button id="del" class="danger">Törlés (admin)</button>' : ''}
+          ${me.is_admin && g.status !== 'finished' ? '<button id="del" class="danger">Törlés (admin)</button>' : ''}
         </div>
         ${g.status === 'lobby' && RL.length ? `<p class="muted" style="margin-bottom:0">${myRole ? 'A tisztséged: <b>' + esc(K.ROLE_INFO[myRole].nev) + '</b> (zölddel látod a térképen). Lemondhatsz róla, és másikat választhatsz.' : 'Válassz tisztséget lent: a kártyára kattintva a térképen is megnézheted a kezdő megyéit. A kimaradó tisztségeket indításkor a gép viszi.'}</p>` : ''}
       </div>
@@ -1275,7 +1290,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const t = (cfg.start_res != null ? cfg.start_res : 0);
       return `<details class="card" open><summary><b>📋 Játékinformációk</b></summary><table class="popt">
         ${row('Játék neve', esc(g.name || '–'))}${row('Indította', esc(cr && cr.profiles ? cr.profiles.username : (g.created_by_name || 'admin')))}${g.created_at ? row('Létrehozva', new Date(g.created_at).toLocaleDateString('hu-HU')) : ''}
-        ${row('Állapot', gm.status === 'running' ? 'fut' : gm.status === 'finished' ? 'befejezett' : 'gyülekezik')}${row('Kör', gm.round_no + ' / ' + gm.total_rounds)}${row('Egy kör hossza', rl)}${row('A mostani kör vége', left)}
+        ${row('Állapot', gm.status === 'running' ? 'fut' : gm.status === 'finished' ? 'befejezett' : 'gyülekezik')}${row('Kör', gm.round_no + ' / ' + gm.total_rounds)}${row('Játékverzió', APPV ? APPV + '. frissítés' : null)}${row('Egy kör hossza', rl)}${row('A mostani kör vége', left)}
         ${row('Játékosok', hum + ' ember' + (bots ? ' + ' + bots + ' bot' : '') + (g.max_players ? ' (' + g.max_players + ' tisztség)' : ''))}
         ${row('Akció / kör', cfg.actions)}${row('Kezdő pénz', cfg.start_money != null ? fmt(cfg.start_money) + ' PB' : null)}${row('Kezdő munkaerő', cfg.start_workers != null ? cfg.start_workers + ' fő' : null)}${row('Kezdő nyersanyag', cfg.start_res != null ? cfg.start_res + ' t / fajta' : null)}
         ${row('Termelés', 'kocka (1–' + cfg.prod_sides + ') × ' + cfg.prod_mult)}${row('Pénzbevétel', Math.round((cfg.income_mult == null ? 1 : cfg.income_mult) * 100) + '%')}${row('Lázadás gyakorisága', Math.round((cfg.rebel_mult == null ? 1 : cfg.rebel_mult) * 100) + '%')}
@@ -1594,7 +1609,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     window.addEventListener('focus', visHandler); window.addEventListener('online', visHandler);
     if (demo) { el('banner').innerHTML = '<div class="card newround" style="display:flex;gap:6px;align-items:center;padding:4px 8px;font-size:.82rem"><span style="flex:1;line-height:1.2">🎓 <b>Próbajáték</b> – semmi nem mentődik</span><button id="demo_rs" class="ghost" style="padding:3px 8px">↻ Újra</button><button id="demo_x" class="ghost" style="padding:3px 8px">← Vissza</button></div>'; el('demo_rs').onclick = () => { if (confirm('Újrakezded a próbajátékot az elejéről?')) { window.KarpatDemo.reset(); render(); } }; el('demo_x').onclick = () => { location.hash = '#/m/tanulo'; }; }
     await load();
-    timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) { load(); if (tab && detail && sub.pd === 'chat') fetchChat(detail); } }, demo ? 15000 : 5000), setInterval(tickMoney, 250), { _c: () => { window.removeEventListener('popstate', onPop); history.pushState = origPush; document.removeEventListener('visibilitychange', visHandler); window.removeEventListener('focus', visHandler); window.removeEventListener('online', visHandler); document.body.classList.remove('noscroll'); } });
+    timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) { if (Date.now() - verAt > 60000) refreshVer(); load(); if (tab && detail && sub.pd === 'chat') fetchChat(detail); } }, demo ? 15000 : 5000), setInterval(tickMoney, 250), { _c: () => { window.removeEventListener('popstate', onPop); history.pushState = origPush; document.removeEventListener('visibilitychange', visHandler); window.removeEventListener('focus', visHandler); window.removeEventListener('online', visHandler); document.body.classList.remove('noscroll'); } });
     try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, hasTabs: panelTabs, extraPage: extraPage, onHome: () => { location.hash = demo ? '#/m/tanulo' : '#/m/jatekaim'; }, onMarker: r => { if (!r) return false; if (umode) { toggleMerge(r); return true; } if (moveSel || pickMode) return false; T.select(null); usplit = null; upop = r; paintUpop(); return true; }, onSelect: c => {
       if (umode && c) { setTimeout(() => T.select(null), 0); return; }
       if (moveSel && c) { pickMoveTarget(c); return; }
