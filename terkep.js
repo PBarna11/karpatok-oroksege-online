@@ -21,7 +21,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261213b';
+  const VER = '20261230a';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -87,7 +87,8 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
     host.innerHTML = `<div class="kmap"><div class="kmap-vp">${svgText}</div>
       <div class="kmap-lay kc"><b>RÉTEGEK</b>
         <label><input type="checkbox" data-l="ny" checked>Nyersanyag</label>
-        <label><input type="checkbox" data-l="te" checked>Domborzat és vizek</label>
+        <label><input type="checkbox" data-l="te" checked>Domborzat</label>
+        <label><input type="checkbox" data-l="vz" checked>Folyók és tavak</label>
         <label><input type="checkbox" data-l="ow" checked>Tulajdonos (színezés)</label>
         <label><input type="checkbox" data-l="ob" checked>Tulajdonos (keret)</label>
         <label><input type="checkbox" data-l="mk" checked>Épületek, seregek, csaták</label>
@@ -152,7 +153,8 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
         box.querySelectorAll('.kmap-lay input').forEach(cb => cb.onchange = () => {
       const on = cb.checked, l = cb.dataset.l;
       if (l === 'ny') imN.style.display = on ? '' : 'none';
-      if (l === 'te') imTe.style.display = imW.style.display = on ? '' : 'none';
+      if (l === 'te') imTe.style.display = on ? '' : 'none';
+      if (l === 'vz') imW.style.display = on ? '' : 'none';
       if (l === 'ow') ownG.style.display = on ? '' : 'none';
       if (l === 'ob') { ownB.style.display = on ? '' : 'none'; meG.style.display = on ? '' : 'none'; }
       if (l === 'mk') { mkG.style.display = on ? '' : 'none'; roadG.style.display = on ? '' : 'none'; }
