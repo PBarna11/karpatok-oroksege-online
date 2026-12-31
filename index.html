@@ -1633,7 +1633,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     return `<div class="card" id="accs">
         <h3>Fiókok (${users.length}) ${ii('Itt látod az összes létrehozott fiókot. Egy fiókra koppintva megnyílnak a játékai és a kezelőgombok. Törléskor a fiók eltűnik, a futó játékokban a tisztségét a gép viszi tovább.')}</h3>
         ${users.map(u => `<details class="card" style="margin:6px 0;padding:8px 12px"><summary><b>${esc(u.username)}</b>${u.is_admin ? ' ★ admin' : ''}${u.me ? ' (te)' : ''} <span class="muted">· ${u.games.length} játék</span></summary>
-          <div class="muted" style="font-size:.88rem;margin:6px 0">Regisztrált: ${fd(u.created_at)} · Utolsó belépés: ${fd(u.last_in)}</div>
+          <table class="tbl" style="margin:6px 0"><tbody><tr><td class="muted">Regisztrált</td><td style="text-align:right">${fd(u.created_at)}</td></tr><tr><td class="muted">Utolsó belépés</td><td style="text-align:right">${fd(u.last_in)}</td></tr></tbody></table>
           ${u.games.map(g => `<div style="font-size:.9rem"><a href="#/game/${esc(g.id)}">${esc(g.name)}</a> <span class="muted">· ${STATUS[g.status] || g.status}${g.role ? ' · ' + esc(K0().ROLE_INFO[g.role] ? K0().ROLE_INFO[g.role].nev : g.role) : ''}</span></div>`).join('') || '<div class="muted" style="font-size:.9rem">Nincs játéka.</div>'}
           <div class="dipb"><button class="ghost" data-upw="${esc(u.username)}">🔑 Új jelszó</button>${u.me ? '' : `<button class="ghost" data-uadm="${u.id}:${u.is_admin ? 0 : 1}">${u.is_admin ? 'Admin jog elvétele' : 'Adminná tesz'}</button><button class="danger" data-udel="${u.id}:${esc(u.username)}">🗑 Fiók törlése</button>`}</div></details>`).join('')}
       </div>`;
