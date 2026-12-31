@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const HPU = { gy: 120, ag: 80, lo: 100 }, TY = ['gy', 'ag', 'lo'], SPD = { gy: 1.3, ag: 0.8, lo: 2.6 }, UPK = { gy: 15, ag: 30, lo: 20 };
-  const MA = [[5, 6, 6], [20, 11, 8], [5, 13, 9]], MD = [[8, 4, 6], [14, 15, 12], [12, 6, 10]];
+  const MA = [[4, 4, 9], [22, 9, 8], [5, 15, 7]], MD = [[6, 3, 9], [18, 14, 9], [8, 12, 8]];
   const TLV = ['vlow', 'low', 'normal', 'high', 'vhigh'], TMUL = [0.5, 0.7, 1, 1.35, 1.7], TREB = [0.5, 1, 4, 10, 18];
   const ME = 'nagyur', K = () => window.KarpatKezdo, RES = ['buza', 'fa', 'vas', 'szen', 'tegla'];
   let S = null, M = null, ADJ = null, NID = 1, NOTE = 1;

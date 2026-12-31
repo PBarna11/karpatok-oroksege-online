@@ -224,7 +224,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="kezdo.js?v=20261213a" charset="utf-8"></script>
-<script src="terkep.js?v=20261230b" charset="utf-8"></script>
+<script src="terkep.js?v=20261231a" charset="utf-8"></script>
 <script src="tanulo.js?v=20261228a" charset="utf-8"></script>
 <script src="demo.js?v=20261228a" charset="utf-8"></script>
 <script>
@@ -674,7 +674,7 @@
       T.setPlayers(V.roles.map(r => ({ id: r.role, nev: rname(r) + (ordOf(r.role) ? ' ⚜️ ' + ordOf(r.role).name : '') })), V.me);
       const own = {}; V.counties.forEach(c => { if (c.owner) own[c.id] = c.owner; }); T.setOwners(own);
       const mk = [], ownerOf = {}; V.counties.forEach(c => { ownerOf[c.id] = c.owner; });
-      V.buildings.forEach(b => mk.push({ megye: b.county, tipus: b.type === 'varos' && b.level >= 2 ? 'var' : b.type, szin: T.colorOf(ownerOf[b.county]), szint: (b.type === 'bank' || b.type === 'apatsag' || b.type === 'korhaz') ? b.level : 0, ref: { kind: 'bld', cid: b.county, type: b.type, level: b.level }, felirat: ({ varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság', korhaz: 'Katonai kórház' })[b.type === 'varos' && b.level >= 2 ? 'var' : b.type] + (b.level > 1 && b.type !== 'varos' ? ' ' + b.level + '. szint' : '') + (b.damaged ? ' (sérült)' : '') }));
+      V.buildings.forEach(b => mk.push({ megye: b.county, tipus: b.type === 'varos' && b.level >= 2 ? 'var' : b.type, szin: T.colorOf(ownerOf[b.county]), szint: (b.type === 'bank' || b.type === 'apatsag' || b.type === 'korhaz') ? b.level : 0, ref: { kind: 'bld', cid: b.county, type: b.type, level: b.level }, felirat: ({ varos: 'Város', var: 'Vár', kaszarnya: 'Kaszárnya', bank: 'Bank', apatsag: 'Apátság', korhaz: 'Katonai kórház', parlament: 'Parlament' })[b.type === 'varos' && b.level >= 2 ? 'var' : b.type] + (b.level > 1 && b.type !== 'varos' ? ' ' + b.level + '. szint' : '') + (b.damaged ? ' (sérült)' : '') }));
       V.roads.forEach(r => mk.push({ megye: r.county, tipus: 'ut', owner: r.owner }));
       const mHl = k => !!((umode && umode.keys.has(k)) || (moveSel && moveSel.key === k));
       V.units.forEach(u => {
@@ -684,7 +684,10 @@
       });
       (V.enemy || []).forEach(e => { const w = relOf(e.owner) === 'war'; mk.push({ megye: e.county, tipus: 'sereg', red: w, szin: w ? '#d90429' : T.colorOf(e.owner), szam: e.gy + e.ag + e.lo, ref: { kind: 'enemy', cid: e.county, owner: e.owner }, felirat: (w ? 'Ellenséges egység: ' : 'Idegen egység: ') + K.ROLE_INFO[e.owner].nev + ' – ' + sumTxt(e) }); });
       (V.mtransit || []).forEach(t => { const n = t.gy + t.ag + t.lo, k = TY.find(x => t[x] > 0); mk.push({ megye: t.from, tipus: n === 1 ? UN[k].ic : 'sereg', szin: T.colorOf(t.owner), szam: n === 1 ? 0 : n, at: { from: t.from, to: t.to, t: t.progress / t.cost }, ref: { kind: 'mtransit', id: t.id, cid: t.from, owner: t.owner }, felirat: 'Társ úton lévő egysége (' + K.ROLE_INFO[t.owner].nev + '): ' + sumTxt(t) + ' ➜ ' + cname(t.to) }); });
-      (V.transit || []).forEach(t => { const n = t.gy + t.ag + t.lo, k = TY.find(x => t[x] > 0); mk.push({ megye: t.from, tipus: n === 1 ? UN[k].ic : 'sereg', szin: t.atk ? '#d90429' : '#1d4ed8', szam: n === 1 ? 0 : n, at: { from: t.from, to: t.to, t: t.progress / t.cost }, ref: { kind: 'transit', id: t.id, cid: t.from, owner: V.me }, felirat: 'Úton lévő egység: ' + sumTxt(t) + ' ➜ ' + cname(t.to) }); });
+      { const grp = {}; (V.transit || []).forEach(t => { const key = t.from + '|' + t.to + '|' + (t.progress / t.cost).toFixed(3) + '|' + (t.atk ? 1 : 0); (grp[key] = grp[key] || []).push(t); });
+        Object.values(grp).forEach(g => { const t = g[0], at = { from: t.from, to: t.to, t: t.progress / t.cost };
+          if (g.length > 1) { const tot = { gy: 0, ag: 0, lo: 0 }; g.forEach(x => TY.forEach(k => { tot[k] += x[k]; })); mk.push({ megye: t.from, tipus: 'sereg', szin: t.atk ? '#d90429' : '#1d4ed8', szam: tot.gy + tot.ag + tot.lo, at, ref: { kind: 'tgroup', ids: g.map(x => x.id), cid: t.from, owner: V.me }, felirat: g.length + ' együtt mozgó csoport: ' + sumTxt(tot) + ' ➜ ' + cname(t.to) }); return; }
+          const n = t.gy + t.ag + t.lo, k = TY.find(x => t[x] > 0); mk.push({ megye: t.from, tipus: n === 1 ? UN[k].ic : 'sereg', szin: t.atk ? '#d90429' : '#1d4ed8', szam: n === 1 ? 0 : n, at, ref: { kind: 'transit', id: t.id, cid: t.from, owner: V.me }, felirat: 'Úton lévő egység: ' + sumTxt(t) + ' ➜ ' + cname(t.to) }); }); }
       V.battles.forEach(b => { if (b.kind === 'battle') mk.push({ megye: b.county, tipus: 'csata', felirat: 'Csata: ' + K.ROLE_INFO[b.attacker].nev + ' ➜ ' + K.ROLE_INFO[b.defender].nev, ref: { kind: 'battle', cid: b.county, id: b.id, owner: b.attacker } }); });
       if (V.game.round_no === 0 && sel.city) mk.push({ megye: sel.city, tipus: 'varos', szin: T.colorOf(V.me), felirat: 'A városod helye' });
       if (V.game.round_no === 0 && sel.extra) mk.push({ megye: sel.extra, tipus: 'gyalogos', szin: T.colorOf(V.me), felirat: 'Az extra gyalogosod' });
@@ -715,7 +718,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     const effOf = (u, k) => Math.max(0, (u[k] || 0) - (u['dmg_' + k] || u['d' + k] || 0) / HPU[k]);
     const effAll = u => ({ gy: effOf(u, 'gy'), ag: effOf(u, 'ag'), lo: effOf(u, 'lo') });
     // sor = a saját egység, oszlop = az ellenfél egysége (puskás, ágyús, lovas) – a szerverrel azonos
-    const MA = [[5, 6, 6], [20, 11, 8], [5, 13, 9]], MD = [[8, 4, 6], [14, 15, 12], [12, 6, 10]];
+    const MA = [[4, 4, 9], [22, 9, 8], [5, 15, 7]], MD = [[6, 3, 9], [18, 14, 9], [8, 12, 8]];
     const powOf = (e, o, att) => { const M = att ? MA : MD, tot = o.gy + o.ag + o.lo, sh = tot > 0.0001 ? [o.gy / tot, o.ag / tot, o.lo / tot] : [1 / 3, 1 / 3, 1 / 3], ev = [e.gy, e.ag, e.lo];
       return ev.reduce((q, n, i) => q + n * (M[i][0] * sh[0] + M[i][1] * sh[1] + M[i][2] * sh[2]), 0); };
     // a csoport összes értéke egy-egy ellenfél-fajta ellen
@@ -812,7 +815,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     const routeKm = (from, route) => { let q = 0, a = from; route.forEach(c => { q += dKm(a, c); a = c; }); return q; };
     const fN = x => String(Math.round(x * 100) / 100).replace('.', ',');
     const icoSvg = (k, col, sz) => `<svg viewBox="-3 -5 38 38" width="${sz}" height="${sz}" style="overflow:visible;flex:none">${window.KARPAT_IKONOK[UN[k].ic].replace(/__C__/g, col)}</svg>`;
-    const UKEY = r => r.kind === 'army' ? 'army:' + r.id : TY.includes(r.kind) ? r.kind + ':' + r.cid + ':' + (r.idx || 0) + ':' + r.owner : r.kind + ':' + (r.id || r.cid) + ':' + (r.owner || '');
+    const UKEY = r => r.kind === 'tgroup' ? 'tgroup:' + r.ids.join(',') : r.kind === 'army' ? 'army:' + r.id : TY.includes(r.kind) ? r.kind + ':' + r.cid + ':' + (r.idx || 0) + ':' + r.owner : r.kind + ':' + (r.id || r.cid) + ':' + (r.owner || '');
     function myBattleAt(cid) { return (V.battles || []).find(b => b.kind === 'battle' && b.county === cid && (b.attacker === V.me || b.defender === V.me)); }
     function retreatInfo(cid) { const b = myBattleAt(cid); if (!b) return null; const u = V.units.find(x => x.county === cid && x.owner === V.me), left = u ? u.gy + u.ag + u.lo : 0, lost = b.attacker === V.me ? b.lost_a : b.lost_d; return { b, left, lost, can: lost > left }; }
     function healOf(cid, o, inBattle) { const gc = V.counties.find(x => x.id === cid), hosp = isDmg(cid, 'korhaz') ? 0 : lvlOf(cid, 'korhaz'), v = hosp ? 20 + 10 * hosp : 10; let tot = 0, n = 0, dm = 0;
@@ -874,6 +877,8 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     function unitPanel(r) {
       const m = mr(), run = V.game.round_no > 0 && V.game.status === 'running';
       if (r.kind === 'battle') return battlePanel(r);
+      if (r.kind === 'tgroup') { const ts = r.ids.map(i => (V.transit || []).find(x => x.id === i)).filter(Boolean); if (!ts.length) return null;
+        return { title: 'Együtt mozgó egységek', html: `<p class="muted" style="margin:0 0 6px">${ts.length} csoport indult ugyanonnan, ugyanoda, ugyanakkor: ${cname(ts[0].from)} ➜ ${cname(ts[0].to)}. Koppints egyre a részletekért.</p>` + ts.map(t => `<div class="urow" data-utr="${t.id}">${t.atk ? '⚔️' : '➜'} <b>${sumTxt(t)}</b><span class="go">›</span></div>`).join('') }; }
       if (r.kind === 'bld') {
         const it = ITEMS[r.type === 'varos' && r.level >= 2 ? 'varos' : r.type], lvl = r.level;
         return { title: (it.lv[Math.min(lvl, it.lv.length) - 1] || it.name) + ' – ' + cname(r.cid), html: `<button class="ghost" data-bback="${r.cid}" style="padding:4px 12px;margin:0 0 6px">← Vissza a megyéhez</button><div class="slogan">${esc(it.slogan)}</div><p>${esc((it.fx || [])[Math.min(lvl, (it.fx || []).length) - 1] || it.desc)}</p>${isDmg(r.cid, r.type) ? repBox(r.cid, r.type, lvl) : ''}${r.type === 'bank' && ownC(r.cid) ? bankBox(r.cid) : ''}<div class="ubtns" style="grid-template-columns:${ownC(r.cid) ? '1fr 1fr' : '1fr'}"><button class="ghost" data-uinfo2="bld:${r.cid}:${r.type}"><span>ℹ️</span>Részletek</button>${ownC(r.cid) ? `<button class="ghost" data-demo="${r.cid}:${r.type}:${lvl}" ${run ? '' : 'disabled'}><span>🗑</span>Lebontás</button>` : ''}</div>` };
@@ -1221,7 +1226,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
         <div class="sk">${rows}<small class="muted">${used} / ${b.level} rekesz foglalt</small></div>`;
     }
     const RK = { w: '👷', buza: '🌾', fa: '🪵', vas: '🔩', szen: '🪨', tegla: '🧱', pb: '🪙' }, RKN = { w: 'munkaerő', buza: 'búza', fa: 'fa', vas: 'vasérc', szen: 'szén', tegla: 'tégla', pb: 'PB' };
-    const BTIP = { varos: 'Alap épület. Bank és kaszárnya csak városban építhető.', var: 'A város 2. szintje. A csatákban előnyt ad (később).', kaszarnya: 'A kaszárnya önmagában nem gyárt egységet: toborzáskor az egység árát ki kell fizetned. Egy kaszárnya körönként egy egységet tud felállítani. Csak városban építhető.', bank: 'Csak városban építhető. A nyersanyag-beváltás később kerül be.', apatsag: '1. szint: +1 építési hely, +1 dobásnyi segítség a lázadás leverésében. 2. szint: +2 hely, +2. 3. szint: +3 hely, és a megye többé nem lázad fel.', ut: 'Az utat a saját megyédből építed a szomszéd felé. Fehér vonal jelzi a térképen. Az utak később a mozgatást könnyítik.', gy: 'Puskás: jó védő. Fenntartás: 15 PB / kör. Kaszárnya kell hozzá.', ag: 'Ágyús: nagy tűzerő, lassú. Fenntartás: 30 PB / kör. Kaszárnya kell hozzá.', lo: 'Lovas: gyors. Fenntartás: 20 PB / kör. Kaszárnya kell hozzá.', korhaz: 'Gyorsabb gyógyulás a megyében (30 / 40 / 50 katona egységenként, körönként).' };
+    const BTIP = { parlament: 'Csak Budapesten építhető, városban. A lázadás esélye minden saját megyédben 35%-kal kisebb.', varos: 'Alap épület. Bank és kaszárnya csak városban építhető.', var: 'A város 2. szintje. A csatákban előnyt ad (később).', kaszarnya: 'A kaszárnya önmagában nem gyárt egységet: toborzáskor az egység árát ki kell fizetned. Egy kaszárnya körönként egy egységet tud felállítani. Csak városban építhető.', bank: 'Csak városban építhető. A nyersanyag-beváltás később kerül be.', apatsag: '1. szint: +1 építési hely, +1 dobásnyi segítség a lázadás leverésében. 2. szint: +2 hely, +2. 3. szint: +3 hely, és a megye többé nem lázad fel.', ut: 'Az utat a saját megyédből építed a szomszéd felé. Fehér vonal jelzi a térképen. Az utak később a mozgatást könnyítik.', gy: 'Puskás: jó védő. Fenntartás: 15 PB / kör. Kaszárnya kell hozzá.', ag: 'Ágyús: nagy tűzerő, lassú. Fenntartás: 30 PB / kör. Kaszárnya kell hozzá.', lo: 'Lovas: gyors. Fenntartás: 20 PB / kör. Kaszárnya kell hozzá.', korhaz: 'Gyorsabb gyógyulás a megyében (30 / 40 / 50 katona egységenként, körönként).' };
     const isDmg = (cid, t) => !!(V.buildings.find(b => b.county === cid && b.type === t) || {}).damaged;
     const repCost = (t, lvl) => { const tot = {}; for (let l = 0; l < lvl; l++) Object.entries((V.costs[t] || [])[l] || {}).forEach(([k, v]) => { if (k !== 'pb' && k !== 'w') tot[k] = (tot[k] || 0) + v; }); const o = {}; Object.keys(tot).forEach(k => { o[k] = Math.max(1, Math.ceil(tot[k] * 0.2)); }); return o; };
     const repBox = (cid, t, lvl) => { const c = repCost(t, lvl), x = ctxOf(cid), lack = lackTxt(c), off = !x.own || !x.run || x.gc.rebel || lack; return `<div class="why" style="background:rgba(200,80,40,.15);border-radius:8px;padding:8px;margin:6px 0;text-align:center">🔧 <b>Megsérült – nem működik.</b> Javítás nélkül nem ad semmit.${x.own ? `<div style="margin:6px 0">Javítás ára: ${costChips(c)} <small class="muted">(nem akció)</small></div><button data-repair="${cid}:${t}" ${off ? 'disabled' : ''}>🔧 Javítás</button>${off ? `<div class="why">${esc(!x.own ? 'Nem a te megyéd' : !x.run ? 'Most nem lehet' : x.gc.rebel ? 'Lázadó megyében nem javítható' : 'Hiányzik: ' + lack)}</div>` : ''}` : ''}</div>`; };
@@ -1234,7 +1239,8 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     function whyNot(cid, type, tgt) {
       const x = ctxOf(cid), m = x.m, cost = V.costs[type][tgt - 1];
       if (!x.own) return 'Nem a te megyéd'; if (!x.run) return 'Most nem lehet'; if (x.gc.rebel) return 'Lázadó megye'; if (m.actions_left < 1) return 'Nincs akciód'; if (tgt > 1 && isDmg(cid, type)) return 'Előbb javítás kell';
-      if (tgt === 1) { if ((type === 'bank' || type === 'kaszarnya') && !lvlOf(cid, 'varos')) return 'Város kell hozzá'; const sl = slotsOf(cid); if (sl.used + 1 > sl.cap + (type === 'apatsag' ? 1 : 0)) return 'Nincs szabad hely'; }
+      if (type === 'parlament' && cname(cid) !== 'Budapest') return 'Csak Budapesten';
+      if (tgt === 1) { if ((type === 'bank' || type === 'kaszarnya' || type === 'parlament') && !lvlOf(cid, 'varos')) return 'Város kell hozzá'; const sl = slotsOf(cid); if (sl.used + 1 > sl.cap + (type === 'apatsag' ? 1 : 0)) return 'Nincs szabad hely'; }
       const l = lackTxt(cost); return l ? 'Hiányzik: ' + l : '';
     }
     const ITEMS = {
@@ -1242,6 +1248,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       kaszarnya: { name: 'Kaszárnya', lv: ['Kaszárnya'], ic: ['kaszarnya'], max: 1, slogan: '„Itt válik a paraszt vitézzé.”', desc: 'Itt kapnak kiképzést az újoncok. A kaszárnya önmagában nem termel egységet: minden toborzott egység árát ki kell fizetned, de nélküle nem is lehet toborozni.', fx: ['Egy kaszárnya körönként 1 egységet tud felállítani', 'Fenntartás: 20 PB / kör', 'Csak városban építhető'], special: '' },
       bank: { name: 'Bank', lv: ['Bank I.', 'Bank II.', 'Bank III.'], ic: ['bank', 'bank', 'bank'], max: 3, slogan: '„A pénz nem alszik, a bank sem.”', desc: 'A birodalom széfje. Itt tarthatod félre a pénzt és a nyersanyagot, és közben még kamatot is hoz. A bank szintje adja a betétrekeszek számát. Ráadásul a bankkal olcsóbban vásárolhatsz az állami készletből is.', fx: ['1. szint: 1 betét, 2. szint: 2 betét, 3. szint: 3 külön betét (pl. egy pénz, egy fa, egy vas)', 'Egy betét: 500 PB vagy 10 tonna egyféle nyersanyag', 'Kamat körönként, 4 + szint körig: pénznél 50 / 60 / 70 PB, nyersanyagnál 1 / 1 / 2 tonna', 'Betenni és kivenni ingyen van, nem kerül akcióba', 'Állami bolt: szintenként −10% ár (30%-ig)', 'Fenntartás: 20 / 35 / 50 PB / kör', 'Csak városban építhető'], special: 'A 2. szint az 1. után, a 3. a 2. után építhető. A betétet közvetlenül az épületre koppintva éred el.' },
       apatsag: { name: 'Apátság', lv: ['Apátság I.', 'Apátság II.', 'Apátság III.'], ic: ['apatsag', 'apatsag', 'apatsag'], max: 3, slogan: '„Ima, munka, béke.”', desc: 'A szerzetesek nyugtatják a népet, és új építőtelkeket szentelnek fel. A legmagasabb szinten a megye soha többé nem lázad fel.', fx: ['1. szint: +1 építési hely, +1 segítség a lázadás leverésében', '2. szint: +2 hely, +2 segítség', '3. szint: +3 hely, és a megye nem lázad fel többé', 'Fenntartás: 15 / 25 / 40 PB / kör'], special: 'A szintek egymás után építhetők.' },
+      parlament: { name: 'Parlament', lv: ['Parlament'], ic: ['parlament'], max: 1, slogan: '„Az ország ügye közös.”', desc: 'A birodalom székhelyének legdrágább épülete. Csak Budapesten állhat, és csak városban. A rendek gyűlése lecsillapítja a népet: a lázadás esélye az összes saját megyédben kisebb. Sok pontot is ér.', fx: ['A lázadás esélye minden saját megyédben 35%-kal kisebb', 'Pontot ér (8)', 'Csak Budapesten építhető, és csak 1 lehet'], special: 'Ha a megyét elveszíted, a hatása is megszűnik.' },
       ut: { name: 'Út', lv: ['Út'], ic: ['ut'], max: 1, slogan: '„Minden út Budapestre vezet.”', desc: 'Az utat az adott megyében építed. Ha két szomszédos saját megyédben is van út, köztük az egységek várakozás nélkül, azonnal átérnek (a mozgatás így is 1 akció). A térképen fehér vonal jelzi.', fx: ['Megyénként egy út épülhet', 'Két szomszédos, utas saját megye között azonnali a mozgás', '1 akcióba kerül'], special: '' },
       gy: { name: 'Puskás', lv: ['Puskás'], ic: ['gyalogos'], max: 1, unit: 'gy', slogan: UN.gy.slogan, desc: '', fx: [], special: '' },
       ag: { name: 'Ágyús', lv: ['Ágyús'], ic: ['agyus'], max: 1, unit: 'ag', slogan: UN.ag.slogan, desc: '', fx: [], special: '' },
@@ -1262,12 +1269,12 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const nm = it.max > 1 || key === 'varos' ? it.lv[Math.min(st.lvl, it.lv.length - 1)] : it.name;
       return `<div class="bc item ${done ? 'donei' : ''}" data-item="${cid == null ? '' : cid}:${key}"><div class="bi"><svg viewBox="-3 -5 38 38">${window.KARPAT_IKONOK[icon].replace(/__C__/g, myColor())}</svg></div><div class="bm"><b>${esc(it.name)}</b>${key !== 'varos' && it.max > 1 && st.lvl ? ` <span class="muted">(${esc(nm)})</span>` : ''}${lvTxt}<div>${done ? '<span class="okb">✓ ' + (it.max > 1 ? 'legmagasabb szint' : key === 'ut' ? 'megvan' : 'megvan') + '</span>' : (it.unit ? costChips(st.cost) : it.max === 1 ? '<span class="muted">még nincs</span>' : '')}</div>${!done && st.why ? `<small class="why" style="text-align:left;display:block">${esc(st.why)}</small>` : ''}</div><div class="bb"><span class="go">›</span></div></div>`;
     }
-    const KB = ['varos', 'kaszarnya', 'korhaz', 'bank', 'apatsag', 'ut'], KU = ['gy', 'ag', 'lo'];
+    const KB = ['varos', 'kaszarnya', 'korhaz', 'bank', 'apatsag', 'parlament', 'ut'], KU = ['gy', 'ag', 'lo'];
     function buildPage(cid, kind) {
       const x = ctxOf(cid); if (!x.m) return '';
       const sl = slotsOf(cid);
       return (kind === 'u' ? `<div class="muted" style="margin:0 0 6px">Toborzás: <b>${esc(cname(cid))}</b> ${ii('Egy kaszárnya körönként egy egységet tud felállítani. Az egység árát ki kell fizetned. Koppints egy sorra a részletekért és a toborzáshoz.')}</div>` :
-        `<div class="muted" style="margin:0 0 6px">Építési hely: <b>${sl.used}/${sl.cap}</b> ${ii('Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de a szintes épületek (📈) fejleszthetők. Koppints egy sorra a részletekért és az építéshez.')}</div>`) + (kind === 'u' ? KU : KB).map(k => itemRow(cid, k)).join('');
+        `<div class="muted" style="margin:0 0 6px">Építési hely: <b>${sl.used}/${sl.cap}</b> ${ii('Egy megyében annyi épület állhat, amennyi a népessége. Az apátság bővíti a helyet. Egy épületből megyénként egy lehet, de a szintes épületek (📈) fejleszthetők. Koppints egy sorra a részletekért és az építéshez.')}</div>`) + (kind === 'u' ? KU : KB.filter(k => k !== 'parlament' || cname(cid) === 'Budapest')).map(k => itemRow(cid, k)).join('');
     }
     const catIcons = (key, cur) => `<div class="stabs"><button data-sub="${key}:b" class="${cur === 'b' ? 'on' : ''}">🏗️ Építés</button><button data-sub="${key}:u" class="${cur === 'u' ? 'on' : ''}">🪖 Toborzás</button></div>`;
     // ---- teljes képernyős ablak: épület / egység / egység-infó ----
@@ -1550,6 +1557,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
       const bo = t.closest('[data-bopen]'); if (bo) { const p = bo.dataset.bopen.split(':'); T.select(null); upop = { kind: 'bld', cid: Number(p[0]), type: p[1], level: Number(p[2]) }; usplit = null; paintUpop(); return; }
       const ua = t.closest('[data-ua]'); if (ua) { unitAction(ua.dataset.ua); return; }
       const ust = t.closest('[data-ustat]'); if (ust) { if (upop) openOv({ t: 'ustat', r: upop }); return; }
+      const utr = t.closest('[data-utr]'); if (utr) { const tt = (V.transit || []).find(x => x.id === Number(utr.dataset.utr)); if (tt) { upop = { kind: 'transit', id: tt.id, cid: tt.from, owner: V.me }; usplit = null; paintUpop(); } return; }
       const uo = t.closest('[data-uopen]'); if (uo) { const p = uo.dataset.uopen.split(':'); let r;
         if (p[0] === 'army') { const a = V.armies.find(x => x.id === Number(p[1])); if (!a) return; r = { kind: 'army', id: a.id, cid: a.county, owner: a.owner }; }
         else if (p[0] === 'ally') r = { kind: 'ally', cid: Number(p[1]), owner: p[2] }; else r = { kind: p[0], cid: Number(p[1]), owner: V.me, idx: 0 };
