@@ -22,7 +22,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261231a';
+  const VER = '20261231b';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -47,7 +47,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
 .kmap-ui button{width:40px;height:40px;padding:0;border-radius:8px;border:0;background:#f4ecd4;color:#3a2815;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px #0006}
 .kmap-search{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(280px,calc(100% - 330px));z-index:5}.kmap-search input{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:10px 12px;font:15px Georgia,serif;background:transparent;color:#3a2815;outline:none}.kmap-search .sr{display:none;max-height:260px;overflow:auto;border-top:1px solid #c8b88e}.kmap-search .sr div{padding:7px 12px;cursor:pointer;font-size:15px}.kmap-search .sr div:hover,.kmap-search .sr div.on{background:#e6d9b4}.kmap-zoom{position:absolute;left:10px;bottom:10px;padding:5px 10px;font-size:13px}
 .kmap-lay{position:absolute;left:10px;top:10px;padding:7px 11px;font-size:14px;line-height:1.65;max-width:210px}
-.kmap-lay b{display:block;font-size:12px;letter-spacing:.08em;margin:0 0 1px;cursor:pointer}.kmap-lay b:after{content:' ▾'}.kmap-lay.col b:after{content:' ▸'}.kmap-lay.col label,.kmap-lay.col .players{display:none}.kmap-lay label{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;cursor:pointer;white-space:nowrap}
+.kmap-lay b{display:block;font-size:12px;letter-spacing:.08em;margin:0 0 1px;cursor:pointer}.kmap-lay b:after{content:' ▾'}.kmap-lay.col b:after{content:' ▸'}.kmap-lay.col label,.kmap-lay.col .players{display:none}.kmap-lay label.flt{display:block;margin-top:5px;font-size:12px}.kmap-lay select{width:100%;margin-top:2px;padding:4px;font:13px Georgia,serif;border:1px solid #c8b88e;border-radius:6px;background:#fff8e6;color:#3a2815}.kmap-lay.col label.flt{display:none}.kmap-lay label{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;cursor:pointer;white-space:nowrap}
 .kmap .kmap-lay input[type=checkbox]{width:16px;height:16px;padding:0;margin:0;flex:none;border:0;background:none;accent-color:#7a2e1d}
 .kmap-lay .pl{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.5}.kmap-lay .pl i{width:12px;height:12px;border-radius:50%;border:1px solid #0007;display:inline-block}
 .kmap-panel{position:absolute;right:0;top:0;bottom:0;width:320px;max-width:100%;background:#f4ecd4;box-shadow:-3px 0 12px #0006;transform:translateX(105%);transition:transform .22s;overflow:auto;z-index:6;box-sizing:border-box;padding:14px 16px 22px}
@@ -93,7 +93,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
         <label><input type="checkbox" data-l="ow" checked>Tulajdonos (színezés)</label>
         <label><input type="checkbox" data-l="ob" checked>Tulajdonos (keret)</label>
         <label><input type="checkbox" data-l="mk" checked>Épületek, seregek, csaták</label>
-<div class="players"></div></div>
+<label class="flt">Kiemelés<select data-flt></select></label><div class="players"></div></div>
       <div class="kmap-search kc"><input type="search" placeholder="Megye keresése…" autocomplete="off" spellcheck="false"><div class="sr"></div></div>
       <div class="kmap-ui"><button data-home="1" aria-label="Játékaim" title="Vissza a Játékaim oldalra">🏠</button></div>
       <div class="kmap-zoom kc"></div>
@@ -147,7 +147,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
     const ownB = mk('g', { id: 'tulajdonos_keret' }); const roadG = mk('g', { id: 'utak' });
     const routeG = mk('g', { id: 'utvonal' }); const meG = mk('g', {}); const rebG = mk('g', { id: 'lazadas' }); const hotG = mk('g', { id: 'csatamegye' }); const mkG = mk('g', { id: 'jelek' }); const hlG = mk('g', {});
     const defs = mk('defs', {}); defs.innerHTML = '<pattern id="rebHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#8b4a3a" fill-opacity=".10"/><rect width="3" height="16" fill="#a8483a" fill-opacity=".30"/></pattern>'; svg.append(defs);
-    svg.append(ownB, roadG, routeG, meG, rebG, hotG, mkG, hlG);
+    const dimG = mk('g', { id: 'halvany' }); svg.append(ownB, roadG, routeG, meG, rebG, hotG, mkG, dimG, hlG);
     const hl = mk('path', { fill: '#fff', 'fill-opacity': '.1', stroke: '#c9961a', 'stroke-width': 3, 'stroke-linejoin': 'round' });
     const sel = mk('path', { fill: '#f2c94c', 'fill-opacity': '.16', stroke: '#c9961a', 'stroke-width': 5, 'stroke-linejoin': 'round' });
     hl.style.display = sel.style.display = 'none'; hlG.append(sel, hl);
@@ -343,7 +343,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
     // ---- bemenet ----
     vp.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.ctrlKey ? Math.exp(-e.deltaY * .01) : Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0018)), e.clientX, e.clientY); }, { passive: false });
     const pts = new Map(); let ld = 0, moved = 0;
-    const pathAt = (x, y) => { const p = document.elementFromPoint(x, y); return p && p.closest && p.closest('#megyek path'); };
+    const pathAt = (x, y) => { const p = document.elementFromPoint(x, y), pp = p && p.closest && p.closest('#megyek path'); return pp && (!S.flt || S.flt.has(+pp.id.slice(1))) ? pp : null; };
     vp.addEventListener('pointerdown', e => { stopAnim(); kCache = ppu(); try { vp.setPointerCapture(e.pointerId); } catch (_) {} if (pts.size) moved = 99; else moved = 0; pts.set(e.pointerId, [e.clientX, e.clientY]); ld = 0; e.preventDefault(); });
     vp.addEventListener('pointermove', e => {
       if (!pts.has(e.pointerId)) {
@@ -358,7 +358,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
       if (moved > TH) { const k = kCache || ppu(); vb[0] -= (e.clientX - old[0]) / k; vb[1] -= (e.clientY - old[1]) / k; apply(); }
     });
     const up = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); ld = 0; if (!pts.size) vp.classList.remove('drag');
-      if (was && e.type === 'pointerup' && moved <= (e.pointerType === 'mouse' ? 6 : 12) && !pts.size) { if (opts.onMarker) { let hit = null; const ss = mkG.children; for (let i = ss.length - 1; i >= 0; i--) { const r = ss[i].getBoundingClientRect(), pd = 6; if (e.clientX >= r.left - pd && e.clientX <= r.right + pd && e.clientY >= r.top - pd && e.clientY <= r.bottom + pd && ss[i].dataset.mi != null) { hit = S.markers[+ss[i].dataset.mi]; break; } } if (hit && hit.ref && opts.onMarker(hit.ref) !== false) return; } const p = pathAt(e.clientX, e.clientY); select(p ? +p.id.slice(1) : null); } };
+      if (was && e.type === 'pointerup' && moved <= (e.pointerType === 'mouse' ? 6 : 12) && !pts.size) { if (opts.onMarker) { let hit = null; const ss = mkG.children; for (let i = ss.length - 1; i >= 0; i--) { const r = ss[i].getBoundingClientRect(), pd = 6; if (e.clientX >= r.left - pd && e.clientX <= r.right + pd && e.clientY >= r.top - pd && e.clientY <= r.bottom + pd && ss[i].dataset.mi != null) { hit = S.markers[+ss[i].dataset.mi]; break; } } if (hit && S.flt && !S.flt.has(hit.megye)) hit = null; if (hit && hit.ref && opts.onMarker(hit.ref) !== false) return; } const p = pathAt(e.clientX, e.clientY); select(p ? +p.id.slice(1) : null); } };
     vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
     vp.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { tip.style.display = 'none'; hl.style.display = 'none'; } });
     vp.addEventListener('dblclick', e => { e.preventDefault(); if (e.pointerType !== 'touch') zoomAt(2, e.clientX, e.clientY); });
@@ -378,7 +378,12 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
       (function st(t) { if (my !== animId) return; const u = Math.min(1, (t - t0) / 420), e = u * u * (3 - 2 * u); vb = from.map((v, i) => v + (to[i] - v) * e); apply(); if (u < 1) requestAnimationFrame(st); })(t0);
     }
     function pulse(ids, col) { col = col || '#c9961a'; sel.setAttribute('stroke', col); sel.setAttribute('fill', col); sel.setAttribute('d', ids.filter(i => paths[i]).map(i => paths[i].getAttribute('d')).join(' ')); sel.style.display = ids.length ? '' : 'none'; }
-    const api = { setHot, refresh() { if (S.cust) paintCustom(); else if (selId) showPanel(selId); }, openPanel, setH: h => setH(h, true), full: () => expand(), curH: () => curH, colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, setRelations, setRoutes, megyek: DATA, byName, byId };
+    function setFilter(ids) { const sig = ids ? [...ids].sort((a, b) => a - b).join(',') : ''; if (sig === S.sigF) return; S.sigF = sig; S.flt = ids ? new Set(ids) : null; dimG.innerHTML = '';
+      if (S.flt) DATA.forEach(c => { if (!S.flt.has(c.id) && paths[c.id]) dimG.append(mk('path', { d: paths[c.id].getAttribute('d'), fill: '#f4ecd4', 'fill-opacity': .78 })); });
+      if (selId != null && S.flt && !S.flt.has(selId)) select(null); }
+    function setFilterOptions(list, cur) { const sig = JSON.stringify([list, cur]); if (sig === S.sigFo) return; S.sigFo = sig; const el = q('select[data-flt]'); el.innerHTML = list.map(o => `<option value="${esc(o.k)}"${o.k === cur ? ' selected' : ''}>${esc(o.t)}</option>`).join(''); }
+    q('select[data-flt]').onchange = e => { if (opts.onFilter) opts.onFilter(e.target.value); };
+    const api = { setFilter, setFilterOptions, setHot, refresh() { if (S.cust) paintCustom(); else if (selId) showPanel(selId); }, openPanel, setH: h => setH(h, true), full: () => expand(), curH: () => curH, colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, setRelations, setRoutes, megyek: DATA, byName, byId };
     if (opts.demo) {
       const id = n => byName[n].id;
       setPlayers([{ id: 'a', nev: 'Nagyúr' }, { id: 'b', nev: 'Pénzügyminiszter' }, { id: 'c', nev: 'Hadügyminiszter' }, { id: 'd', nev: 'Belügyminiszter' }, { id: 'e', nev: 'Igazságügy-miniszter' }, { id: 'f', nev: 'Gazdasági biztos' }], 'a');

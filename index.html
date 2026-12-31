@@ -224,7 +224,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="kezdo.js?v=20261213a" charset="utf-8"></script>
-<script src="terkep.js?v=20261231a" charset="utf-8"></script>
+<script src="terkep.js?v=20261231b" charset="utf-8"></script>
 <script src="tanulo.js?v=20261228a" charset="utf-8"></script>
 <script src="demo.js?v=20261228a" charset="utf-8"></script>
 <script>
@@ -619,6 +619,7 @@
       <div class="sheet" id="sheet" hidden></div><div id="ov" hidden></div><div class="diceov" id="dice" hidden></div></div>`;
     const el = s => document.getElementById(s);
     const baseTitle = document.title;
+    let mapFlt = 'all';
     let bugDraft = '', ov = null, ovAt = 0, noteFresh = new Set(), detail = null, moveSel = null, buildTarget = null, pickMode = null, upop = null, bpRes = '', mdraft = '', chatMsgs = {}, chatSig = {}, mergeSel = null, umode = null, usplit = null, newsR = null, V = null, T = null, loading = false, sel = {}, pop = null, tab = null, sub = { trade: 'state', news: 'paper', cat: 'b', pt: 'in', mk: 'all', rk: 'rank' }, draft = '';
     function flashAct(before) {
       const m = V && mr(); if (!m || before == null || m.actions_left >= before) return;
@@ -692,6 +693,10 @@
       if (V.game.round_no === 0 && sel.city) mk.push({ megye: sel.city, tipus: 'varos', szin: T.colorOf(V.me), felirat: 'A városod helye' });
       if (V.game.round_no === 0 && sel.extra) mk.push({ megye: sel.extra, tipus: 'gyalogos', szin: T.colorOf(V.me), felirat: 'Az extra gyalogosod' });
       V.counties.forEach(c => { if (c.rebel) mk.push({ megye: c.id, tipus: 'lazadas', felirat: 'Lázadás' }); });
+      { const roleName = r => K.ROLE_INFO[r].nev, fo = [{ k: 'all', t: 'Mind a megye' }, { k: 'own', t: 'Saját' }, { k: 'ally', t: 'Szövetséges (a sajáttal együtt)' }, { k: 'war', t: 'Háborús' }, { k: 'free', t: 'Gazdátlan' }].concat(V.roles.map(r => ({ k: 'r:' + r.role, t: 'Tisztség: ' + roleName(r.role) + (r.role === V.me ? ' (te)' : '') })));
+        if (!fo.some(o => o.k === mapFlt)) mapFlt = 'all';
+        const ok = c => { const o = c.owner; if (mapFlt === 'own') return o === V.me; if (mapFlt === 'ally') return o === V.me || (o && isFriend(o)); if (mapFlt === 'war') return !!o && o !== V.me && relOf(o) === 'war'; if (mapFlt === 'free') return !o; return o === mapFlt.slice(2); };
+        T.setFilterOptions && T.setFilterOptions(fo, mapFlt); T.setFilter && T.setFilter(mapFlt === 'all' ? null : V.counties.filter(ok).map(c => c.id)); }
       T.setHot && T.setHot((V.battles || []).map(b => b.county));
       const rel = {}; V.roles.forEach(r => { if (r.role !== V.me) rel[r.role] = 'peace'; }); V.diplo.forEach(d => { rel[d.other] = d.status; }); mates().forEach(x => { rel[x] = 'ally'; }); T.setRelations(rel); { const rts = []; (V.transit || []).forEach(x => { let a = x.from; [x.to].concat(x.route || []).forEach(c => { rts.push({ from: a, to: c, atk: !!x.atk }); a = c; }); }); (V.mtransit || []).forEach(x => { let a = x.from; [x.to].concat(x.route || []).forEach(c => { rts.push({ from: a, to: c, mate: true }); a = c; }); });
         if (moveSel && moveSel.to != null) { let a = moveSel.from; plannedRoute(moveSel).forEach(c => { rts.push({ from: a, to: c, atk: !!(moveSel.flags && moveSel.flags.has(c)) }); a = c; }); } T.setRoutes(rts); }
@@ -1619,7 +1624,7 @@ const tlI = (i, v, l, tip) => `<div class="pt2"><span class="pi">${i}</span><b>$
     if (demo) { el('banner').innerHTML = '<div class="card newround" style="display:flex;gap:6px;align-items:center;padding:4px 8px;font-size:.82rem"><span style="flex:1;line-height:1.2">🎓 <b>Próbajáték</b> – semmi nem mentődik</span><button id="demo_rs" class="ghost" style="padding:3px 8px">↻ Újra</button><button id="demo_x" class="ghost" style="padding:3px 8px">← Vissza</button></div>'; el('demo_rs').onclick = () => { if (confirm('Újrakezded a próbajátékot az elejéről?')) { window.KarpatDemo.reset(); render(); } }; el('demo_x').onclick = () => { location.hash = '#/m/tanulo'; }; }
     await load();
     timers.push(setInterval(tick, 30000), setInterval(() => { if (!document.hidden) { if (Date.now() - verAt > 60000) refreshVer(); load(); if (tab && detail && sub.pd === 'chat') fetchChat(detail); } }, demo ? 15000 : 5000), setInterval(tickMoney, 250), { _c: () => { window.removeEventListener('popstate', onPop); history.pushState = origPush; document.removeEventListener('visibilitychange', visHandler); window.removeEventListener('focus', visHandler); window.removeEventListener('online', visHandler); document.body.classList.remove('noscroll'); } });
-    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, hasTabs: panelTabs, extraPage: extraPage, onHome: () => { location.hash = demo ? '#/m/tanulo' : '#/m/jatekaim'; }, onMarker: r => { if (!r) return false; if (umode) { toggleMerge(r); return true; } if (moveSel || pickMode) return false; T.select(null); usplit = null; upop = r; paintUpop(); return true; }, onSelect: c => {
+    try { T = await mountMap(el('gamemap'), { demo: false, extra: extraFn, extraTop: extraTop, hasTabs: panelTabs, extraPage: extraPage, onFilter: k => { mapFlt = k; paintMap(); }, onHome: () => { location.hash = demo ? '#/m/tanulo' : '#/m/jatekaim'; }, onMarker: r => { if (!r) return false; if (umode) { toggleMerge(r); return true; } if (moveSel || pickMode) return false; T.select(null); usplit = null; upop = r; paintUpop(); return true; }, onSelect: c => {
       if (umode && c) { setTimeout(() => T.select(null), 0); return; }
       if (moveSel && c) { pickMoveTarget(c); return; }
       if (pickMode) { if (!c) return; const key = pickMode;
