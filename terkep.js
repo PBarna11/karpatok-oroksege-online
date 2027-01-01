@@ -22,7 +22,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VER = '20261231b';
+  const VER = '20270101a';
   let cache = null;
   async function load() {
     if (cache) return cache;
@@ -47,7 +47,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
 .kmap-ui button{width:40px;height:40px;padding:0;border-radius:8px;border:0;background:#f4ecd4;color:#3a2815;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px #0006}
 .kmap-search{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(280px,calc(100% - 330px));z-index:5}.kmap-search input{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:10px 12px;font:15px Georgia,serif;background:transparent;color:#3a2815;outline:none}.kmap-search .sr{display:none;max-height:260px;overflow:auto;border-top:1px solid #c8b88e}.kmap-search .sr div{padding:7px 12px;cursor:pointer;font-size:15px}.kmap-search .sr div:hover,.kmap-search .sr div.on{background:#e6d9b4}.kmap-zoom{position:absolute;left:10px;bottom:10px;padding:5px 10px;font-size:13px}
 .kmap-lay{position:absolute;left:10px;top:10px;padding:7px 11px;font-size:14px;line-height:1.65;max-width:210px}
-.kmap-lay b{display:block;font-size:12px;letter-spacing:.08em;margin:0 0 1px;cursor:pointer}.kmap-lay b:after{content:' ▾'}.kmap-lay.col b:after{content:' ▸'}.kmap-lay.col label,.kmap-lay.col .players{display:none}.kmap-lay label.flt{display:block;margin-top:5px;font-size:12px}.kmap-lay select{width:100%;margin-top:2px;padding:4px;font:13px Georgia,serif;border:1px solid #c8b88e;border-radius:6px;background:#fff8e6;color:#3a2815}.kmap-lay.col label.flt{display:none}.kmap-lay label{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;cursor:pointer;white-space:nowrap}
+.kmap-lay b{display:block;font-size:12px;letter-spacing:.08em;margin:0 0 1px;cursor:pointer}.kmap-lay b:after{content:' ▾'}.kmap-lay.col b:after{content:' ▸'}.kmap-lay.col label,.kmap-lay.col .players{display:none}.kmap-lay label.flt{display:block;white-space:normal;margin-top:5px;font-size:12px}.kmap-lay select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis;margin-top:2px;padding:4px;font:13px Georgia,serif;border:1px solid #c8b88e;border-radius:6px;background:#fff8e6;color:#3a2815}.kmap-lay.col label.flt{display:none}.kmap-lay label{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;cursor:pointer;white-space:nowrap}
 .kmap .kmap-lay input[type=checkbox]{width:16px;height:16px;padding:0;margin:0;flex:none;border:0;background:none;accent-color:#7a2e1d}
 .kmap-lay .pl{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.5}.kmap-lay .pl i{width:12px;height:12px;border-radius:50%;border:1px solid #0007;display:inline-block}
 .kmap-panel{position:absolute;right:0;top:0;bottom:0;width:320px;max-width:100%;background:#f4ecd4;box-shadow:-3px 0 12px #0006;transform:translateX(105%);transition:transform .22s;overflow:auto;z-index:6;box-sizing:border-box;padding:14px 16px 22px}
@@ -382,7 +382,7 @@ lazadas:'<ellipse cx="16" cy="28" rx="11" ry="2" fill="#0003"/><path d="M16 1c1 
       if (S.flt) DATA.forEach(c => { if (!S.flt.has(c.id) && paths[c.id]) dimG.append(mk('path', { d: paths[c.id].getAttribute('d'), fill: '#f4ecd4', 'fill-opacity': .78 })); });
       if (selId != null && S.flt && !S.flt.has(selId)) select(null); }
     function setFilterOptions(list, cur) { const sig = JSON.stringify([list, cur]); if (sig === S.sigFo) return; S.sigFo = sig; const el = q('select[data-flt]'); el.innerHTML = list.map(o => `<option value="${esc(o.k)}"${o.k === cur ? ' selected' : ''}>${esc(o.t)}</option>`).join(''); }
-    q('select[data-flt]').onchange = e => { if (opts.onFilter) opts.onFilter(e.target.value); };
+    q('select[data-flt]').onchange = e => { q('.kmap-lay').classList.add('col'); if (opts.onFilter) opts.onFilter(e.target.value); };
     const api = { setFilter, setFilterOptions, setHot, refresh() { if (S.cust) paintCustom(); else if (selId) showPanel(selId); }, openPanel, setH: h => setH(h, true), full: () => expand(), curH: () => curH, colorOf, focus, pulse, select, flyTo, setPlayers, setOwners, setMarkers, setRelations, setRoutes, megyek: DATA, byName, byId };
     if (opts.demo) {
       const id = n => byName[n].id;

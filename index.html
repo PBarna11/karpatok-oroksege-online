@@ -224,7 +224,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="kezdo.js?v=20261213a" charset="utf-8"></script>
-<script src="terkep.js?v=20261231b" charset="utf-8"></script>
+<script src="terkep.js?v=20270101a" charset="utf-8"></script>
 <script src="tanulo.js?v=20261228a" charset="utf-8"></script>
 <script src="demo.js?v=20261228a" charset="utf-8"></script>
 <script>
@@ -705,7 +705,7 @@
       { const roleName = r => K.ROLE_INFO[r].nev, fo = [{ k: 'all', t: 'Mind a megye' }, { k: 'own', t: 'Saját' }, { k: 'ally', t: 'Szövetséges (a sajáttal együtt)' }, { k: 'war', t: 'Háborús' }, { k: 'free', t: 'Gazdátlan' }].concat(V.roles.map(r => ({ k: 'r:' + r.role, t: 'Tisztség: ' + roleName(r.role) + (r.role === V.me ? ' (te)' : '') })));
         if (!fo.some(o => o.k === mapFlt)) mapFlt = 'all';
         const ok = c => { const o = c.owner; if (mapFlt === 'own') return o === V.me; if (mapFlt === 'ally') return o === V.me || (o && isFriend(o)); if (mapFlt === 'war') return !!o && o !== V.me && relOf(o) === 'war'; if (mapFlt === 'free') return !o; return o === mapFlt.slice(2); };
-        T.setFilterOptions && T.setFilterOptions(fo, mapFlt); T.setFilter && T.setFilter(mapFlt === 'all' ? null : V.counties.filter(ok).map(c => c.id)); }
+        T.setFilterOptions && T.setFilterOptions(fo, mapFlt); T.setFilter && T.setFilter(mapFlt === 'all' ? null : (T.megyek || []).map(m => m.id).filter(id => ok(V.counties.find(c => c.id === id) || { id, owner: null }))); }
       T.setHot && T.setHot((V.battles || []).map(b => b.county));
       const rel = {}; V.roles.forEach(r => { if (r.role !== V.me) rel[r.role] = 'peace'; }); V.diplo.forEach(d => { rel[d.other] = d.status; }); mates().forEach(x => { rel[x] = 'ally'; }); T.setRelations(rel); { const rts = []; (V.transit || []).forEach(x => { let a = x.from; [x.to].concat(x.route || []).forEach(c => { rts.push({ from: a, to: c, atk: !!x.atk }); a = c; }); }); (V.mtransit || []).forEach(x => { let a = x.from; [x.to].concat(x.route || []).forEach(c => { rts.push({ from: a, to: c, mate: true }); a = c; }); });
         if (moveSel && moveSel.to != null) { let a = moveSel.from; plannedRoute(moveSel).forEach(c => { rts.push({ from: a, to: c, atk: !!(moveSel.flags && moveSel.flags.has(c)) }); a = c; }); } T.setRoutes(rts); }
