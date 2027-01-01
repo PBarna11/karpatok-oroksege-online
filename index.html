@@ -477,6 +477,15 @@
         $app.insertAdjacentHTML('beforeend', `<details class="card" ${repOpen ? 'open' : ''}><summary><b>🐞 Hibabejelentések</b> ${repOpen ? '<span style="background:#d90429;color:#fff;border-radius:99px;padding:0 8px;font-size:.8rem">' + repOpen + ' új</span>' : ''}</summary>${repH}</details>`);
         $app.querySelectorAll('[data-rep]').forEach(b => b.onclick = async () => { const [i, d] = b.dataset.rep.split(':'); const { error: er } = await sb.rpc('admin_resolve_report', { p_id: Number(i), p_done: d === '1' }); if (er) return toast(er.message, true); viewHome('beall'); });
       }
+      { const kids = [...$app.children].slice(1), bar = document.createElement('div'); bar.className = 'stabs'; bar.style.flexWrap = 'wrap';
+        const cat = k => { const t = k.textContent || ''; if (k.id === 'accs' || /👥/.test(t.slice(0, 12))) return 'adm'; if (/Hibabejelentés/.test(t.slice(0, 30))) return 'bug'; if (/Megjelenés/.test(t.slice(0, 20))) return 'look'; return 'acc'; };
+        kids.forEach(k => { k.dataset.bt = cat(k); });
+        const tabs = [['acc', '👤 Fiók'], ['look', '🎨 Megjelenés'], ['bug', '🐞 Hibák']].concat(me.is_admin ? [['adm', '👥 Admin']] : []);
+        bar.innerHTML = tabs.map(x => `<button data-bt="${x[0]}">${x[1]}</button>`).join('');
+        $app.children[0].after(bar);
+        const show = t => { try { sessionStorage.setItem('karpat_be', t); } catch (e) {} kids.forEach(k => { k.style.display = k.dataset.bt === t ? '' : 'none'; }); bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.bt === t)); };
+        bar.onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.bt); };
+        let t0 = 'acc'; try { t0 = sessionStorage.getItem('karpat_be') || 'acc'; } catch (e) {} show(tabs.some(x => x[0] === t0) ? t0 : 'acc'); }
     } else if (screen === 'uj' && me.is_admin) {
       $app.innerHTML = head('Új játék') + `<form id="newgame" class="card">
         <label for="gn">A játék neve</label>
